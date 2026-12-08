@@ -28,7 +28,7 @@ class DashboardFragment : BaseFragment() {
         content.addView(Ui.statRow(ctx,
             Ui.stat(ctx, Ui.units(unitCount), unitCount.toString()),
             Ui.stat(ctx, Ui.pieces(allTotals.pieces), allTotals.pieces.toString()),
-            Ui.stat(ctx, "متر الشريط", Ui.fmtM(allTotals.edge), R.color.stat_amber_ink, R.color.stat_amber_bg)
+            Ui.stat(ctx, "متر الشريط", fmtM(allTotals.edgeMeters), R.color.stat_amber_ink, R.color.stat_amber_bg)
         ))
 
         if (last == null) {
