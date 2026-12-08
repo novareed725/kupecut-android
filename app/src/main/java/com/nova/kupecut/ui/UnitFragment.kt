@@ -100,10 +100,23 @@ class UnitFragment : BaseFragment() {
                     PdfExport.Column("شريط الحافة", 2.0f)
                 ),
                 rows,
-                "أجزاء-الوحدة-${UnitTypes.labelOf(u.type)}-${fmt(u.width)}x${fmt(u.height)}.pdf"
+                "أجزاء-الوحدة-${UnitTypes.labelOf(u.type)}-${fmt(u.width)}x${fmt(u.height)}.pdf",
+                UnitDrawing.bitmap(ctx, u, settings, 640, 400)
             )
             (activity as? MainActivity)?.push(PdfPreviewFragment.newInstance(file.absolutePath, "أجزاء الوحدة"))
         })
+        content.addView(Ui.card(ctx) {
+            addView(Ui.value(ctx, "رسمة الوحدة"))
+            addView(Ui.sub(ctx, "منظر أمامي بالمقاسات — للتوضيح بس."))
+            val img = android.widget.ImageView(ctx)
+            img.layoutParams = android.widget.LinearLayout.LayoutParams(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT, ctx.dp(210)
+            )
+            img.scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
+            img.setImageBitmap(UnitDrawing.bitmap(ctx, u, settings, ctx.dp(330), ctx.dp(210)))
+            addView(img)
+        })
+
         content.addView(Ui.card(ctx) {
             addView(Ui.value(ctx, "قائمة الأجزاء"))
             addView(Ui.sub(ctx, "القياسات بالسنتيمتر — العرض × الارتفاع. دوس على أي سطر تشوف تفاصيله."))

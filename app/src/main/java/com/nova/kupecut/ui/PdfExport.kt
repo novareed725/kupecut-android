@@ -1,8 +1,10 @@
 package com.nova.kupecut.ui
 
 import android.content.Context
+import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
 import java.io.File
@@ -25,7 +27,8 @@ object PdfExport {
         metaLines: List<String>,
         columns: List<Column>,
         rows: List<List<String>>,
-        fileName: String
+        fileName: String,
+        image: Bitmap? = null
     ): File {
         val doc = PdfDocument()
         val titlePaint = Paint().apply { isAntiAlias = true; textSize = 17f; typeface = Typeface.DEFAULT_BOLD; color = 0xFF12232A.toInt() }
@@ -54,6 +57,14 @@ object PdfExport {
                 metaLines.forEach { l ->
                     c.drawText(l, PAGE_W - MARGIN - metaPaint.measureText(l), y, metaPaint)
                     y += 13f
+                }
+                if (image != null) {
+                    val maxW = totalW * 0.55f
+                    val sc = minOf(maxW / image.width, 150f / image.height)
+                    val iw = image.width * sc
+                    val ih = image.height * sc
+                    c.drawBitmap(image, null, RectF(PAGE_W - MARGIN - iw, y, PAGE_W - MARGIN, y + ih), null)
+                    y += ih + 8f
                 }
                 y += 8f
             } else {
