@@ -265,6 +265,45 @@ object Ui {
         return col
     }
 
+    /** كارت آخر مشروع: الاسم كبير، اسم العميل بخط صغير تحته، وعدد الوحدات على نفس السطر الناحية التانية. */
+    fun projectLine(ctx: Context, name: String, client: String, unitsText: String): LinearLayout {
+        val row = LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        val texts = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+        }
+        texts.addView(TextView(ctx).apply {
+            text = name
+            textSize = 20f
+            setTextColor(ContextCompat.getColor(ctx, R.color.ink))
+            typeface = bold(ctx)
+            maxLines = 1
+            ellipsize = android.text.TextUtils.TruncateAt.END
+        })
+        if (client.isNotBlank()) texts.addView(TextView(ctx).apply {
+            text = client
+            textSize = 13f
+            setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
+            typeface = regular(ctx)
+            maxLines = 1
+            ellipsize = android.text.TextUtils.TruncateAt.END
+            setPadding(0, ctx.dp(2), 0, 0)
+        })
+        row.addView(texts)
+        row.addView(TextView(ctx).apply {
+            text = unitsText
+            textSize = 13f
+            setTextColor(ContextCompat.getColor(ctx, R.color.brand_light))
+            typeface = semi(ctx)
+            fontFeatureSettings = "tnum"
+            setPadding(ctx.dp(12), 0, 0, 0)
+        })
+        return row
+    }
+
     /** لون هادي لكل نوع وحدة — بيتعرض كشريط رفيع في كارت الوحدة. */
     fun typeAccent(key: String): Int = when (key) {
         UnitTypes.GROUND -> R.color.type_ground

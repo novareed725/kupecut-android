@@ -38,14 +38,14 @@ class DashboardFragment : BaseFragment() {
         } else {
             content.addView(Ui.section(ctx, "آخر مشروع فتحته"))
             // كارت المشروع: الدوس عليه بيفتحه — مفيش زراير جواه
+            // اسم المشروع كبير + العميل صغير تحته + عدد الوحدات على نفس السطر الناحية التانية
             val lastCard = Ui.card(ctx) {
-                addView(Ui.value(ctx, last.name.ifBlank { "من غير اسم" }))
-                if (last.client.isNotBlank()) addView(Ui.sub(ctx, last.client))
-                addView(Ui.kv(ctx, "عدد الوحدات", last.units.size.toString()))
-                addView(Ui.divider(ctx))
-                addView(Ui.kv(ctx, "عدد القطع", (totals?.pieces ?: 0).toString()))
-                addView(Ui.kv(ctx, "مساحة الخام (م²)", fmt(totals?.areaM2 ?: 0.0)))
-                addView(Ui.kv(ctx, "أمتار الشريط (م)", fmtM(totals?.edgeMeters ?: 0.0)))
+                addView(Ui.projectLine(
+                    ctx,
+                    last.name.ifBlank { "من غير اسم" },
+                    last.client,
+                    "${last.units.size} وحدة"
+                ))
             }
             lastCard.isClickable = true
             lastCard.setOnClickListener {
