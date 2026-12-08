@@ -70,6 +70,7 @@ class SiteComparisonTest {
         val cases = JSONArray(File(path!!).readText())
         val out = StringBuilder()
         var ok = 0
+        val dump = JSONArray()
         val bad = mutableListOf<String>()
         val allUnmapped = sortedSetOf<String>()
         for (i in 0 until cases.length()) {
@@ -83,6 +84,8 @@ class SiteComparisonTest {
             allUnmapped += unmapped
             val ours = PartsEngine(s).parts(u)
             val rows = c.getJSONArray("rows")
+            dump.put(JSONObject().put("id", id).put("rows", JSONArray().also { a -> ours.forEach { p ->
+                a.put(JSONObject().put("name", p.name).put("width_cm", p.width).put("height_cm", p.height).put("qty", p.qty).put("edge_code", p.edge)) } }))
             val diffs = mutableListOf<String>()
             if (ours.size != rows.length()) diffs += "عدد الصفوف: عندنا ${ours.size} / الموقع ${rows.length()}"
             for (k in 0 until minOf(ours.size, rows.length())) {
@@ -110,6 +113,7 @@ class SiteComparisonTest {
         out.append("\nمطابق $ok من ${cases.length()} · مش مطابق ${bad.size}\n")
         if (allUnmapped.isNotEmpty()) out.append("مفاتيح ملهاش حقل عندنا (كل حالة فيها = فشل): $allUnmapped\n")
         File("compare").mkdirs()
+        File("compare/ours.json").writeText(dump.toString())
         File("compare/report.txt").writeText(out.toString())
         println(out)
         if (bad.isNotEmpty()) throw AssertionError("site comparison: ${bad.size} of ${cases.length()} differ")

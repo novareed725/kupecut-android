@@ -20,4 +20,4 @@ jobs:
         run: cat app/compare/report.txt 2>/dev/null || cat compare/report.txt 2>/dev/null || echo "no report"
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: compare-report, path: "**/compare/report.txt" }
+        with: { name: compare-report, path: "**/compare/*.*" }
