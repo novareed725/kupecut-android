@@ -101,6 +101,16 @@ object PdfExport {
             }
         }
 
+        /** خطوط رأسية بين الأعمدة — عشان العمود اللي بيتقري ما يتلخبطش. */
+        fun drawColumnLines(at: Float, height: Float) {
+            var xb = right
+            c.drawLine(xb, at, xb, at + height, grid)
+            widths.forEach { wd ->
+                xb -= wd
+                c.drawLine(xb, at, xb, at + height, grid)
+            }
+        }
+
         fun drawRow(cells: List<String>, at: Float) {
             var xRight = right
             cells.forEachIndexed { idx, cell ->
@@ -111,6 +121,7 @@ object PdfExport {
                 xRight -= w
             }
             c.drawLine(left, at + rowH, right, at + rowH, grid)
+            drawColumnLines(at, rowH)
         }
 
         fun footer() {
@@ -184,6 +195,7 @@ object PdfExport {
                     iy += ih + 6f
                 }
                 drawTableHead(iy)
+                drawColumnLines(iy, headH)
                 iy += headH
                 var k = 0
                 while (k < segRows) {
