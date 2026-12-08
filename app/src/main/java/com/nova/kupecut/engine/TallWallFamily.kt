@@ -155,7 +155,7 @@ object TallFamily {
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         if (n > 0) {
             out += c.p("ضلفة سفلية", w / n - c.dwd, -c.doorHandleDrop - GROUND_NO_EDGE_DROP, n, "O")
-            out += c.p("ضلفة علوية", w / n - c.dwd, h - c.doorHandleDrop - DOOR_GAP, n, "O")
+            out += c.p("ضلفة علوية", w / n - c.dwd, h - c.doorHandleDrop - TALL_DOOR_GAP, n, "O")
         }
         return out
     }
