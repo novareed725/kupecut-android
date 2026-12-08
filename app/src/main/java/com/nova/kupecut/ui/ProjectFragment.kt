@@ -114,6 +114,38 @@ class ProjectFragment : BaseFragment() {
             }
         }
 
+        content.addView(Ui.button(ctx, "تصدير PDF للمشروع", primary = false) {
+            val rows = p.units.mapIndexed { i, one ->
+                val t = ProjectTotalsCalc.of(settings, listOf(one))
+                listOf(
+                    (i + 1).toString(),
+                    UnitTypes.labelOf(one.type),
+                    "${fmt(one.width)} × ${fmt(one.height)} × ${fmt(one.depth)}",
+                    t.pieces.toString(),
+                    fmt(t.edgeMeters)
+                )
+            }
+            val file = PdfExport.build(
+                ctx,
+                "خامات المشروع — " + p.name.ifBlank { "من غير اسم" },
+                listOf(
+                    "عدد الوحدات: ${p.units.size}",
+                    "عدد القطع: ${totals.pieces}",
+                    "مساحة الخام: ${fmt(totals.areaM2)} م²",
+                    "إجمالي الشريط: ${fmt(totals.edgeMeters)} م"
+                ),
+                listOf(
+                    PdfExport.Column("م", 0.5f),
+                    PdfExport.Column("الوحدة", 2.0f),
+                    PdfExport.Column("المقاس", 1.6f),
+                    PdfExport.Column("القطع", 0.9f),
+                    PdfExport.Column("الشريط (م)", 1.2f)
+                ),
+                rows,
+                "خامات-المشروع.pdf"
+            )
+            (activity as? MainActivity)?.push(PdfPreviewFragment.newInstance(file.absolutePath, "خامات المشروع"))
+        })
         content.addView(Ui.space(ctx, 8))
         content.addView(Ui.button(ctx, "حذف المشروع", primary = false) {
             AlertDialog.Builder(ctx)
