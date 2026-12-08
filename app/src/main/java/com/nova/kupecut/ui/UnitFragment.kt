@@ -100,7 +100,7 @@ class UnitFragment : BaseFragment() {
                     PdfExport.Column("شريط الحافة", 2.0f)
                 ),
                 rows,
-                "أجزاء-الوحدة-${fmt(u.width)}x${fmt(u.height)}.pdf"
+                "أجزاء-الوحدة-${UnitTypes.labelOf(u.type)}-${fmt(u.width)}x${fmt(u.height)}.pdf"
             )
             (activity as? MainActivity)?.push(PdfPreviewFragment.newInstance(file.absolutePath, "أجزاء الوحدة"))
         })

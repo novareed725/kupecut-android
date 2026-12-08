@@ -102,6 +102,16 @@ def scroll_top():
         time.sleep(0.6)
 
 
+def find_prefix(prefix, down=8):
+    for _ in range(down + 1):
+        for n in nodes(dump()):
+            for part in (norm(n["text"]), norm(n["desc"])):
+                if part.startswith(prefix):
+                    return n
+        scroll()
+    return None
+
+
 def search(needles, cls=None, down=7):
     n = find_text(needles, cls)
     if n:
@@ -255,7 +265,10 @@ def main():
 
     # وحدة بعرض مستحيل (10 سم) — التحذير لازم يبان في الشاشة وفي الـPDF
     scroll_top()
-    if tap_text("10×80×60", tries=3):
+    small = find_prefix("10×80×60")
+    if small:
+        log("small unit card", small["text"][:24], small["cx"], small["cy"])
+        tap(small["cx"], small["cy"])
         time.sleep(2)
         screencap("11-small-unit")
         tap_text("قائمةالأجزاء")
@@ -267,7 +280,12 @@ def main():
         scroll_top()
         if tap_text("تصديرPDFللوحدة", tries=2):
             time.sleep(3.5)
-            screencap("14-small-pdf")
+            screencap("14-small-pdf-page1")
+            for _ in range(2):
+                scroll()
+            screencap("15-small-pdf-page2")
+            scroll_top()
+            time.sleep(0.8)
             if tap_text("حفظفيالتنزيلات", tries=2):
                 time.sleep(2.5)
                 pull_downloads()
