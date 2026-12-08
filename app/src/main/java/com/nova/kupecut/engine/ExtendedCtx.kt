@@ -1,0 +1,93 @@
+package com.nova.kupecut.engine
+
+import com.nova.kupecut.data.AppSettings
+import com.nova.kupecut.model.Part
+
+/**
+ * الرموز المشتركة لكل معادلات §٩ و§٩.١: نفس رموز §٨ بالحرف.
+ * W العرض · H الارتفاع · D العمق · n عدد الضلف · r عدد الرفوف.
+ * كل رقم هنا إما إعداد من شاشة «إعدادات التقطيع» أو ثابت مقاس مسجّل في الوثيقة.
+ */
+class ExtendedCtx(val s: AppSettings) {
+
+    val ct: Double get() = s.counterThickness
+    val t2: Double get() = 2 * s.counterThickness
+    val mw: Double get() = s.mirrorWidth
+    val bd: Double get() = s.backDeduction
+    val sdd: Double get() = s.shelfDepthDeduction
+    val dwd: Double get() = s.doorWidthDeduction
+    val gdd: Double get() = s.groundDoorHeightDeduction
+    val udd: Double get() = s.upperDoorHeightDeduction
+    val hph: Double get() = s.handleProfileHeight
+    val drop: Double get() = s.chassisHandleDrop
+    val thin: Double get() = s.routerThickness
+    val overlap: Double get() = s.edgeOverlap
+    val baseFull: Boolean get() = s.assemblyMethod == AppSettings.ASSEMBLY_BASE_FULL
+
+    /** خصم المقبض من ارتفاع ضلفة الأرضي (§٦.٥): العادي مفيش خصم. */
+    val lowerHandle: Double
+        get() = if (s.handleType == AppSettings.HANDLE_REGULAR) 0.0 else hph
+
+    /** خصم/زيادة المقبض في ضلفة العلوي (§٦.٥ و§٦.١٤). */
+    val upperHandle: Double
+        get() = when (s.handleType) {
+            AppSettings.HANDLE_BUILT_IN -> hph
+            AppSettings.HANDLE_HIDDEN_DROP -> -drop
+            else -> 0.0
+        }
+
+    val ceilingDrop: Double
+        get() = if (s.handleType == AppSettings.HANDLE_HIDDEN_CHASSIS) drop else 0.0
+
+    // أكواد الشريط — نفس خريطة §٢.٧
+    val baseCode: String get() = s.edgeMapGroundBase
+    val wallBaseCode: String get() = s.edgeMapWallBase
+    val sidesCode: String get() = s.edgeMapGroundSides
+    val wallSidesCode: String get() = s.edgeMapWallSides
+    val shelfCode: String get() = s.edgeMapShelf
+    val doorCode: String get() = s.edgeMapDoor
+    val frontMirrorCode: String get() = s.edgeMapFrontMirror
+    val backMirrorCode: String get() = s.edgeMapBackMirror
+    val drawerWidthCode: String get() = s.edgeMapDrawerWidth
+    val drawerDepthCode: String get() = s.edgeMapDrawerDepth
+    val fixedPartCode: String get() = s.edgeMapFixedPart
+    val fillerCode: String get() = s.edgeMapFiller
+    val installMirrorCode: String get() = s.edgeMapInstallationMirror
+    val sideFlushCode: String get() = s.edgeMapDummySide
+
+    fun p(name: String, w: Double, h: Double, q: Int, edge: String = "", th: Double? = null): Part =
+        Part(name, w, h, q, edge, th)
+
+    /** عرض ضلفة الوحدة الثابتة (§٨.٧أ): ((W − fp − ٤) ÷ n) − dwd. */
+    fun fixedDoorWidth(w: Double, fp: Double, n: Int): Double =
+        (w - fp - PartsEngine.FIXED_DOOR_INNER) / n - dwd
+}
+
+/**
+ * توجيه الأنواع الـ٢٢ اللي اتضافت في v2.10 (§١٣) لكل عائلة.
+ * الأنواع القديمة باقية في [PartsEngine] زي ما هي.
+ */
+object Extended {
+
+    fun parts(u: com.nova.kupecut.model.UnitSpec, s: AppSettings): List<Part> {
+        val c = ExtendedCtx(s)
+        return when (u.type) {
+            "ground_three_door_divider", "one_small_16_two_large_bottom", "one_small_16_two_large_side",
+            "three_turbo", "two_small_20_one_large_bottom", "two_small_20_one_large_side" ->
+                GroundFamily.parts(u, c)
+
+            "tall_simple_doors", "tall_wooden_base" -> TallFamily.parts(u, c)
+
+            "wall_fixed_blakar", "wall_strainer", "wall_three_door_divider", "wall_tray" ->
+                WallFamily.parts(u, c)
+
+            "glass_side", "shoe_cabinet_doors", "side_flush", "tv_screen_3_drawers", "tv_screen_doors" ->
+                SpecialFamily.parts(u, c)
+
+            "dressing_drawers_vanity", "dressing_horizontal_drawer", "dressing_horizontal_2_drawers",
+            "dressing_wardrobe_shelves", "dressing_wooden_plinth" -> DressingFamily.parts(u, c)
+
+            else -> emptyList()
+        }
+    }
+}

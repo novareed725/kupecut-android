@@ -21,82 +21,76 @@ object UnitTypes {
     const val WALL_FIXED = "wall_fixed"
     const val DRAWERS = "drawers"
 
-    /** الأنواع المحسوبة فعليًا: الخمسة الأولى + نوعين الحوض (§١٢). */
-    val supported: Set<String> = setOf(GROUND, GROUND_FIXED, SINK, SINK_FIXED, WALL, WALL_FIXED, DRAWERS)
+    /** الأنواع الجديدة اللي اتضافت في v2.10 (§١٣) — معادلاتها في §٩ و§٩.١. */
+    val extended: Set<String> = setOf(
+        "ground_three_door_divider", "three_turbo", "one_small_16_two_large_side",
+        "one_small_16_two_large_bottom", "two_small_20_one_large_side", "two_small_20_one_large_bottom",
+        "tall_simple_doors", "tall_wooden_base",
+        "wall_fixed_blakar", "wall_strainer", "wall_three_door_divider", "wall_tray",
+        "side_flush", "glass_side", "shoe_cabinet_doors", "tv_screen_doors", "tv_screen_3_drawers",
+        "dressing_wardrobe_shelves", "dressing_drawers_vanity", "dressing_horizontal_drawer",
+        "dressing_horizontal_2_drawers", "dressing_wooden_plinth"
+    )
+
+    /**
+     * أقسام القايمة المنسدلة الستة زي الموقع بالظبط (§١٣.٣)، وكل قسم فيه الأنواع
+     * المتاحة فيه بس. القسم الفاضي بيتشال — «دواليب ملابس» لسه مفيهاش نوع جاهز.
+     */
+    val pickerSections: List<Pair<String, List<String>>> = listOf(
+        "وحدات أرضية" to listOf(
+            GROUND, GROUND_FIXED, SINK, SINK_FIXED, DRAWERS,
+            "ground_three_door_divider", "three_turbo", "one_small_16_two_large_side",
+            "one_small_16_two_large_bottom", "two_small_20_one_large_side", "two_small_20_one_large_bottom"
+        ),
+        "دواليب مطبخ" to listOf("tall_simple_doors", "tall_wooden_base", "wall_fixed_blakar"),
+        "وحدات علوية" to listOf(WALL, WALL_FIXED, "wall_strainer", "wall_three_door_divider", "wall_tray"),
+        "وحدات خاصة" to listOf(
+            "side_flush", "glass_side", "shoe_cabinet_doors", "tv_screen_doors", "tv_screen_3_drawers"
+        ),
+        "وحدات الدريسينج" to listOf(
+            "dressing_wardrobe_shelves", "dressing_drawers_vanity", "dressing_horizontal_drawer",
+            "dressing_horizontal_2_drawers", "dressing_wooden_plinth"
+        ),
+        "دواليب ملابس" to emptyList()
+    ).filter { it.second.isNotEmpty() }
+
+    /** الأنواع المحسوبة فعليًا — من القايمة نفسها عشان مفيش نوع يظهر من غير حساب. */
+    val supported: Set<String> = pickerSections.flatMap { it.second }.toSet()
 
     /** وحدة حوض / حوض ثابت: أرضي من غير ظهر ولا مرايا خلفية، بمرايا أمامية ٣ (§١٢.٣). */
     fun isSink(key: String): Boolean = key == SINK || key == SINK_FIXED
 
-    val all: List<UnitType> = listOf(
-        UnitType("ground", "خزانة سفلية", "وحدات أرضية"),
-        UnitType("sink", "وحدة حوض", "وحدات أرضية"),
-        UnitType("ground_fixed", "ارضي ثابت", "وحدات أرضية"),
-        UnitType("sink_fixed", "حوض ثابت", "وحدات أرضية"),
-        UnitType("drawers", "ادراج", "وحدات أرضية"),
-        UnitType("drawers_bottom_rail", "ادراج م سفلية", "وحدات أرضية"),
-        UnitType("ground_three_door_divider", "ارضي بها قاطع 3 ضلف", "وحدات أرضية"),
-        UnitType("corner_l_ground", "ركنه L ارضي", "وحدات أرضية"),
-        UnitType("ground_drawer_side_doors", "وحدة درج م جانبية + ضلف", "وحدات أرضية"),
-        UnitType("ground_drawer_bottom_doors", "وحدة درج م سفلية + ضلف", "وحدات أرضية"),
-        UnitType("tandem_drawers", "ادراج تاندوم", "وحدات أرضية"),
-        UnitType("three_turbo", "وحدة 3 تربو", "وحدات أرضية"),
-        UnitType("custom_drawers", "ادراج مخصصة", "وحدات أرضية"),
-        UnitType("drawer_built_in_oven", "وحدة فرن + درج م جانبية", "وحدات أرضية"),
-        UnitType("drawer_bottom_rail_built_in_oven", "وحدة فرن + درج م سفلية", "وحدات أرضية"),
-        UnitType("two_small_20_one_large_side", "2درج صغير20سم + درج كبير م جانبية", "وحدات أرضية"),
-        UnitType("two_small_20_one_large_bottom", "2 درج صغير 60 سم + درج كبير م سفلية", "وحدات أرضية"),
-        UnitType("one_small_16_two_large_side", "درج صغير 16 سم + 2 درج كبير م جانبية", "وحدات أرضية"),
-        UnitType("one_small_16_two_large_bottom", "درج صغير 16 سم + 2 درج كبير م سفلية", "وحدات أرضية"),
-        UnitType("tall_doors", "دولاب ضلف", "دواليب مطبخ"),
-        UnitType("tall_simple_doors", "دولاب ضلف طويلة", "دواليب مطبخ"),
-        UnitType("tall_doors_appliances", "دولاب ضلف + اجهزة", "دواليب مطبخ"),
-        UnitType("tall_drawers_side_doors_top", "دولاب ادراج م جانبية + ضلف علوية", "دواليب مطبخ"),
-        UnitType("tall_drawers_bottom_rail_top_doors", "دولاب ادراج م سفلية + ضلف علوية", "دواليب مطبخ"),
-        UnitType("tall_drawers_side_appliances_doors", "دولاب ادراج جانبية + اجهزة + ضلف علوية", "دواليب مطبخ"),
-        UnitType("tall_drawers_bottom_appliances_doors_top", "دولاب ادراج م سفلية + اجهزة + ضلف علوية", "دواليب مطبخ"),
-        UnitType("tall_wooden_base", "بلاكار قاعدة خشبية", "دواليب مطبخ"),
-        UnitType("wall_fixed_blakar", "بلاكار ثابت", "دواليب مطبخ"),
-        UnitType("wall", "علوي ضلف", "وحدات علوية"),
-        UnitType("wall_fixed", "علوي ثابت", "وحدات علوية"),
-        UnitType("wall_flip_top_doors_bottom", "علوي قلاب + ضلف", "وحدات علوية"),
-        UnitType("wall_flip_glass_door", "علوي قلاب ضلفة زجاج و ضلفة", "وحدات علوية"),
-        UnitType("wall_strainer", "صفاية / مطبقية", "وحدات علوية"),
-        UnitType("wall_microwave", "علوي ميكرويف", "وحدات علوية"),
-        UnitType("corner_l_wall", "علوي L ركنة", "وحدات علوية"),
-        UnitType("wall_tray", "وحدة صواني علوية", "وحدات علوية"),
-        UnitType("wall_three_door_divider", "علوي بها قاطع 3 ضلف", "وحدات علوية"),
-        UnitType("side_flush", "جنب لطش", "وحدات خاصة (Special)"),
-        UnitType("glass_side", "وحدة زجاج من الجنب", "وحدات خاصة (Special)"),
-        UnitType("shoe_cabinet_doors", "جزامة ضلف", "وحدات خاصة (Special)"),
-        UnitType("shoe_cabinet_drawer_doors", "جزامة درج + ضلف", "وحدات خاصة (Special)"),
-        UnitType("tv_screen_doors", "وحدة شاشة ضلف", "وحدات خاصة (Special)"),
-        UnitType("tv_screen_3_drawers", "وحدة شاشة ٣ ادراج", "وحدات خاصة (Special)"),
-        UnitType("dressing_wardrobe_shelves", "دولاب ارفف", "وحدات الدريسينج"),
-        UnitType("dressing_wardrobe_shelves_drawers", "دولاب ارفف + ادراج", "وحدات الدريسينج"),
-        UnitType("dressing_wardrobe_shelves_drawers_pants", "دولاب ارفف + ادراج + درج بناطيل", "وحدات الدريسينج"),
-        UnitType("dressing_corner_l_shelves", "ارفف L ركنة دريسنج شكل L", "وحدات الدريسينج"),
-        UnitType("dressing_corner_straight_shelves", "ركنة دريسنج ارفف عدله", "وحدات الدريسينج"),
-        UnitType("dressing_corner_l_side_shelves", "رفوف L ركنة دريسنج جانبية", "وحدات الدريسينج"),
-        UnitType("dressing_drawer_vanity_doors", "درج + تسريحة/كمود ضلف", "وحدات الدريسينج"),
-        UnitType("dressing_drawers_vanity", "ادراج ( تسريحة / كومود )", "وحدات الدريسينج"),
-        UnitType("dressing_horizontal_drawer", "ادراج افقية درج واحد", "وحدات الدريسينج"),
-        UnitType("dressing_horizontal_2_drawers", "ادراج افقية 2 درج", "وحدات الدريسينج"),
-        UnitType("dressing_wooden_plinth", "جلسة / سوكلو خشب", "وحدات الدريسينج"),
-        UnitType("dressing_wardrobe_four_equal_sections", "دولاب 4 أجزاء متساوية", "دواليب ملابس"),
-        UnitType("dressing_wardrobe_side_shelves", "دولاب أرفف جانبية", "دواليب ملابس"),
-        UnitType("dressing_wardrobe_drawers_inside", "أدراج داخل دولاب", "دواليب ملابس")
+    /** الأنواع الجديدة اللي بتاخد عدد رفوف من المستخدم. */
+    private val extendedShelfTypes = setOf(
+        "tall_simple_doors", "wall_fixed_blakar", "wall_strainer", "wall_tray", "dressing_wardrobe_shelves"
     )
 
-    /**
-     * أقسام القايمة المنسدلة لاختيار النوع: عنوان القسم وبعده مفاتيحه بالترتيب.
-     * الأنواع المحسوبة بس — الباقي بيتعرض في «باقي الأنواع» لحد ما يتأكد إضافته.
-     */
-    val pickerSections: List<Pair<String, List<String>>> = listOf(
-        "وحدات علوية" to listOf(WALL, WALL_FIXED),
-        "وحدات سفلية" to listOf(GROUND, GROUND_FIXED),
-        "وحدات الحوض" to listOf(SINK, SINK_FIXED),
-        "أدراج" to listOf(DRAWERS)
+    /** الأنواع الجديدة اللي بتاخد عدد ضلف من المستخدم. */
+    private val extendedDoorTypes = setOf(
+        "tall_simple_doors", "tall_wooden_base", "wall_fixed_blakar", "wall_strainer", "wall_tray",
+        "glass_side", "shoe_cabinet_doors", "tv_screen_doors", "tv_screen_3_drawers",
+        "dressing_wardrobe_shelves"
     )
+
+    /** الأنواع الجديدة اللي بتاخد عدد أدراج من المستخدم (الباقي عدده ثابت في الوثيقة). */
+    private val extendedDrawerCountTypes = setOf("dressing_drawers_vanity")
+
+    /** ارتفاع الدرج إعداد للأنواع القديمة بس؛ الجديدة ارتفاعاتها ثابتة في §٩. */
+    fun usesDrawerHeight(key: String): Boolean = !extended.contains(key)
+
+    /**
+     * أعداد ثابتة للأنواع اللي تركيبتها معروفة (ضلف/أدراج) عشان الرسمة والملخص
+     * يبانوا صح من غير ما المستخدم يدخلها: (رفوف، ضلف، أدراج).
+     */
+    fun fixedCounts(key: String): Triple<Int, Int, Int>? = when (key) {
+        "ground_three_door_divider" -> Triple(0, 3, 0)
+        "wall_three_door_divider" -> Triple(0, 3, 0)
+        "tv_screen_doors" -> Triple(0, 2, 0)
+        "tv_screen_3_drawers" -> Triple(0, 2, 3)
+        "dressing_horizontal_drawer" -> Triple(0, 0, 1)
+        "dressing_horizontal_2_drawers" -> Triple(0, 0, 2)
+        else -> null
+    }
 
     fun byKey(key: String): UnitType? = all.firstOrNull { it.key == key }
 
@@ -113,16 +107,22 @@ object UnitTypes {
 
     val noDoorTypes: Set<String> = noShelfTypes + setOf("dressing_wooden_plinth")
 
-    fun hasShelves(key: String): Boolean = !noShelfTypes.contains(key)
+    fun hasShelves(key: String): Boolean =
+        if (extended.contains(key)) extendedShelfTypes.contains(key) else !noShelfTypes.contains(key)
 
-    fun hasDoors(key: String): Boolean = !noDoorTypes.contains(key)
+    fun hasDoors(key: String): Boolean =
+        if (extended.contains(key)) extendedDoorTypes.contains(key) else !noDoorTypes.contains(key)
 
     /** الجزء الثابت: أي نوع فيه fixed أو dressing_drawers_vanity. */
-    fun hasFixedPart(key: String): Boolean = key.contains("fixed") || key == "dressing_drawers_vanity"
+    fun hasFixedPart(key: String): Boolean =
+        if (extended.contains(key)) key == "wall_fixed_blakar"
+        else key.contains("fixed") || key == "dressing_drawers_vanity"
 
     /** الأنواع اللي بتاخد عدد أدراج وارتفاع درج. */
-    fun hasDrawers(key: String): Boolean = key == "drawers" || key == "drawers_bottom_rail" ||
-        key == "custom_drawers" || key.contains("turbo") || key.contains("drawer")
+    fun hasDrawers(key: String): Boolean =
+        if (extended.contains(key)) extendedDrawerCountTypes.contains(key)
+        else key == "drawers" || key == "drawers_bottom_rail" ||
+            key == "custom_drawers" || key.contains("turbo") || key.contains("drawer")
 
     /** نوع الضلفة (مفصلي/قلاب) بيتعرض للعلوي في النسخة الأولى. */
     fun hasDoorTypeChoice(key: String): Boolean = key == WALL || key == WALL_FIXED

@@ -63,7 +63,7 @@ class PartsEngine(private val s: AppSettings) {
         UnitTypes.WALL -> wall(u, fixed = false)
         UnitTypes.WALL_FIXED -> wall(u, fixed = true)
         UnitTypes.DRAWERS -> drawers(u)
-        else -> emptyList()
+        else -> Extended.parts(u, s)
     }
 
     // ===== خزانة سفلية / أرضي ثابت / وحدة حوض / حوض ثابت =====

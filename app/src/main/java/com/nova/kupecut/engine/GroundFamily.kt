@@ -1,0 +1,120 @@
+package com.nova.kupecut.engine
+
+import com.nova.kupecut.model.Part
+import com.nova.kupecut.model.UnitSpec
+
+/**
+ * عائلة الوحدات الأرضية الجديدة (§٩): قاطع ٣ ضلف · ٣ تربو · الأدراج المركّبة.
+ * كل صف مأخوذ حرفيًا من جدول النوع في الوثيقة.
+ */
+object GroundFamily {
+
+    /** قاطوع: D − ٢٫٥ (§٩). */
+    private const val PARTITION_DEPTH = 2.5
+    /** ارتفاع جانب الدرج الصغير (ثابت مقاس في الوثيقة). */
+    private const val SMALL_DRAWER_SIDE_H = 12.0
+    /** ارتفاع وش الدرج الصغير: ١٦٫١. */
+    private const val SMALL_DRAWER_FRONT_H = 16.1
+    /** ارتفاع جانب الدرج الكبير الواحد: H − ٤٦. */
+    private const val LARGE_SIDE_H_SINGLE = 46.0
+    /** ارتفاع جانب درجين كبار: H − ٥٣. */
+    private const val LARGE_SIDE_H_DOUBLE = 53.0
+    /** وش الدرج الكبير الواحد: H − ٤٤. */
+    private const val LARGE_FRONT_SINGLE = 44.0
+    /** وش الدرج الكبير لما يكون اتنين: H/2 − ١٤. */
+    private const val LARGE_FRONT_DOUBLE = 14.0
+    /** طول جانب الدرج «م جانبية»: W − ٩٫٨. */
+    private const val SIDE_LENGTH_CLEARANCE = 9.8
+    /** طول جانب الدرج «م سفلية»: W − ٨٫٤. */
+    private const val BOX_LENGTH_CLEARANCE = 8.4
+    /** عمق الدرج: D − ٨ (نفس ثابت §٨.٥). */
+    private const val DRAWER_DEPTH_CLEARANCE = 8.0
+    /** عرض قاع الدرج «م جانبية»: W − ٨٫٢ = W − ٢×ct − ٢٫٦ − ظـ. */
+    private const val BOTTOM_SIDE = 8.2
+    /** عرض قاع الدرج «م سفلية»: W − ٦٫٤ = W − ٤٫٤ − ظـ. */
+    private const val BOTTOM_BOX = 6.4
+    /** عمق قاع الدرج: D − ١٠ = D − ٨ − ظـ. */
+    private const val BOTTOM_DEPTH = 10.0
+
+    fun parts(u: UnitSpec, c: ExtendedCtx): List<Part> = when (u.type) {
+        "ground_three_door_divider" -> threeDoorDivider(u, c)
+        "three_turbo" -> threeTurbo(u, c)
+        "one_small_16_two_large_side" -> smallLarge(u, c, side = true, twoLarge = true)
+        "one_small_16_two_large_bottom" -> smallLarge(u, c, side = false, twoLarge = true)
+        "two_small_20_one_large_side" -> smallLarge(u, c, side = true, twoLarge = false)
+        "two_small_20_one_large_bottom" -> smallLarge(u, c, side = false, twoLarge = false)
+        else -> emptyList()
+    }
+
+    /** ارضي بها قاطع ٣ ضلف: الضلف ٣ دايمًا (§٩.١). */
+    private fun threeDoorDivider(u: UnitSpec, c: ExtendedCtx): List<Part> {
+        val w = u.width
+        val h = u.height
+        val d = u.depth
+        val out = mutableListOf<Part>()
+        out += c.p("قاعدة", d, if (c.baseFull) w else w - c.t2, 1, c.baseCode)
+        out += c.p("مراية أمامية", c.mw, w - c.t2, 1, c.frontMirrorCode)
+        out += c.p("مراية خلفية", c.mw, w - c.t2, 1, c.backMirrorCode, c.thin)
+        out += c.p("جانب أيمن", d, h, 1, c.sidesCode)
+        out += c.p("جانب أيسر", d, h, 1, c.sidesCode)
+        out += c.p("قاطوع", d - PARTITION_DEPTH, h - c.t2, 1, "")
+        out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
+        out += c.p("ضلفة", w / 3 - c.dwd, h - c.lowerHandle, 3, c.doorCode)
+        return out
+    }
+
+    /** وحدة ٣ تربو: ٣ أدراج، كل درج عارضتين عرض وعارضتين عمق + وش (§٩ و§٩.١). */
+    private fun threeTurbo(u: UnitSpec, c: ExtendedCtx): List<Part> {
+        val w = u.width
+        val h = u.height
+        val d = u.depth
+        val out = mutableListOf<Part>()
+        out += c.p("قاعدة", d, if (c.baseFull) w else w - c.t2, 1, c.baseCode)
+        out += c.p("مرايا أمامية (عارضة)", c.mw, w - c.t2, 1, c.frontMirrorCode)
+        out += c.p("مرايا خلفية (عارضة)", c.mw, w - c.t2, 1, c.backMirrorCode, c.thin)
+        out += c.p("جانب أيمن", d, h, 1, c.sidesCode)
+        out += c.p("جانب أيسر", d, h, 1, c.sidesCode)
+        out += c.p("عارضة عرض الدرج", 8.0, w - SIDE_LENGTH_CLEARANCE, 6, c.drawerWidthCode)
+        out += c.p("عارضة عمق الدرج", 8.0, d - DRAWER_DEPTH_CLEARANCE, 6, c.drawerDepthCode)
+        out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
+        out += c.p("وش درج", w - c.dwd, h / 3 - c.lowerHandle - 0.8, 3, c.doorCode)
+        return out
+    }
+
+    /**
+     * الأربعة أنواع المركّبة: درج صغير (١٦ أو ٢٠ سم) + درج كبير.
+     * [side] = الدرج م جانبية (الطول W − ٩٫٨، القاع W − ٨٫٢)،
+     * وإلا م سفلية (الطول W − ٨٫٤، القاع W − ٦٫٤). [twoLarge] = درجين كبار.
+     */
+    private fun smallLarge(u: UnitSpec, c: ExtendedCtx, side: Boolean, twoLarge: Boolean): List<Part> {
+        val w = u.width
+        val h = u.height
+        val d = u.depth
+        val out = mutableListOf<Part>()
+        val len = if (side) w - SIDE_LENGTH_CLEARANCE else w - BOX_LENGTH_CLEARANCE
+        val bottomW = if (side) w - BOTTOM_SIDE else w - BOTTOM_BOX
+        val largeSideH = if (twoLarge) h - LARGE_SIDE_H_DOUBLE else h - LARGE_SIDE_H_SINGLE
+        val largeFrontH = if (twoLarge) h / 2 - LARGE_FRONT_DOUBLE else h - LARGE_FRONT_SINGLE
+
+        out += c.p("قاعدة", d, if (c.baseFull) w else w - c.t2, 1, c.baseCode)
+        out += c.p("مرايا أمامية (عارضة)", c.mw, w - c.t2, 1, c.frontMirrorCode)
+        // «م جانبية» بتاخد مراية أمامية تانية، و«م سفلية» بتاخد مراية خلفية (جدول §٩)
+        if (side) out += c.p("مراية أمامية", c.mw, w - c.t2, 1, c.frontMirrorCode)
+        else out += c.p("مرايا خلفية (عارضة)", c.mw, w - c.t2, 1, c.backMirrorCode, c.thin)
+        out += c.p("جانب أيمن", d, h, 1, c.sidesCode)
+        out += c.p("جانب أيسر", d, h, 1, c.sidesCode)
+        out += c.p(if (side) "عرض جانب درج صغير" else "عرض صندوق درج صغير",
+            SMALL_DRAWER_SIDE_H, len, if (twoLarge) 2 else 4, c.drawerWidthCode)
+        out += c.p("عمق درج صغير", SMALL_DRAWER_SIDE_H, d - DRAWER_DEPTH_CLEARANCE,
+            if (twoLarge) 2 else 4, c.drawerDepthCode)
+        out += c.p(if (side) "عرض جانب درج كبير" else "عرض صندوق درج كبير",
+            largeSideH, len, if (twoLarge) 4 else 2, c.drawerWidthCode)
+        out += c.p("عمق درج كبير", largeSideH, d - DRAWER_DEPTH_CLEARANCE,
+            if (twoLarge) 4 else 2, c.drawerDepthCode)
+        out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
+        out += c.p("قاع درج", bottomW, d - BOTTOM_DEPTH, 3, "", c.thin)
+        out += c.p("وش درج صغير", w - c.dwd, SMALL_DRAWER_FRONT_H, if (twoLarge) 1 else 2, c.doorCode)
+        out += c.p("وش درج كبير", w - c.dwd, largeFrontH, if (twoLarge) 2 else 1, c.doorCode)
+        return out
+    }
+}
