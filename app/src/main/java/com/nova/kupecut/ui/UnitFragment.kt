@@ -62,6 +62,11 @@ class UnitFragment : BaseFragment() {
             if (u.copies > 1) addView(Ui.kv(ctx, "عدد الوحدات", u.copies.toString()))
         })
 
+        val settings = SettingsStore.load(ctx)
+        val parts = PartsEngine(settings).parts(u)
+        val waste = settings.edgeBandingWastePerSize
+        val warnings = PartWarnings.byIndex(u, parts)
+
         content.addView(Ui.button(ctx, "تصدير PDF للوحدة", primary = false) {
             val rows = parts.mapIndexed { i, part ->
                 listOf(
@@ -94,11 +99,6 @@ class UnitFragment : BaseFragment() {
             )
             (activity as? MainActivity)?.push(PdfPreviewFragment.newInstance(file.absolutePath, "أجزاء الوحدة"))
         })
-        val settings = SettingsStore.load(ctx)
-        val parts = PartsEngine(settings).parts(u)
-        val waste = settings.edgeBandingWastePerSize
-        val warnings = PartWarnings.byIndex(u, parts)
-
         content.addView(Ui.card(ctx) {
             addView(Ui.value(ctx, "قائمة الأجزاء"))
             addView(Ui.sub(ctx, "القياسات بالسنتيمتر — العرض × الارتفاع. دوس على أي سطر تشوف تفاصيله."))
