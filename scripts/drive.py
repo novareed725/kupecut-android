@@ -73,17 +73,34 @@ def tap(x, y, wait=1.4):
     time.sleep(wait)
 
 
-def tap_text(*needles, cls=None, tries=4, wait=1.5):
+def find_text(needles, cls=None):
+    for n in nodes(dump()):
+        hay = norm(n["text"]) + "|" + norm(n["desc"])
+        if cls and cls not in n["cls"]:
+            continue
+        if all(norm(s) in hay for s in needles):
+            return n
+    return None
+
+
+def scroll_to(needles, cls=None, max_scrolls=6):
+    for i in range(max_scrolls + 1):
+        n = find_text(needles, cls)
+        if n and 120 < n["cy"] < 1420:
+            return n
+        scroll()
+    return find_text(needles, cls)
+
+
+def tap_text(*needles, cls=None, tries=3, wait=1.5):
     for _ in range(tries):
-        ns = nodes(dump())
-        for n in ns:
-            hay = norm(n["text"]) + "|" + norm(n["desc"])
-            if cls and cls not in n["cls"]:
-                continue
-            if all(norm(s) in hay for s in needles):
-                log("tap", needles, "->", n["text"][:30])
-                tap(n["cx"], n["cy"])
-                return True
+        n = find_text(needles, cls)
+        if n:
+            if not (120 < n["cy"] < 1420):
+                n = scroll_to(needles, cls) or n
+            log("tap", needles, "->", n["text"][:30], n["cy"])
+            tap(n["cx"], n["cy"])
+            return True
         time.sleep(wait)
     log("MISS", needles)
     return False
@@ -117,6 +134,13 @@ def set_edit(idx, value, tag=""):
         es = edits()
         if idx < len(es):
             n = es[idx]
+            guard = 0
+            while n["cy"] > 1380 and guard < 5:
+                scroll()
+                es = edits()
+                if idx < len(es):
+                    n = es[idx]
+                guard += 1
             tap(n["cx"], n["cy"])
             adb("shell", "input", "keyevent", "123")
             for _ in range(10):
@@ -185,6 +209,14 @@ def main():
     screencap("07-unit-parts")
     scroll()
     screencap("08-unit-parts-scrolled")
+
+    tap_text("تصديرPDFللوحدة")
+    time.sleep(3)
+    ensure_app("pdf")
+    save_nodes("08b-pdf-preview", nodes(dump()))
+    screencap("08b-pdf-preview")
+    adb("shell", "input", "keyevent", "4")
+    time.sleep(1.5)
 
     tap_text("إعداداتالتقطيع")
     time.sleep(2)

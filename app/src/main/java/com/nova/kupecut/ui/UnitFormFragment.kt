@@ -108,17 +108,15 @@ class UnitFormFragment : BaseFragment() {
         }
         addView(supported)
 
-        addView(Ui.label(ctx, "باقي الأنواع (قريبًا)"))
-        val soon = ChipGroup(ctx).apply { isSingleSelection = false }
-        UnitTypes.all.filter { !UnitTypes.isSupported(it.key) }.forEach { t ->
-            soon.addView(Chip(ctx).apply {
-                text = t.label
-                isCheckable = false
-                isEnabled = false
-                isClickable = false
-                textSize = 14f
-            })
-        }
-        addView(soon)
+        val soonCount = UnitTypes.all.count { !UnitTypes.isSupported(it.key) }
+        addView(Ui.sub(ctx, "باقي $soonCount نوع هيتفتحوا في تحديث جاي."))
+        addView(Ui.button(ctx, "شوف باقي الأنواع", primary = false) {
+            val names = UnitTypes.all.filter { !UnitTypes.isSupported(it.key) }.joinToString(" · ") { it.label }
+            androidx.appcompat.app.AlertDialog.Builder(ctx)
+                .setTitle("باقي الأنواع — قريبًا")
+                .setMessage(names)
+                .setPositiveButton("تمام", null)
+                .show()
+        })
     }
 }
