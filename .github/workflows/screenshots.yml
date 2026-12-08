@@ -40,6 +40,9 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Emulator screenshots
+        env:
+          # FAST=1: الشاشات الأربعة المطلوبة للمراجعة بس (رئيسية، قايمة الأنواع، فورم، جدول قطع).
+          FAST: "1"
         uses: ReactiveCircus/android-emulator-runner@v2
         with:
           api-level: 30
