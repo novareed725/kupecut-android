@@ -124,8 +124,19 @@ class SiteComparisonTest {
                 if (p.qty != r.getInt("qty")) diffs += "«$siteName» الكمية: عندنا ${p.qty} / الموقع ${r.getInt("qty")}"
                 val se = if (r.isNull("edge_code")) "" else r.getString("edge_code")
                 if (p.edge != se) diffs += "«$siteName» كود الشريط: عندنا «${p.edge}» / الموقع «$se»"
+                // §٢٤.١٣: متر الشريط لكل قطعة (الحزمة فيها الحقل، بنقارنه لو موجود)
+                if (!r.isNull("edge_m") && r.has("edge_m")) {
+                    val sm = r.getDouble("edge_m")
+                    val om = com.nova.kupecut.engine.EdgeMeters.meters(p, s.edgeBandingWastePerSize)
+                    if (abs(om - sm) > 0.002) diffs += "«$siteName» متر الشريط: عندنا ${f(om)} / الموقع ${f(sm)}"
+                }
             }
             oursByName.forEach { (n, rest) -> if (rest.isNotEmpty()) struct += "قطعة زيادة عندنا: «$n» ×${rest.sumOf { it.qty }}" }
+            val refTot = c.optDouble("total_edge_band_m", Double.NaN)
+            if (!refTot.isNaN()) {
+                val ourTot = com.nova.kupecut.engine.EdgeMeters.total(ours, s.edgeBandingWastePerSize)
+                if (abs(ourTot - refTot) > 0.003) diffs += "إجمالي الشريط: عندنا ${f(ourTot)} / الموقع ${f(refTot)}"
+            }
             if (struct.isNotEmpty()) diffs.addAll(0, struct)
             unmapped.forEach { diffs += "الحالة $id: حقل `$it` مش مدعوم عندنا (لازم يتضاف أو نقرر إنه مش مستخدم)" }
             if (diffs.isEmpty()) { ok++; out.append("OK   $id (${c.getString("type")})\n") }

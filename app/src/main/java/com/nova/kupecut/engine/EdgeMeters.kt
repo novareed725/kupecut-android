@@ -15,9 +15,10 @@ object EdgeMeters {
 
     /** الأجناب اللي بياخدها الكود على قطعة مقاسها w × h (الطول = الضلع الأكبر). */
     fun sidesOf(code: String, w: Double, h: Double): List<Double> {
-        val long = maxOf(w, h)
-        val short = minOf(w, h)
-        return when (code.trim().uppercase()) {
+        // §٢٤.١٣: فوق/تحت = العرض، يمين/شمال = الارتفاع — مش الضلع الأكبر.
+        val long = h
+        val short = w
+        return when (code.trim().uppercase().replace(Regex("-.*$"), "")) {
             "I", "IM" -> listOf(long)                      // شريط طول (مفحار عكس = نفس الأمتار)
             "II", "IIM" -> listOf(long, long)              // شريط 2 طول
             "O", "OM", "-" -> listOf(long, short, long, short)  // داير
@@ -72,7 +73,7 @@ object EdgeMeters {
     }
 
     /** إجمالي أمتار الشريط لكل الأجزاء. */
-    fun total(parts: List<Part>, wasteCm: Double): Double = parts.sumOf { meters(it, wasteCm) }
+    fun total(parts: List<Part>, wasteCm: Double): Double = parts.sumOf { maxOf(0.0, meters(it, wasteCm)) }
 
     /** عدد الأجناب المشرّطة في القايمة كلها. */
     fun totalSides(parts: List<Part>): Int =
