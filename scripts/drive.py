@@ -124,6 +124,18 @@ def search(needles, cls=None, down=7):
     return None
 
 
+def open_drawer():
+    """القائمة الجانبية: بنلاقي أيقونة القائمة في الهيدر وندوس عليها."""
+    for _ in range(3):
+        for n in nodes(dump()):
+            if norm(n["desc"]).startswith("القائمة") or norm(n["text"]) == "قائمة":
+                tap(n["cx"], n["cy"], wait=1.2)
+                return True
+        time.sleep(0.8)
+    log("MISS drawer button")
+    return False
+
+
 def tap_text(*needles, cls=None, tries=3, wait=1.5):
     for attempt in range(tries):
         n = search(needles, cls)
@@ -356,6 +368,7 @@ def main():
             log("MISS sink card", tag)
 
     # مشروع فيه 40 وحدة — تصدير PDF للمشروع ولازم يعدّي صفحة
+    open_drawer()
     tap_text("المشاريع")
     time.sleep(3)
     scroll_top()
@@ -386,6 +399,7 @@ def main():
 
     # قايمة نوع الوحدة المنسدلة: عناوين أقسام واضحة وكل نوع تحت قسمه
     scroll_top()
+    open_drawer()
     tap_text("المشاريع")
     time.sleep(2.5)
     pick_proj = search(["مطبختجريبي"], down=4) or search(["مشروعكبيرللاختبار"], down=4)
@@ -422,6 +436,7 @@ def main():
 
     # كل الأنواع: صفحة الوحدة والرسمة والجدول والـPDF لكل نوع محسوب
     scroll_top()
+    open_drawer()
     tap_text("المشاريع")
     time.sleep(2.5)
     allp = None if FAST else search(["كلالأنواع"], down=5)
@@ -474,6 +489,7 @@ def main():
     screencap("08-settings-scrolled")
 
     scroll_top()
+    open_drawer()
     tap_text("المشاريع")
     time.sleep(2)
     ensure_app("projects")

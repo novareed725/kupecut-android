@@ -55,14 +55,14 @@ class DashboardFragment : BaseFragment() {
         bar.addView(View(ctx).apply {
             layoutParams = LinearLayout.LayoutParams(0, 1, 1f)
         })
-        bar.addView(
-            Ui.iconButton(
-                ctx, R.drawable.ic_menu, R.color.ink, R.color.surface_alt, R.color.line,
-                sizeDp = 40, iconDp = 20
-            ) {
-                (activity as? MainActivity)?.openDrawer()
-            }
-        )
+        val menuBtn = Ui.iconButton(
+            ctx, R.drawable.ic_menu, R.color.ink, R.color.surface_alt, R.color.line,
+            sizeDp = 40, iconDp = 20
+        ) {
+            (activity as? MainActivity)?.openDrawer()
+        }
+        menuBtn.contentDescription = "القائمة"
+        bar.addView(menuBtn)
         return bar
     }
 
