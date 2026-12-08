@@ -254,6 +254,25 @@ class DesignerView(context: Context) : View(context) {
                     }
                 }
             }
+
+            // ضلف النموذج: معلومة على النموذج (عدد + خامة)، بتترسم شريط رفيع فوق الفتحة
+            // عشان التقسيم الداخلي يفضل باين — زي السبيك §٣١.
+            val dc = d.doorCountOf(op.id)
+            if (dc > 0) {
+                val fill = when (d.doorMaterialOf(op.id)) {
+                    "glass" -> "#BFE3F2"
+                    "mirror" -> "#CDD5E0"
+                    else -> "#B9DED8"
+                }
+                val band = 5f * dens
+                val stepW = L(op.w) / dc
+                for (k in 0 until dc) {
+                    val lx = X(op.x) + stepW * k
+                    p.style = Paint.Style.FILL
+                    p.color = Color.parseColor(fill)
+                    canvas.drawRect(lx + 1f, Y(op.y) + 1f, lx + stepW - 1f, Y(op.y) + 1f + band, p)
+                }
+            }
             canvas.restore()
 
             // إطار الفتحة + مقاسها

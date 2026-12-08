@@ -80,6 +80,17 @@ class DesignerFragment : BaseFragment() {
                 v.toDoubleOrNull()?.let { if (it in 0.6..4.0) { d.thicknessCm = it; redraw() } }
             })
             addView(row2)
+            addView(Ui.chips(ctx, "الارتفاع", listOf(
+                "220" to "٢٢٠", "230" to "٢٣٠", "240" to "٢٤٠", "240d" to "دريسنج ٢٤٠"
+            ), when (d.height) {
+                220.0 -> "220"
+                230.0 -> "230"
+                240.0 -> "240"
+                else -> ""
+            }) { key ->
+                d.height = if (key == "240d") 240.0 else key.toDouble()
+                redraw()
+            })
             addView(Ui.chips(ctx, "طريقة التجميع", listOf("sides" to "الجنبان كاملان", "base" to "القاعدة والبرنيطة كاملتان"),
                 if (d.sidesFull) "sides" else "base") { key ->
                 d.sidesFull = key == "sides"; redraw()
