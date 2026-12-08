@@ -212,7 +212,7 @@ object DressingFamily {
         out += c.p("فيلر", TOWER_FILLER_W, tower, 2, c.fillerCode)
         out += c.p("عرض الدرج", dh - WARDROBE_DRAWER_DROP, w - WARDROBE_DRAWER_LEN, 2 * dc, c.drawerWidthCode)
         out += c.p("عمق الدرج", dh - WARDROBE_DRAWER_DROP, d - WARDROBE_DRAWER_DEPTH, 2 * dc, c.drawerDepthCode)
-        out += c.p("قاع درج", w - WARDROBE_BOTTOM_W, d - WARDROBE_BOTTOM_D, (dc - 1).coerceAtLeast(1), "", c.thin)
+        out += c.p("قاع درج", w - WARDROBE_BOTTOM_W, d - WARDROBE_BOTTOM_D, (dc - 1).coerceAtLeast(0), "", c.thin)
         out += c.p("وش الدرج", w - WARDROBE_FACE_W, dh, dc, c.doorCode)
         out += c.p("عرض درج البناطيل", dh - WARDROBE_DRAWER_DROP, w - WARDROBE_DRAWER_LEN, 2, c.drawerWidthCode)
         out += c.p("عمق درج البناطيل", dh - WARDROBE_DRAWER_DROP, d - WARDROBE_DRAWER_DEPTH, 2, c.drawerDepthCode)
@@ -298,7 +298,7 @@ object DressingFamily {
         // §١٤: وش وظهر OM · جوانب OM · شرائح II
         out += c.p("وش وظهر", w - c.t2, h - c.overlap, 2, "OM")
         out += c.p("جوانب", d, h - c.overlap, 2, "OM")
-        out += c.p("شرائح", d - c.t2, h - c.overlap, 2, c.slatsCode)
+        out += c.p("شرائح", d - c.t2, h - c.overlap, u.shelfCount, c.slatsCode)
         return out
     }
 }

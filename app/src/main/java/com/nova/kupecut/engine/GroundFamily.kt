@@ -11,6 +11,7 @@ object GroundFamily {
 
     /** قاطوع: D − ٢٫٥ (§٩). */
     private const val PARTITION_DEPTH = 2.5
+    private const val DIVIDER_SHELF_W = 2.7
     /** ارتفاع جانب الدرج الصغير (ثابت مقاس في الوثيقة). */
     private const val SMALL_DRAWER_SIDE_H = 12.0
     /** ارتفاع وش الدرج الصغير: ١٦٫١. */
@@ -217,6 +218,8 @@ object GroundFamily {
         out += c.p("قاطوع", d - PARTITION_DEPTH, h - c.t2, 1, c.partitionCode)
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         out += c.p("ضلفة", w / 3 - c.dwd, h - c.lowerHandle, 3, c.doorCode)
+        if (u.smallShelfCount > 0) out += c.p("رف صغير", d - c.sdd, w / 3 - DIVIDER_SHELF_W, u.smallShelfCount, "I")
+        if (u.largeShelfCount > 0) out += c.p("رف كبير", d - c.sdd, 2 * w / 3 - DIVIDER_SHELF_W, u.largeShelfCount, "I")
         return out
     }
 
