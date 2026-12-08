@@ -81,7 +81,8 @@ class PartsEngine(private val s: AppSettings) {
         if (fixed) {
             out += Part("مراية تركيب", mw, h - t2, 1, "")
             out += Part("الجزء الثابت", u.fixedPart + FIXED_PART_OFFSET - mw, h, 1, "")
-            out += Part("حشوة", mw, doorH, 2, "")
+            // الحشوة = mw x (H - hph(e)) من غير خصم ارتفاع ضلفة الأرضي (جدول التحقق 8.7ب: 8x76.5)
+            out += Part("حشوة", mw, h - lowerHandle, 2, "")
         }
 
         if (n > 0) {
