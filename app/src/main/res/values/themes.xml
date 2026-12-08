@@ -3,6 +3,11 @@
     <style name="Theme.Kupecut" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/brand</item>
         <item name="colorSecondary">@color/accent</item>
+        <item name="colorSecondaryContainer">@color/accent_soft</item>
+        <item name="colorOnSecondaryContainer">@color/brand_dark</item>
+        <item name="colorSurfaceVariant">@color/bg</item>
+        <item name="colorOutline">@color/line</item>
+        <item name="colorOnSurfaceVariant">@color/ink_soft</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorPrimaryContainer">@color/brand_soft</item>
         <item name="colorOnPrimaryContainer">@color/brand_dark</item>

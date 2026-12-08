@@ -16,8 +16,6 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
-import com.google.android.material.textfield.TextInputEditText
-import com.google.android.material.textfield.TextInputLayout
 import com.nova.kupecut.R
 import java.util.Locale
 
@@ -212,24 +210,42 @@ object Ui {
         value: String,
         numeric: Boolean = true,
         onChange: (String) -> Unit
-    ): TextInputLayout {
-        val til = TextInputLayout(ctx).apply {
-            hint = label
-            boxBackgroundMode = TextInputLayout.BOX_BACKGROUND_OUTLINE
-            setPadding(0, ctx.dp(6), 0, ctx.dp(6))
+    ): LinearLayout {
+        val wrap = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
-            )
+            ).apply { topMargin = ctx.dp(6); bottomMargin = ctx.dp(6) }
         }
-        val et = TextInputEditText(ctx).apply {
+        wrap.addView(TextView(ctx).apply {
+            text = label
+            textSize = 13.5f
+            setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
+            setPadding(ctx.dp(2), 0, ctx.dp(2), ctx.dp(4))
+        })
+        val box = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            background = GradientDrawable().apply {
+                setColor(ContextCompat.getColor(ctx, R.color.surface))
+                cornerRadius = ctx.dp(12).toFloat()
+                setStroke(ctx.dp(1), ContextCompat.getColor(ctx, R.color.line))
+            }
+            setPadding(ctx.dp(12), ctx.dp(4), ctx.dp(12), ctx.dp(4))
+        }
+        val et = android.widget.EditText(ctx).apply {
             setText(value)
-            inputType = if (numeric) InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL else InputType.TYPE_CLASS_TEXT
             textSize = 18f
+            setTextColor(ContextCompat.getColor(ctx, R.color.ink))
+            setBackgroundColor(Color.TRANSPARENT)
+            inputType = if (numeric) InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL else InputType.TYPE_CLASS_TEXT
+            setPadding(0, ctx.dp(8), 0, ctx.dp(8))
+            minHeight = ctx.dp(44)
         }
         et.doAfterTextChanged { onChange(it?.toString() ?: "") }
-        til.addView(et)
-        return til
+        box.addView(et)
+        wrap.addView(box)
+        return wrap
     }
 
     fun chips(
