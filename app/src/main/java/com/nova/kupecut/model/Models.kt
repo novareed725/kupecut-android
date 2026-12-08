@@ -17,6 +17,11 @@ data class UnitSpec(
     var drawerCount: Int = 0,
     var drawerHeight: Double = 0.0,
     var doorType: String = "hinged",
+    /**
+     * حوض بين المرايات العلوية — بيظهر في الرسم بس، ومش بيدخل في حساب القطع.
+     * أرضية لنوعي «وحدة حوض» و«وحدة حوض ثابت» لما معادلاتهم توصل.
+     */
+    var hasSink: Boolean = false,
     /** علامة «اتقطعت» لكل جزء في قائمة الأجزاء (مفتاح = ترتيب الجزء). */
     var cutMarks: MutableMap<Int, Boolean> = mutableMapOf()
 )

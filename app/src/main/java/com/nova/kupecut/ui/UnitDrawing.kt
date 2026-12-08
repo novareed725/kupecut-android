@@ -186,6 +186,20 @@ object UnitDrawing {
             }
         }
 
+        // الحوض: بيتزبط بين المرايات العلوية — رسم بس، ومش بيدخل في حساب القطع
+        if (u.hasSink) {
+            val sw = dw * 0.72f
+            val sh = (dh * 0.20f).coerceAtMost(dh * 0.35f)
+            val sink = RectF(
+                front.left + (dw - sw) / 2f,
+                front.top + dh * 0.06f,
+                front.left + (dw + sw) / 2f,
+                front.top + dh * 0.06f + sh
+            )
+            c.drawRoundRect(sink, sh * 0.25f, sh * 0.25f, inner)
+            c.drawCircle(sink.right - sw * 0.16f, sink.centerY(), sh * 0.07f, inner)
+        }
+
         // الجزء الثابت
         if (UnitTypes.hasFixedPart(u.type) && u.fixedPart > 0) {
             val fh = (u.fixedPart.toFloat() * scale).coerceAtMost(dh * 0.5f)

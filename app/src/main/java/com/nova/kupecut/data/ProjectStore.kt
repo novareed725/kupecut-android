@@ -37,6 +37,7 @@ object ProjectStore {
                             drawerCount = u.optInt("drawerCount", 0),
                             drawerHeight = u.optDouble("drawerHeight", 0.0),
                             doorType = u.optString("doorType", "hinged"),
+                            hasSink = u.optBoolean("hasSink", false),
                             cutMarks = readMarks(u.optJSONObject("cutMarks"))
                         )
                     )
@@ -94,6 +95,7 @@ object ProjectStore {
                 uo.put("drawerCount", u.drawerCount)
                 uo.put("drawerHeight", u.drawerHeight)
                 uo.put("doorType", u.doorType)
+                uo.put("hasSink", u.hasSink)
                 val marks = JSONObject()
                 u.cutMarks.forEach { (k, v) -> if (v) marks.put(k.toString(), true) }
                 uo.put("cutMarks", marks)
