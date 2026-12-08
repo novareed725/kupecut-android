@@ -45,9 +45,11 @@ class WardrobeDesigner(
         data class Shelves(
             override val id: String,
             override val openingId: String,
+            /** equal · ratio (نسب من ارتفاع الفتحة) · custom (ارتفاعات بالسم) */
             val mode: String = "equal",
             val count: Int = 3,
             val heights: List<Double> = emptyList(),
+            val ratios: List<Double> = emptyList(),
             val vertical: Boolean = false
         ) : Content()
 
@@ -67,6 +69,13 @@ class WardrobeDesigner(
             override val id: String,
             override val openingId: String,
             val count: Int = 2
+        ) : Content()
+
+        /** سكة (rail) — بتترسم وبس، ومابتطلّعش قطع في البروتوتايب. */
+        data class Rail(
+            override val id: String,
+            override val openingId: String,
+            val count: Int = 1
         ) : Content()
     }
 
@@ -164,6 +173,63 @@ class WardrobeDesigner(
         return null
     }
 
+    /**
+     * أعمدة بنسب: avail = W − 2T − (n−1)T، وكل عمود = avail × f_i،
+     * وإزاحة القاطع = مجموع عرض الأعمدة اللي قبله + T لكل قاطع.
+     */
+    fun setColumns(fracs: List<Double>) {
+        dividers.clear()
+        contents.clear()
+        if (fracs.size < 2) return
+        val avail = width - 2 * t - (fracs.size - 1) * t
+        var parent = "root"
+        for (i in 0 until fracs.size - 1) {
+            val id = "d" + (i + 1)
+            dividers.add(
+                Divider(
+                    id, parent, vertical = true,
+                    offsetCm = round2(avail * fracs[i]),
+                    origin = "left", depthMode = "shelf"
+                )
+            )
+            parent = "$id:b"
+        }
+    }
+
+    /** نموذج جاهز من معرض النماذج الستة. */
+    data class Template(
+        val id: String,
+        val name: String,
+        val w: Double,
+        val h: Double,
+        val d: Double,
+        val cols: List<Double>,
+        /** محتوى كل عمود بالترتيب من اليمين للشمال. */
+        val zones: List<List<Content>>
+    )
+
+    fun applyTemplate(tpl: Template) {
+        width = tpl.w
+        height = tpl.h
+        depth = tpl.d
+        setColumns(tpl.cols)
+        val ids = layout().openings.map { it.id }
+        val rtl = ids.reversed()
+        tpl.zones.forEachIndexed { ci, zs ->
+            val target = rtl.getOrNull(ci) ?: return@forEachIndexed
+            zs.forEachIndexed { k, c ->
+                val id = "z${ci}_$k"
+                val placed = when (c) {
+                    is Content.Shelves -> c.copy(id = id, openingId = target)
+                    is Content.Drawers -> c.copy(id = id, openingId = target)
+                    is Content.Doors -> c.copy(id = id, openingId = target)
+                    is Content.Rail -> c.copy(id = id, openingId = target)
+                }
+                contents.add(placed)
+            }
+        }
+    }
+
     /** فتحات متساوية: عدد القواطع المطلوب على أبعاد متساوية بالظبط. */
     fun equalSplit(n: Int) {
         dividers.clear()
@@ -194,6 +260,7 @@ class WardrobeDesigner(
 
     /** مواضع الرفوف من أعلى الفتحة بالسنتيمتر. */
     fun shelfPositions(op: Opening, c: Content.Shelves): List<Double> {
+        if (!c.vertical && c.mode == "ratio" && c.ratios.isNotEmpty()) return c.ratios.map { op.h * it }
         if (!c.vertical && c.mode == "custom" && c.heights.isNotEmpty()) return c.heights.sorted()
         val n = c.count.coerceAtLeast(1)
         val span = if (c.vertical) op.w else op.h
@@ -217,8 +284,8 @@ class WardrobeDesigner(
         val baseTopFull = !sidesFull
         out.add(Part("قاعدة", depth, if (baseTopFull) width else width - 2 * t, 1, "IIM"))
         out.add(Part("برنيطة", depth, if (baseTopFull) width else width - 2 * t, 1, "IIM"))
-        out.add(Part("جانب أيمن", depth, if (baseTopFull) height - t else height, 1, "OM"))
-        out.add(Part("جانب أيسر", depth, if (baseTopFull) height - t else height, 1, "OM"))
+        out.add(Part("جانب أيمن", depth, if (baseTopFull) height - 2 * t else height, 1, "OM"))
+        out.add(Part("جانب أيسر", depth, if (baseTopFull) height - 2 * t else height, 1, "OM"))
         if (hasBack) out.add(Part("ظهر", width - 2.0, height - 2.0, 1, "—"))
 
         for (dv in dividers) {
@@ -242,9 +309,14 @@ class WardrobeDesigner(
         for (c in contents) {
             val op = lay.openings.firstOrNull { it.id == c.openingId } ?: continue
             when (c) {
+                is Content.Rail -> Unit
                 is Content.Shelves -> {
                     val h = if (c.vertical) op.h else op.w
-                    val qty = if (c.mode == "custom" && !c.vertical) c.heights.size.coerceAtLeast(1) else c.count
+                    val qty = when {
+                        c.mode == "ratio" -> c.ratios.size.coerceAtLeast(1)
+                        c.mode == "custom" && !c.vertical -> c.heights.size.coerceAtLeast(1)
+                        else -> c.count
+                    }
                     out.add(Part("رف", depth - 5.0, h, qty, "I"))
                 }
                 is Content.Doors -> {
@@ -314,6 +386,7 @@ class WardrobeDesigner(
                 }
                 if (c.count > 20) out.add("عدد الأدراج أكبر من ٢٠.")
             }
+            if (c is Content.Rail) continue
             if (c is Content.Shelves) {
                 if (c.mode == "custom" && c.heights.any { it > op.h - t }) out.add("فيه رف على ارتفاع أكبر من ارتفاع الفتحة.")
                 if (c.count > 30) out.add("عدد الرفوف أكبر من ٣٠.")
@@ -323,6 +396,62 @@ class WardrobeDesigner(
     }
 
     fun totalPieces(): Int = parts().sumOf { it.qty }
+
+    companion object {
+        /** معرض النماذج الستة — نفس بيانات البروتوتايب بالحرف. */
+        fun templates(): List<Template> = listOf(
+            Template(
+                "t1", "٣ أقسام كلاسيك", 180.0, 220.0, 60.0, listOf(1.0 / 3, 1.0 / 3, 1.0 / 3),
+                listOf(
+                    listOf(Content.Rail("a", "", 1), Content.Shelves("b", "", mode = "ratio", ratios = listOf(0.72))),
+                    listOf(Content.Rail("c", "", 1), Content.Shelves("d", "", mode = "ratio", ratios = listOf(0.5, 0.72))),
+                    listOf(Content.Shelves("e", "", mode = "ratio", ratios = listOf(0.25, 0.5, 0.72)), Content.Drawers("f", "", count = 3, drawerHeight = 20.0, position = "bottom"))
+                )
+            ),
+            Template(
+                "t2", "١٨٠ سم · تعليق مزدوج", 180.0, 220.0, 60.0, listOf(0.5, 0.25, 0.25),
+                listOf(
+                    listOf(Content.Rail("a", "", 2)),
+                    listOf(Content.Shelves("b", "", mode = "ratio", ratios = listOf(0.2, 0.4, 0.6, 0.8))),
+                    listOf(Content.Drawers("c", "", count = 3, drawerHeight = 20.0, position = "bottom"))
+                )
+            ),
+            Template(
+                "t3", "٢١٠ سم · تعليق طويل", 210.0, 220.0, 60.0, listOf(0.43, 0.29, 0.28),
+                listOf(
+                    listOf(Content.Rail("a", "", 2)),
+                    listOf(Content.Rail("b", "", 1)),
+                    listOf(Content.Shelves("c", "", mode = "ratio", ratios = listOf(0.3, 0.6)), Content.Drawers("d", "", count = 3, drawerHeight = 20.0, position = "bottom"))
+                )
+            ),
+            Template(
+                "t4", "٢٤٠ سم · رفوف وأدراج", 240.0, 220.0, 60.0, listOf(0.375, 0.25, 0.1875, 0.1875),
+                listOf(
+                    listOf(Content.Rail("a", "", 2)),
+                    listOf(Content.Shelves("b", "", mode = "ratio", ratios = listOf(0.2, 0.4, 0.6, 0.8))),
+                    listOf(Content.Shelves("c", "", mode = "ratio", ratios = listOf(0.3, 0.6))),
+                    listOf(Content.Drawers("d", "", count = 3, drawerHeight = 20.0, position = "bottom"))
+                )
+            ),
+            Template(
+                "t5", "٣٠٠ سم · جدار كامل", 300.0, 220.0, 60.0, listOf(0.3, 0.3, 0.2, 0.2),
+                listOf(
+                    listOf(Content.Rail("a", "", 2)),
+                    listOf(Content.Rail("b", "", 1)),
+                    listOf(Content.Shelves("c", "", mode = "ratio", ratios = listOf(0.25, 0.5, 0.75))),
+                    listOf(Content.Drawers("d", "", count = 4, drawerHeight = 18.0, position = "bottom"))
+                )
+            ),
+            Template(
+                "t6", "دريسنج ٢٢٠", 220.0, 240.0, 60.0, listOf(0.34, 0.33, 0.33),
+                listOf(
+                    listOf(Content.Shelves("a", "", mode = "ratio", ratios = listOf(0.2)), Content.Rail("b", "", 1)),
+                    listOf(Content.Shelves("c", "", mode = "ratio", ratios = listOf(0.2, 0.4, 0.6, 0.8))),
+                    listOf(Content.Rail("d", "", 1), Content.Shelves("e", "", mode = "ratio", ratios = listOf(0.55)), Content.Drawers("f", "", count = 3, drawerHeight = 20.0, position = "bottom"))
+                )
+            )
+        )
+    }
 
     private fun round2(v: Double): Double = Math.round(v * 100.0) / 100.0
 
