@@ -50,7 +50,7 @@ class PdfPreviewFragment : BaseFragment() {
         try {
             val fd = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
             val renderer = PdfRenderer(fd)
-            for (i in 0 until renderer.numPages) {
+            for (i in 0 until renderer.pageCount) {
                 val page = renderer.openPage(i)
                 val scale = 2
                 val bmp = Bitmap.createBitmap(page.width * scale, page.height * scale, Bitmap.Config.ARGB_8888)
