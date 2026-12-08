@@ -271,8 +271,7 @@ class UnitFragment : BaseFragment() {
         index: Int,
         part: com.nova.kupecut.model.Part,
         warning: String?,
-        waste: Double,
-        boardThickness: Double
+        waste: Double
     ): View {
         val card = MaterialCardView(ctx).apply {
             radius = ctx.dp(14).toFloat()
@@ -331,8 +330,8 @@ class UnitFragment : BaseFragment() {
             setPadding(0, ctx.dp(8), 0, 0)
         })
 
+        // الخامة مش موجودة في الإعدادات ومش مسجّلة في المواصفات، فمش بنكتب حاجة مش مضمونة.
         val details = mutableListOf<String>()
-        details += "كونتر ${fmt(boardThickness)} سم"
         details += if (part.edge.isBlank()) "مفيش شريط" else EdgeMeters.describe(part.edge)
         details += "شريط ${fmtM(EdgeMeters.meters(part, waste))} م"
         inner.addView(TextView(ctx).apply {
