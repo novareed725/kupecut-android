@@ -65,11 +65,12 @@ class PartsEngine(private val s: AppSettings) {
         val r = u.shelfCount
         val out = mutableListOf<Part>()
 
-        val inner = if (baseFull) w else w - t2          // عرض القاعدة بين الجنبين
+        val baseW = if (baseFull) w else w - t2          // عرض القاعدة (قاعدة كاملة = العرض كامل)
+        val inner = w - t2                               // المرايا والرفوف بين الجنبين دايمًا
         val sideH = if (baseFull) h - ct else h          // ارتفاع الجنب
         val doorH = h - lowerHandle - gdd                // ارتفاع ضلفة الأرضي
 
-        out += Part("قاعدة", d, inner, 1, s.edgeMapGroundBase)
+        out += Part("قاعدة", d, baseW, 1, s.edgeMapGroundBase)
         out += Part("مراية أمامية", mw, inner, 1, s.edgeMapFrontMirror)
         out += Part("مراية خلفية", mw, inner, 1, s.edgeMapBackMirror)
         out += Part("جانب أيمن", d, sideH, 1, s.edgeMapGroundSides)
@@ -135,7 +136,7 @@ class PartsEngine(private val s: AppSettings) {
         val inner = if (baseFull) w else w - t2
         val sideH = if (baseFull) h - ct else h
 
-        out += Part("قاعدة", d, inner, 1, s.edgeMapGroundBase)
+        out += Part("قاعدة", d, baseW, 1, s.edgeMapGroundBase)
         out += Part("مراية أمامية", mw, inner, 1, s.edgeMapFrontMirror)
         out += Part("مراية خلفية", mw, inner, 1, s.edgeMapBackMirror)
         out += Part("جانب أيمن", d, sideH, 1, s.edgeMapGroundSides)
@@ -145,31 +146,35 @@ class PartsEngine(private val s: AppSettings) {
         if (n > 0) {
             out += Part("عرض الدرج", dh, w - DRAWER_WIDTH_CT_FACTOR * ct - DRAWER_WIDTH_CLEARANCE, 2 * n, s.edgeMapDrawerWidth)
             out += Part("عمق الدرج", dh, d - DRAWER_DEPTH_CLEARANCE, 2 * n, s.edgeMapDrawerDepth)
-            out += Part("قاع درج", w - DRAWER_BOTTOM_CLEARANCE - bd, d - DRAWER_DEPTH_CLEARANCE - bd, n, "")
-            out += Part("وش الدرج", w - dwd, h / n - lowerHandle - gdd, n, s.edgeMapDoor)
+            out += Part("قاع درج", w - t2 - DRAWER_BOTTOM_CLEARANCE - bd, d - DRAWER_DEPTH_CLEARANCE - bd, n, "")
+            out += Part("وش الدرج", w - dwd, h / n - DRAWER_FACE_DEDUCTION - lowerHandle, n, s.edgeMapDoor)
         }
         return out
     }
 
     /**
-     * عرض ضلفة الوحدة الثابتة (§٨.٢ و§٨.٤): (W − الجزء الثابت − ٥) ÷ عدد الضلف.
-     * الثابت ٥ فيه ٤ + خصم عرض الضلفة الافتراضي ٠٫٥، عشان لما المستخدم يغيّر
-     * «خصم عرض الضلفة» عرض الضلفة يتغير معاه (ده اللي جدول الحساسية في §٨ بيوريه).
+     * عرض ضلفة الوحدة الثابتة (تصحيح ١): (W − الجزء الثابت − ٤) ÷ عدد الضلف − خصم عرض الضلفة.
+     * الخصم بيتشال بعد القسمة مش قبلها.
      */
     private fun fixedDoorWidth(w: Double, fixedPart: Double, n: Int): Double =
-        (w - fixedPart - (FIXED_DOOR_INNER + DEFAULT_DOOR_WIDTH_DEDUCTION)) / n - (dwd - DEFAULT_DOOR_WIDTH_DEDUCTION)
+        (w - fixedPart - FIXED_DOOR_INNER) / n - dwd
 
     companion object {
-        /** §٨.٢: الثابت في معادلة ضلفة الوحدة الثابتة. */
+        /** تصحيح ١: الثابت ٤ في معادلة ضلفة الوحدة الثابتة. */
         const val FIXED_DOOR_INNER = 4.0
-        /** القيمة الافتراضية لخصم عرض الضلفة عند القياس. */
-        const val DEFAULT_DOOR_WIDTH_DEDUCTION = 0.5
+        /** §٨.٥: الثابت ٠٫٥ في ارتفاع وجه الدرج (مش خصم ارتفاع الضلفة). */
+        const val DRAWER_FACE_DEDUCTION = 0.5
         /** §٨.٥: عرض الدرج = dh × (W − ٤×ct − ٢٫٦). */
         const val DRAWER_WIDTH_CT_FACTOR = 4.0
         const val DRAWER_WIDTH_CLEARANCE = 2.6
         /** §٨.٥: عمق الدرج = dh × (D − ٨). */
         const val DRAWER_DEPTH_CLEARANCE = 8.0
-        /** §٨.٥: قاع الدرج = (W − ٦٫٢ − bd) × (D − ٨ − bd). */
-        const val DRAWER_BOTTOM_CLEARANCE = 6.2
+        /**
+         * §٨.٥: قاع الدرج = (W − ٦٫٢ − bd) × (D − ٨ − bd).
+         * الـ٦٫٢ فيها ٢×ct (٣٫٦ بالقيمة الافتراضية) + ٢٫٦، وجدول الحساسية في §٨
+         * بيوري إن قاع الدرج بيتغير مع ct (٩١٫٨ ← ٩١٫٩ لما ct ١٫٨ ← ١٫٧٥)،
+         * فالثابت اللي بيفضل رقم هو ٢٫٦.
+         */
+        const val DRAWER_BOTTOM_CLEARANCE = 2.6
     }
 }

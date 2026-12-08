@@ -124,4 +124,49 @@ class PartsEngineTest {
         assertPart(parts, "حشوة", 8.0, 66.5, 2)
         assertPart(parts, "ضلفة", 32.5, 66.5, 2)
     }
+
+    @Test
+    fun case8_fixed_door_single_and_other_deduction() {
+        val one = UnitSpec(type = "ground_fixed", width = 100.0, height = 80.0, depth = 60.0, shelfCount = 2, doorCount = 1, fixedPart = 30.0)
+        val p1 = PartsEngine(defaults).parts(one)
+        dump("٨أ) أرضي ثابت — ضلفة واحدة، خصم ٠٫٥", p1)
+        assertPart(p1, "ضلفة", 65.5, 76.0, 1)
+
+        val s = defaults.copyWith()
+        s.doorWidthDeduction = 1.0
+        val two = UnitSpec(type = "ground_fixed", width = 100.0, height = 80.0, depth = 60.0, shelfCount = 2, doorCount = 2, fixedPart = 30.0)
+        val p2 = PartsEngine(s).parts(two)
+        dump("٨ب) أرضي ثابت — ضلفتين، خصم ١٫٠", p2)
+        assertPart(p2, "ضلفة", 32.0, 76.0, 2)
+    }
+
+    @Test
+    fun case9_regular_handle() {
+        val s = defaults.copyWith()
+        s.handleType = AppSettings.HANDLE_REGULAR
+        val g = PartsEngine(s).parts(UnitSpec(type = "ground", width = 100.0, height = 80.0, depth = 60.0, shelfCount = 2, doorCount = 2))
+        dump("٩أ) أرضي — مقبض عادي", g)
+        assertPart(g, "ضلفة", 49.5, 79.5, 2)
+
+        val d = PartsEngine(s).parts(UnitSpec(type = "drawers", width = 100.0, height = 80.0, depth = 60.0, drawerCount = 3, drawerHeight = 20.0))
+        dump("٩ب) أدراج — مقبض عادي", d)
+        assertPart(d, "وش الدرج", 99.5, 26.1667, 3)
+
+        val gf = PartsEngine(s).parts(UnitSpec(type = "ground_fixed", width = 100.0, height = 80.0, depth = 60.0, shelfCount = 2, doorCount = 2, fixedPart = 30.0))
+        dump("٩ج) أرضي ثابت — مقبض عادي", gf)
+        assertPart(gf, "حشوة", 8.0, 80.0, 2)
+        assertPart(gf, "ضلفة", 32.5, 79.5, 2)
+        assertPart(gf, "الجزء الثابت", 25.5, 80.0, 1)
+    }
+
+    @Test
+    fun case10_counter_thickness_175() {
+        val s = defaults.copyWith()
+        s.counterThickness = 1.75
+        val d = PartsEngine(s).parts(UnitSpec(type = "drawers", width = 100.0, height = 80.0, depth = 60.0, drawerCount = 3, drawerHeight = 20.0))
+        dump("١٠) أدراج — سمك ١٫٧٥", d)
+        assertPart(d, "قاع درج", 91.9, 50.0, 3)
+        assertPart(d, "عرض الدرج", 20.0, 90.4, 6)
+        assertPart(d, "قاعدة", 60.0, 96.5, 1)
+    }
 }
