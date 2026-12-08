@@ -146,8 +146,12 @@ class UnitFormFragment : BaseFragment() {
 
         content.addView(Ui.button(ctx, if (editIndex >= 0) "حفظ التعديلات" else "إضافة الوحدة", primary = true) {
             val p = Data.project(projectId) ?: return@button
-            if (editIndex in p.units.indices) p.units[editIndex] = draft.copy()
-            else p.units.add(draft.copy())
+            // «عدد الوحدات» بيعمل وحدات كاملة بنفس التفاصيل، مش رقم في الخانة
+            val n = draft.copies.coerceAtLeast(1)
+            val one = draft.copy(copies = 1)
+            if (editIndex in p.units.indices) p.units[editIndex] = one
+            else p.units.add(one)
+            for (k in 2..n) p.units.add(one.copy())
             p.updatedAt = System.currentTimeMillis()
             Data.save(ctx)
             (activity as? MainActivity)?.back()

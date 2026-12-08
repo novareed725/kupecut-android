@@ -77,6 +77,9 @@ class ProjectFragment : BaseFragment() {
             }
         })
 
+        content.addView(Ui.button(ctx, "تقطيع المشروع", primary = true) {
+            (activity as? MainActivity)?.push(CutFragment.forProject(projectId))
+        })
         content.addView(Ui.button(ctx, "تصدير PDF للمشروع", primary = false) {
             val engine = PartsEngine(settings)
             val blocks = p.units.mapIndexed { i, one ->

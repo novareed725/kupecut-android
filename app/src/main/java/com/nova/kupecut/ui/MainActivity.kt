@@ -30,7 +30,11 @@ class MainActivity : AppCompatActivity() {
             }
         }
         row(R.id.rowProjects) { showRoot(ProjectsFragment()) }
-        row(R.id.rowCutting) { showRoot(SoonFragment.newInstance("التقطيع")) }
+        row(R.id.rowCutting) {
+            val p = Data.projects.firstOrNull()
+            if (p == null) showRoot(SoonFragment.newInstance("التقطيع"))
+            else showRoot(CutFragment.forProject(p.id))
+        }
         row(R.id.rowDesigner) { showRoot(DesignerFragment()) }
         row(R.id.rowSettings) { showRoot(SettingsFragment()) }
 

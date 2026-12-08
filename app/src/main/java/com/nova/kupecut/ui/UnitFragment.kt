@@ -193,13 +193,6 @@ class UnitFragment : BaseFragment() {
             (activity as? MainActivity)?.push(PdfPreviewFragment.newInstance(file.absolutePath, "أجزاء الوحدة"))
         })
 
-        content.addView(Ui.button(ctx, "نسخ الوحدة", primary = false) {
-            Data.duplicateUnit(ctx, projectId, unitIndex)
-            (activity as? MainActivity)?.back()
-        })
-        content.addView(Ui.button(ctx, "تعديل الوحدة", primary = false) {
-            (activity as? MainActivity)?.push(UnitFormFragment.newInstance(projectId, unitIndex))
-        })
 
         // سمك الوحدة: محفوظ وقت الإنشاء، و«تحديث الإعدادات» جوه الوحدة بس
         val savedMm = u.boardThicknessMm
@@ -221,6 +214,9 @@ class UnitFragment : BaseFragment() {
                 Data.save(ctx)
                 rerender()
             })
+        })
+        content.addView(Ui.button(ctx, "تقطيع سريع", primary = false) {
+            (activity as? MainActivity)?.push(CutFragment.quick(projectId, unitIndex))
         })
         content.addView(Ui.button(ctx, "حذف الوحدة", primary = false) {
             AlertDialog.Builder(ctx)
