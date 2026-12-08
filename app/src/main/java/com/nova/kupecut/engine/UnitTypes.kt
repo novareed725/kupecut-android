@@ -152,17 +152,6 @@ object UnitTypes {
         UnitType("dressing_wardrobe_drawers_inside", "أدراج داخل دولاب", "دواليب ملابس")
     )
 
-    /**
-     * أقسام القايمة المنسدلة لاختيار النوع: عنوان القسم وبعده مفاتيحه بالترتيب.
-     * الأنواع المحسوبة بس — الباقي بيتعرض في «باقي الأنواع» لحد ما يتأكد إضافته.
-     */
-    val pickerSections: List<Pair<String, List<String>>> = listOf(
-        "وحدات علوية" to listOf(WALL, WALL_FIXED),
-        "وحدات سفلية" to listOf(GROUND, GROUND_FIXED),
-        "وحدات الحوض" to listOf(SINK, SINK_FIXED),
-        "أدراج" to listOf(DRAWERS)
-    )
-
     fun byKey(key: String): UnitType? = all.firstOrNull { it.key == key }
 
     fun labelOf(key: String): String = byKey(key)?.label ?: key
