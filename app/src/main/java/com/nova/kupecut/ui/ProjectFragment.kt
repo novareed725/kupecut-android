@@ -176,7 +176,7 @@ class ProjectFragment : BaseFragment() {
             cardElevation = 0f
             isClickable = true
             isFocusable = true
-            minimumHeight = ctx.dp(148)
+            minimumHeight = ctx.dp(96)
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
