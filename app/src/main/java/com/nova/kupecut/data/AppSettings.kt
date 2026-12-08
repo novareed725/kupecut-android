@@ -10,6 +10,8 @@ data class AppSettings(
     var handleProfileHeight: Double = 3.5,
     var chassisHandleDrop: Double = 1.0,
     var counterThickness: Double = 1.8,
+    /** الموقع بيستقبل الحقل ده وبيتجاهله تمامًا (متحقق بالدراسة على ١ و٢٫٥) — بنستقبله وبنستخدمه في ولا حاجة. */
+    var defaultBoardThicknessCm: Double = 1.8,
     var mirrorWidth: Double = 8.0,
     var backDeduction: Double = 2.0,
     var backClearance: Double = 0.3,
