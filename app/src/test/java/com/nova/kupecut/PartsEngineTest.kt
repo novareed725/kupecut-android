@@ -196,4 +196,39 @@ class PartsEngineTest {
         assertPart(p2, "ضلفة", 34.5, 71.0, 2)
         assertPart(p2, "برنيطة", 35.0, 66.4, 1)
     }
+
+    @Test
+    fun case10_ground_fixed_filler_ignores_gdd() {
+        val s = defaults.copyWith()
+        s.groundDoorHeightDeduction = 1.5
+        val p = PartsEngine(s).parts(UnitSpec(type = "ground_fixed", width = 100.0, height = 80.0, depth = 60.0, shelfCount = 2, doorCount = 2, fixedPart = 30.0))
+        dump("١٠) أرضي ثابت — gdd = ١٫٥", p)
+        assertPart(p, "حشوة", 8.0, 76.5, 2)
+        assertPart(p, "ضلفة", 32.5, 75.0, 2)
+    }
+
+    @Test
+    fun case11_wall_fixed_filler_follows_udd() {
+        val s = defaults.copyWith()
+        s.upperDoorHeightDeduction = 1.0
+        val p = PartsEngine(s).parts(UnitSpec(type = "wall_fixed", width = 100.0, height = 70.0, depth = 35.0, shelfCount = 1, doorCount = 2, fixedPart = 30.0))
+        dump("١١) علوي ثابت — udd = ١٫٠", p)
+        assertPart(p, "حشوة", 8.0, 65.5, 2)
+        assertPart(p, "ضلفة", 32.5, 65.5, 2)
+    }
+
+    @Test
+    fun case12_drawer_bottom_follows_ct_and_bd() {
+        val a = defaults.copyWith()
+        a.counterThickness = 1.75
+        val p1 = PartsEngine(a).parts(UnitSpec(type = "drawers", width = 100.0, height = 80.0, depth = 60.0, drawerCount = 3, drawerHeight = 20.0))
+        dump("١٢أ) أدراج — ct = ١٫٧٥", p1)
+        assertPart(p1, "قاع درج", 91.9, 50.0, 3)
+
+        val b = defaults.copyWith()
+        b.backDeduction = 3.0
+        val p2 = PartsEngine(b).parts(UnitSpec(type = "drawers", width = 100.0, height = 80.0, depth = 60.0, drawerCount = 3, drawerHeight = 20.0))
+        dump("١٢ب) أدراج — bd = ٣", p2)
+        assertPart(p2, "قاع درج", 90.8, 49.0, 3)
+    }
 }
