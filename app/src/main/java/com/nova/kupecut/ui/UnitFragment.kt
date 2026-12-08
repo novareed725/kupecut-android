@@ -5,6 +5,8 @@ import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
 import com.nova.kupecut.data.Data
 import com.nova.kupecut.data.SettingsStore
+import com.nova.kupecut.engine.EdgeMeters
+import com.nova.kupecut.engine.PartWarnings
 import com.nova.kupecut.engine.PartsEngine
 import com.nova.kupecut.engine.UnitTypes
 
@@ -62,21 +64,38 @@ class UnitFragment : BaseFragment() {
                 addView(Ui.sub(ctx, "النوع ده مش محسوب في النسخة الأولى."))
                 return@card
             }
-            val weights = floatArrayOf(0.5f, 2.0f, 0.9f, 0.9f, 0.7f, 0.9f)
+            val warnings = PartWarnings.byIndex(u, parts)
+            val weights = floatArrayOf(0.5f, 2.1f, 0.9f, 0.9f, 0.7f, 0.9f)
             addView(Ui.tableRow(ctx, listOf("م", "القطعة", "العرض", "الارتفاع", "الكمية", "الشريط"), weights, true))
             parts.forEachIndexed { i, part ->
+                val warn = warnings[i]
                 addView(Ui.tableRow(ctx, listOf(
                     (i + 1).toString(),
-                    part.name,
+                    if (warn == null) part.name else part.name + " " + PartWarnings.MARK,
                     fmt(part.width),
                     fmt(part.height),
                     part.qty.toString(),
                     part.edge.ifBlank { "—" }
                 ), weights, false))
+                if (warn != null) addView(Ui.warn(ctx, "تحذير: $warn — الرقم زي ما هو."))
             }
             addView(Ui.space(ctx, 6))
             addView(Ui.kv(ctx, "عدد سطور الأجزاء", parts.size.toString()))
             addView(Ui.kv(ctx, "إجمالي القطع", parts.sumOf { it.qty }.toString()))
+
+            val waste = settings.edgeBandingWastePerSize
+            addView(Ui.space(ctx, 6))
+            addView(Ui.label(ctx, "شريط الحافة (هدر ${fmt(waste)} سم لكل جنب)"))
+            val byCode = EdgeMeters.byCode(parts, waste)
+            if (byCode.isEmpty()) {
+                addView(Ui.sub(ctx, "مفيش أجزاء عليها شريط."))
+            } else {
+                byCode.toList().sortedByDescending { it.second }.forEach { (code, m) ->
+                    addView(Ui.kv(ctx, "$code — ${EdgeMeters.describe(code)}", "${fmt(m)} م"))
+                }
+                addView(Ui.kv(ctx, "إجمالي الشريط", "${fmt(EdgeMeters.total(parts, waste))} م"))
+                addView(Ui.kv(ctx, "عدد الأجناب المشرّطة", EdgeMeters.totalSides(parts).toString()))
+            }
         })
 
         content.addView(Ui.button(ctx, "حذف الوحدة", primary = false) {

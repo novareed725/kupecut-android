@@ -190,6 +190,13 @@ object Ui {
         return row
     }
 
+    fun warn(ctx: Context, text: String): TextView = TextView(ctx).apply {
+        this.text = text
+        textSize = 14f
+        setTextColor(ContextCompat.getColor(ctx, R.color.warn))
+        setPadding(ctx.dp(8), ctx.dp(2), 0, ctx.dp(6))
+    }
+
     fun space(ctx: Context, h: Int): android.view.View = android.view.View(ctx).apply {
         layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ctx.dp(h))
     }

@@ -9,4 +9,5 @@
     <color name="bg">#F4F7F6</color>
     <color name="line">#DCE5E2</color>
     <color name="white">#FFFFFF</color>
+    <color name="warn">#B45309</color>
 </resources>
