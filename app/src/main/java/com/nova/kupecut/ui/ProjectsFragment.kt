@@ -1,65 +1,94 @@
 package com.nova.kupecut.ui
 
 import android.content.Context
-import androidx.appcompat.app.AlertDialog
+import android.widget.LinearLayout
 import com.nova.kupecut.data.Data
+import com.nova.kupecut.data.ProjectStatus
+import com.nova.kupecut.data.SettingsStore
+import com.nova.kupecut.engine.ProjectTotalsCalc
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
+/** قايمة المشاريع: بحث بالاسم والعميل، فلترة بالحالة، وترتيب بالتاريخ. */
 class ProjectsFragment : BaseFragment() {
+
+    private var query = ""
+    private var statusFilter = "all"
+    private var newestFirst = true
+    private lateinit var listBox: LinearLayout
 
     override fun build() {
         val ctx: Context = requireContext()
         Data.ensure(ctx)
 
         content.addView(Ui.heading(ctx, "المشاريع"))
-        content.addView(Ui.button(ctx, "مشروع جديد", primary = true) { newProjectDialog() })
+        content.addView(Ui.button(ctx, "مشروع جديد", primary = true) {
+            (activity as? MainActivity)?.push(ProjectFormFragment.newInstance())
+        })
 
-        if (Data.projects.isEmpty()) {
-            content.addView(Ui.card(ctx) {
-                addView(Ui.label(ctx, "مفيش مشاريع لسه"))
-                addView(Ui.sub(ctx, "اعمل مشروع جديد وابدأ تضيف وحدات."))
+        content.addView(Ui.card(ctx) {
+            addView(Ui.field(ctx, "ابحث بالاسم أو العميل", query, numeric = false) { v ->
+                if (v != query) {
+                    query = v
+                    refreshList()
+                }
+            })
+            addView(Ui.chips(ctx, "الحالة", listOf("all" to "الكل") + ProjectStatus.all, statusFilter) { key ->
+                statusFilter = key
+                refreshList()
+            })
+            addView(Ui.chips(ctx, "الترتيب",
+                listOf("new" to "الأحدث الأول", "old" to "الأقدم الأول"),
+                if (newestFirst) "new" else "old"
+            ) { key ->
+                newestFirst = key == "new"
+                refreshList()
+            })
+        })
+
+        listBox = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
+        content.addView(listBox)
+        refreshList()
+    }
+
+    private fun refreshList() {
+        if (!::listBox.isInitialized) return
+        val ctx = requireContext()
+        listBox.removeAllViews()
+        val settings = SettingsStore.load(ctx)
+        val q = query.trim()
+
+        val filtered = Data.projects
+            .filter { statusFilter == "all" || it.status == statusFilter }
+            .filter { q.isEmpty() || it.name.contains(q, true) || it.client.contains(q, true) }
+            .sortedByDescending { if (newestFirst) it.createdAt else -it.createdAt }
+
+        if (filtered.isEmpty()) {
+            listBox.addView(Ui.card(ctx) {
+                addView(Ui.value(ctx, if (Data.projects.isEmpty()) "مفيش مشاريع لسه" else "مفيش نتايج"))
+                addView(Ui.sub(ctx, if (Data.projects.isEmpty()) "اعمل مشروع جديد وابدأ تضيف وحدات." else "جرّب اسم تاني أو غيّر الحالة."))
             })
             return
         }
 
-        Data.projects.forEach { p ->
-            content.addView(Ui.card(ctx) {
+        val df = SimpleDateFormat("d MMM yyyy", Locale("ar", "EG"))
+        filtered.forEach { p ->
+            val totals = ProjectTotalsCalc.of(settings, p.units)
+            listBox.addView(Ui.card(ctx) {
                 addView(Ui.value(ctx, p.name.ifBlank { "من غير اسم" }))
-                if (p.client.isNotBlank()) addView(Ui.kv(ctx, "العميل", p.client))
-                addView(Ui.kv(ctx, "عدد الوحدات", p.units.size.toString()))
-                if (p.description.isNotBlank()) addView(Ui.sub(ctx, p.description))
+                addView(Ui.sub(ctx, listOf(
+                    p.client.ifBlank { "من غير عميل" },
+                    df.format(Date(if (p.createdAt > 0) p.createdAt else 0L))
+                ).joinToString(" · ")))
+                addView(Ui.pill(ctx, ProjectStatus.label(p.status)))
+                addView(Ui.kv(ctx, "الوحدات", p.units.size.toString()))
+                addView(Ui.kv(ctx, "القطع", totals.pieces.toString()))
+                addView(Ui.kv(ctx, "أمتار الشريط", "${fmt(totals.edgeMeters)} م"))
                 addView(Ui.button(ctx, "فتح المشروع", primary = false) {
                     (activity as? MainActivity)?.push(ProjectFragment.newInstance(p.id))
                 })
             })
         }
-    }
-
-    private fun newProjectDialog() {
-        val ctx = requireContext()
-        val box = android.widget.LinearLayout(ctx).apply {
-            orientation = android.widget.LinearLayout.VERTICAL
-            setPadding(ctx.dp(20), ctx.dp(8), ctx.dp(20), 0)
-        }
-        val name = Ui.field(ctx, "اسم المشروع", "", numeric = false) { }
-        val client = Ui.field(ctx, "اسم العميل", "", numeric = false) { }
-        val desc = Ui.field(ctx, "وصف", "", numeric = false) { }
-        box.addView(name)
-        box.addView(client)
-        box.addView(desc)
-
-        AlertDialog.Builder(ctx)
-            .setTitle("مشروع جديد")
-            .setView(box)
-            .setPositiveButton("إنشاء") { _, _ ->
-                val p = Data.newProject(
-                    name.editText?.text?.toString()?.trim() ?: "",
-                    client.editText?.text?.toString()?.trim() ?: "",
-                    desc.editText?.text?.toString()?.trim() ?: ""
-                )
-                Data.save(ctx)
-                (activity as? MainActivity)?.push(ProjectFragment.newInstance(p.id))
-            }
-            .setNegativeButton("إلغاء", null)
-            .show()
     }
 }

@@ -2,6 +2,8 @@ import os, re, subprocess, time, xml.etree.ElementTree as ET
 
 OUT = "shots"
 os.makedirs(OUT, exist_ok=True)
+APP = "com.nova.kupecut"
+ACT = APP + "/.ui.MainActivity"
 
 
 def log(*a):
@@ -14,12 +16,12 @@ def adb(*a):
 
 
 def dump():
-    for _ in range(6):
+    for _ in range(5):
         adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
         x = adb("shell", "cat", "/sdcard/ui.xml")
         if "<hierarchy" in x:
             return x
-        time.sleep(1.5)
+        time.sleep(1.2)
     return ""
 
 
@@ -35,45 +37,60 @@ def nodes(x):
         if not m:
             continue
         x1, y1, x2, y2 = map(int, m.groups())
-        out.append({
-            "text": (n.get("text") or "").strip(),
-            "desc": (n.get("content-desc") or "").strip(),
-            "cls": n.get("class") or "",
-            "cx": (x1 + x2) // 2, "cy": (y1 + y2) // 2,
-        })
+        out.append(dict(text=(n.get("text") or "").strip(), desc=(n.get("content-desc") or "").strip(),
+                        cls=n.get("class") or "", cx=(x1 + x2) // 2, cy=(y1 + y2) // 2,
+                        y1=y1, y2=y2, x1=x1, x2=x2))
     return out
 
 
-def find(x, *needles, exact=False):
-    for n in nodes(x):
-        hay = n["text"] + " | " + n["desc"]
-        if exact:
-            if any(n["text"] == s or n["desc"] == s for s in needles):
-                return n
-        elif all(s in hay for s in needles):
-            return n
-    return None
+def norm(s):
+    return re.sub(r"\s+", "", s or "")
 
 
-def tap(x, y, wait=1.3):
+def save_nodes(tag, ns):
+    with open(os.path.join(OUT, "nodes-%s.txt" % tag), "w") as f:
+        for n in ns:
+            f.write("%s | %s | %s | %d,%d\n" % (n["cls"], n["text"], n["desc"], n["cx"], n["cy"]))
+
+
+def foreground():
+    out = adb("shell", "dumpsys", "window", "windows")
+    m = re.search(r"mCurrentFocus=Window\{[^}]*?\s([\w\.]+)/([\w\.\$]+)\}", out)
+    return m.group(1) if m else ""
+
+
+def ensure_app(step):
+    fg = foreground()
+    log("foreground[%s] = %s" % (step, fg))
+    if not fg.startswith(APP):
+        log("app not in foreground, relaunching")
+        adb("shell", "am", "start", "-n", ACT)
+        time.sleep(4)
+
+
+def tap(x, y, wait=1.4):
     adb("shell", "input", "tap", str(x), str(y))
     time.sleep(wait)
 
 
-def tap_text(*needles, exact=False, tries=5, wait=1.5):
+def tap_text(*needles, cls=None, tries=4, wait=1.5):
     for _ in range(tries):
-        n = find(dump(), *needles, exact=exact)
-        if n:
-            log("tap", needles, "->", (n["text"] or n["desc"])[:40])
-            tap(n["cx"], n["cy"])
-            return True
+        ns = nodes(dump())
+        for n in ns:
+            hay = norm(n["text"]) + "|" + norm(n["desc"])
+            if cls and cls not in n["cls"]:
+                continue
+            if all(norm(s) in hay for s in needles):
+                log("tap", needles, "->", n["text"][:30])
+                tap(n["cx"], n["cy"])
+                return True
         time.sleep(wait)
     log("MISS", needles)
     return False
 
 
 def screencap(name):
-    time.sleep(0.8)
+    time.sleep(0.9)
     p = os.path.join(OUT, name + ".png")
     r = subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True)
     with open(p, "wb") as f:
@@ -81,75 +98,116 @@ def screencap(name):
     log("shot", p, len(r.stdout))
 
 
-def set_field(label, value):
-    for _ in range(4):
-        n = find(dump(), label)
-        if not n:
-            time.sleep(1.2)
-            continue
-        tap(n["cx"], n["cy"])
-        adb("shell", "input", "keyevent", "123")
-        for _ in range(14):
-            adb("shell", "input", "keyevent", "67")
-        adb("shell", "input", "text", str(value))
-        time.sleep(0.5)
-        log("set", label, "=", value)
-        return True
-    log("MISS field", label)
+def keyboard_shown():
+    return "mInputShown=true" in adb("shell", "dumpsys", "input_method")
+
+
+def hide_keyboard():
+    if keyboard_shown():
+        adb("shell", "input", "keyevent", "4")
+        time.sleep(0.8)
+
+
+def edits():
+    return [n for n in nodes(dump()) if "EditText" in n["cls"]]
+
+
+def set_edit(idx, value, tag=""):
+    for _ in range(3):
+        es = edits()
+        if idx < len(es):
+            n = es[idx]
+            tap(n["cx"], n["cy"])
+            adb("shell", "input", "keyevent", "123")
+            for _ in range(10):
+                adb("shell", "input", "keyevent", "67")
+            adb("shell", "input", "text", str(value))
+            time.sleep(0.4)
+            hide_keyboard()
+            log("set edit", idx, "=", value, tag)
+            return True
+        time.sleep(1.2)
+    log("MISS edit", idx, tag, "count=", len(edits()))
     return False
 
 
 def scroll():
-    adb("shell", "input", "swipe", "540", "1650", "540", "750", "300")
+    adb("shell", "input", "swipe", "540", "1500", "540", "700", "300")
     time.sleep(1.2)
 
 
 def main():
-    adb("shell", "pm", "clear", "com.nova.kupecut")
+    adb("shell", "pm", "clear", APP)
     time.sleep(1)
-    adb("shell", "am", "start", "-n", "com.nova.kupecut/.ui.MainActivity")
+    adb("shell", "am", "start", "-n", ACT)
     time.sleep(7)
+    ensure_app("start")
+    save_nodes("01-dashboard", nodes(dump()))
     screencap("01-dashboard")
 
-    tap_text("المشاريع")
-    screencap("02-projects")
+    tap_text("مشروعجديد")
+    time.sleep(2)
+    ensure_app("project-form")
+    save_nodes("02-project-form", nodes(dump()))
+    set_edit(0, "Kitchen")
+    set_edit(1, "Ahmed")
+    screencap("02-project-form")
 
-    tap_text("مشروع جديد")
-    time.sleep(1.5)
-    set_field("اسم المشروع", "Kitchen")
-    adb("shell", "input", "keyevent", "4")
-    time.sleep(0.8)
-    screencap("03-new-project-dialog")
-
-    tap_text("إنشاء", exact=True)
+    tap_text("إنشاءالمشروع")
     time.sleep(2.5)
-    screencap("04-project")
+    ensure_app("project")
+    save_nodes("03-project", nodes(dump()))
+    screencap("03-project")
 
-    tap_text("إنشاء وحدة جديدة")
+    tap_text("إنشاءوحدةجديدة")
     time.sleep(2.5)
-    screencap("05-unit-form")
+    ensure_app("unit-form")
+    save_nodes("04-unit-form", nodes(dump()))
+    screencap("04-unit-form")
 
-    for lbl, val in [("العرض (سم)", "100"), ("الارتفاع (سم)", "80"), ("العمق (سم)", "60"),
-                     ("عدد الرفوف", "2"), ("عدد الضلف", "2")]:
-        set_field(lbl, val)
-    adb("shell", "input", "keyevent", "4")
-    time.sleep(1)
-    screencap("06-unit-form-filled")
+    set_edit(1, "100", "width")
+    set_edit(2, "80", "height")
+    set_edit(3, "60", "depth")
+    set_edit(4, "2", "shelves")
+    set_edit(5, "2", "doors")
+    screencap("05-unit-form-filled")
 
-    tap_text("إضافة الوحدة")
+    tap_text("إضافةالوحدة")
     time.sleep(3)
+    ensure_app("project-with-unit")
+    save_nodes("06-project-with-unit", nodes(dump()))
+    screencap("06-project-with-unit")
+
+    tap_text("قائمةالأجزاء")
+    time.sleep(2.5)
+    ensure_app("unit-parts")
+    save_nodes("07-unit-parts", nodes(dump()))
     screencap("07-unit-parts")
     scroll()
     screencap("08-unit-parts-scrolled")
 
-    tap_text("إعدادات التقطيع")
+    tap_text("إعداداتالتقطيع")
     time.sleep(2)
+    ensure_app("settings")
+    save_nodes("09-settings", nodes(dump()))
     screencap("09-settings")
     scroll()
     screencap("10-settings-scrolled")
 
-    with open(os.path.join(OUT, "ui-tree-last.xml"), "w") as f:
-        f.write(dump())
+    tap_text("المشاريع")
+    time.sleep(2)
+    ensure_app("projects")
+    save_nodes("11-projects", nodes(dump()))
+    screencap("11-projects")
+
+    tap_text("لوحةالتحكم")
+    time.sleep(2)
+    ensure_app("dashboard2")
+    save_nodes("12-dashboard-filled", nodes(dump()))
+    screencap("12-dashboard-filled")
+
+    with open(os.path.join(OUT, "logcat.txt"), "w") as f:
+        f.write(adb("logcat", "-d", "-b", "crash", "-b", "main", "-t", "3000"))
 
 
 main()

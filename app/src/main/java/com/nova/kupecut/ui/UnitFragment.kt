@@ -2,7 +2,15 @@ package com.nova.kupecut.ui
 
 import android.content.Context
 import android.os.Bundle
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
+import android.widget.CheckBox
+import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
+import com.nova.kupecut.R
 import com.nova.kupecut.data.Data
 import com.nova.kupecut.data.SettingsStore
 import com.nova.kupecut.engine.EdgeMeters
@@ -10,28 +18,28 @@ import com.nova.kupecut.engine.PartWarnings
 import com.nova.kupecut.engine.PartsEngine
 import com.nova.kupecut.engine.UnitTypes
 
-/** صفحة الوحدة: كروت المقاسات + قائمة الأجزاء. */
+/** قايمة أجزاء الوحدة: شريط الحافة واضح، علامة «اتقطعت»، وتفاصيل لكل قطعة. */
 class UnitFragment : BaseFragment() {
 
     companion object {
         private const val ARG_ID = "projectId"
         private const val ARG_INDEX = "unitIndex"
-        fun newInstance(projectId: String, index: Int): UnitFragment = UnitFragment().apply {
+        fun newInstance(projectId: String, unitIndex: Int): UnitFragment = UnitFragment().apply {
             arguments = Bundle().apply {
                 putString(ARG_ID, projectId)
-                putInt(ARG_INDEX, index)
+                putInt(ARG_INDEX, unitIndex)
             }
         }
     }
 
     private val projectId: String get() = requireArguments().getString(ARG_ID) ?: ""
-    private val index: Int get() = requireArguments().getInt(ARG_INDEX, -1)
+    private val unitIndex: Int get() = requireArguments().getInt(ARG_INDEX, -1)
 
     override fun build() {
         val ctx: Context = requireContext()
         Data.ensure(ctx)
         val p = Data.project(projectId)
-        val u = p?.units?.getOrNull(index)
+        val u = p?.units?.getOrNull(unitIndex)
         if (p == null || u == null) {
             content.addView(Ui.heading(ctx, "الوحدة مش موجودة"))
             return
@@ -56,61 +64,141 @@ class UnitFragment : BaseFragment() {
 
         val settings = SettingsStore.load(ctx)
         val parts = PartsEngine(settings).parts(u)
+        val waste = settings.edgeBandingWastePerSize
+        val warnings = PartWarnings.byIndex(u, parts)
 
         content.addView(Ui.card(ctx) {
             addView(Ui.value(ctx, "قائمة الأجزاء"))
-            addView(Ui.sub(ctx, "القياسات بالسنتيمتر — العرض × الارتفاع."))
+            addView(Ui.sub(ctx, "القياسات بالسنتيمتر — العرض × الارتفاع. دوس على أي سطر تشوف تفاصيله."))
             if (parts.isEmpty()) {
                 addView(Ui.sub(ctx, "النوع ده مش محسوب في النسخة الأولى."))
                 return@card
             }
-            val warnings = PartWarnings.byIndex(u, parts)
-            val weights = floatArrayOf(0.5f, 2.1f, 0.9f, 0.9f, 0.7f, 0.9f)
-            addView(Ui.tableRow(ctx, listOf("م", "القطعة", "العرض", "الارتفاع", "الكمية", "الشريط"), weights, true))
+
+            addView(headerRow(ctx))
             parts.forEachIndexed { i, part ->
                 val warn = warnings[i]
-                addView(Ui.tableRow(ctx, listOf(
-                    (i + 1).toString(),
-                    if (warn == null) part.name else part.name + " " + PartWarnings.MARK,
-                    fmt(part.width),
-                    fmt(part.height),
-                    part.qty.toString(),
-                    part.edge.ifBlank { "—" }
-                ), weights, false))
+                addView(partRow(ctx, u.cutMarks, i, part.name + if (warn == null) "" else " " + PartWarnings.MARK,
+                    fmt(part.width), fmt(part.height), part.qty.toString(),
+                    if (part.edge.isBlank()) "—" else EdgeMeters.describe(part.edge), part, waste))
                 if (warn != null) addView(Ui.warn(ctx, "تحذير: $warn — الرقم زي ما هو."))
             }
-            addView(Ui.space(ctx, 6))
+
+            val cutCount = parts.indices.count { u.cutMarks[it] == true }
+            addView(Ui.divider(ctx))
             addView(Ui.kv(ctx, "عدد سطور الأجزاء", parts.size.toString()))
             addView(Ui.kv(ctx, "إجمالي القطع", parts.sumOf { it.qty }.toString()))
+            addView(Ui.kv(ctx, "اتقطعت", "$cutCount من ${parts.size}"))
+        })
 
-            val waste = settings.edgeBandingWastePerSize
-            addView(Ui.space(ctx, 6))
-            addView(Ui.label(ctx, "شريط الحافة (هدر ${fmt(waste)} سم لكل جنب)"))
+        content.addView(Ui.card(ctx) {
+            addView(Ui.value(ctx, "شريط الحافة"))
+            addView(Ui.sub(ctx, "الهدر ${fmt(waste)} سم لكل جنب مشرّط، والمفحار مش بيضيف أمتار."))
             val byCode = EdgeMeters.byCode(parts, waste)
             if (byCode.isEmpty()) {
                 addView(Ui.sub(ctx, "مفيش أجزاء عليها شريط."))
             } else {
                 byCode.toList().sortedByDescending { it.second }.forEach { (code, m) ->
-                    addView(Ui.kv(ctx, "$code — ${EdgeMeters.describe(code)}", "${fmt(m)} م"))
+                    addView(Ui.kv(ctx, EdgeMeters.describe(code), "${fmt(m)} م"))
                 }
+                addView(Ui.divider(ctx))
                 addView(Ui.kv(ctx, "إجمالي الشريط", "${fmt(EdgeMeters.total(parts, waste))} م"))
                 addView(Ui.kv(ctx, "عدد الأجناب المشرّطة", EdgeMeters.totalSides(parts).toString()))
             }
         })
 
+        content.addView(Ui.button(ctx, "نسخ الوحدة", primary = false) {
+            Data.duplicateUnit(ctx, projectId, unitIndex)
+            (activity as? MainActivity)?.back()
+        })
+        content.addView(Ui.button(ctx, "تعديل الوحدة", primary = false) {
+            (activity as? MainActivity)?.push(UnitFormFragment.newInstance(projectId, unitIndex))
+        })
         content.addView(Ui.button(ctx, "حذف الوحدة", primary = false) {
             AlertDialog.Builder(ctx)
                 .setTitle("حذف الوحدة")
-                .setMessage("هتتحذف الوحدة من المشروع.")
+                .setMessage("هتتحذف من المشروع.")
                 .setPositiveButton("حذف") { _, _ ->
-                    if (index in p.units.indices) {
-                        p.units.removeAt(index)
-                        Data.save(ctx)
-                    }
+                    if (unitIndex in p.units.indices) p.units.removeAt(unitIndex)
+                    Data.save(ctx)
                     (activity as? MainActivity)?.back()
                 }
                 .setNegativeButton("إلغاء", null)
                 .show()
         })
+    }
+
+    private fun cell(ctx: Context, text: String, weight: Float, bold: Boolean = false, size: Float = 15f): TextView =
+        TextView(ctx).apply {
+            this.text = text
+            textSize = size
+            gravity = Gravity.CENTER
+            setTextColor(ContextCompat.getColor(ctx, R.color.ink))
+            if (bold) setTypeface(null, android.graphics.Typeface.BOLD)
+            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, weight)
+        }
+
+    private fun headerRow(ctx: Context): LinearLayout {
+        val row = LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(ctx.dp(4), ctx.dp(8), ctx.dp(4), ctx.dp(8))
+            background = Ui.rounded(ctx, ContextCompat.getColor(ctx, R.color.brand_soft), 10)
+        }
+        row.addView(TextView(ctx).apply { layoutParams = LinearLayout.LayoutParams(ctx.dp(40), 1) })
+        row.addView(cell(ctx, "القطعة", 1.7f, true, 14f))
+        row.addView(cell(ctx, "العرض", 0.9f, true, 14f))
+        row.addView(cell(ctx, "الارتفاع", 0.9f, true, 14f))
+        row.addView(cell(ctx, "الكمية", 0.7f, true, 14f))
+        row.addView(cell(ctx, "شريط الحافة", 1.5f, true, 14f))
+        return row
+    }
+
+    private fun partRow(
+        ctx: Context,
+        marks: MutableMap<Int, Boolean>,
+        index: Int,
+        name: String,
+        width: String,
+        height: String,
+        qty: String,
+        edgeText: String,
+        part: com.nova.kupecut.model.Part,
+        waste: Double
+    ): LinearLayout {
+        val row = LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(ctx.dp(4), ctx.dp(4), ctx.dp(4), ctx.dp(4))
+        }
+        val cb = CheckBox(ctx).apply {
+            isChecked = marks[index] == true
+            layoutParams = LinearLayout.LayoutParams(ctx.dp(40), ViewGroup.LayoutParams.WRAP_CONTENT)
+            setOnCheckedChangeListener { _, v ->
+                marks[index] = v
+                Data.save(ctx)
+            }
+        }
+        row.addView(cb)
+        row.addView(cell(ctx, name, 1.7f, true))
+        row.addView(cell(ctx, width, 0.9f))
+        row.addView(cell(ctx, height, 0.9f))
+        row.addView(cell(ctx, qty, 0.7f))
+        row.addView(cell(ctx, edgeText, 1.5f, false, 13.5f))
+
+        val details = TextView(ctx).apply {
+            text = "المقاس ${width} × ${height} سم · الكمية ${qty} · الشريط ${part.edge.ifBlank { "مفيش" }} · أمتار الشريط للقطعة ${fmt(EdgeMeters.meters(part, waste))} م"
+            textSize = 13.5f
+            setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
+            setPadding(ctx.dp(46), ctx.dp(2), ctx.dp(4), ctx.dp(6))
+            visibility = View.GONE
+        }
+        row.setOnClickListener {
+            details.visibility = if (details.visibility == View.GONE) View.VISIBLE else View.GONE
+        }
+
+        val wrap = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
+        wrap.addView(row)
+        wrap.addView(details)
+        return wrap
     }
 }

@@ -1,43 +1,65 @@
 package com.nova.kupecut.ui
 
 import android.content.Context
+import com.nova.kupecut.R
 import com.nova.kupecut.data.Data
+import com.nova.kupecut.data.Prefs
+import com.nova.kupecut.data.ProjectStatus
+import com.nova.kupecut.data.SettingsStore
+import com.nova.kupecut.engine.ProjectTotalsCalc
 
+/** لوحة التحكم: آخر مشروع، إجماليات سريعة، واختصارات الشغل. */
 class DashboardFragment : BaseFragment() {
 
     override fun build() {
         val ctx: Context = requireContext()
         Data.ensure(ctx)
+        val settings = SettingsStore.load(ctx)
 
-        content.addView(Ui.heading(ctx, "لوحة التحكم"))
-        content.addView(Ui.sub(ctx, "تقطيع المطابخ — حساب أجزاء الوحدة من المقاسات والإعدادات، من غير نت."))
+        content.addView(Ui.hero(ctx, "تقطيع المطابخ", "أجزاء الوحدة من المقاسات وإعدادات التقطيع — شغال من غير نت."))
 
-        content.addView(Ui.card(ctx) {
-            addView(Ui.label(ctx, "بداية سريعة"))
-            addView(Ui.kv(ctx, "١) اعمل مشروع", "المشاريع ← مشروع جديد"))
-            addView(Ui.kv(ctx, "٢) راجع الإعدادات", "إعدادات التقطيع"))
-            addView(Ui.kv(ctx, "٣) ضيف وحدة", "إنشاء وحدة جديدة"))
-            addView(Ui.kv(ctx, "٤) شوف الأجزاء", "قائمة الأجزاء جوه الوحدة"))
+        val last = Data.project(Prefs.lastProjectId(ctx)) ?: Data.projects.firstOrNull()
+        val totals = if (last != null) ProjectTotalsCalc.of(settings, last.units) else null
+
+        content.addView(Ui.statRow(ctx,
+            Ui.stat(ctx, "مشاريع", Data.projects.size.toString()),
+            Ui.stat(ctx, "وحدات", Data.totalUnits().toString()),
+            Ui.stat(ctx, "قطع", (totals?.pieces ?: 0).toString())
+        ))
+
+        if (last == null) {
+            content.addView(Ui.card(ctx) {
+                addView(Ui.value(ctx, "ابدأ أول مشروع"))
+                addView(Ui.sub(ctx, "اعمل مشروع، ضيف وحدات بالمقاسات، وشوف قايمة الأجزاء وأمتار الشريط."))
+                addView(Ui.button(ctx, "مشروع جديد", primary = true) {
+                    (activity as? MainActivity)?.push(ProjectFormFragment.newInstance())
+                })
+            })
+        } else {
+            content.addView(Ui.section(ctx, "آخر مشروع فتحته"))
+            content.addView(Ui.card(ctx) {
+                addView(Ui.value(ctx, last.name.ifBlank { "من غير اسم" }))
+                if (last.client.isNotBlank()) addView(Ui.kv(ctx, "العميل", last.client))
+                addView(Ui.kv(ctx, "الحالة", ProjectStatus.label(last.status)))
+                addView(Ui.kv(ctx, "عدد الوحدات", last.units.size.toString()))
+                addView(Ui.divider(ctx))
+                addView(Ui.kv(ctx, "عدد القطع", (totals?.pieces ?: 0).toString()))
+                addView(Ui.kv(ctx, "مساحة الخام", "${fmt(totals?.areaM2 ?: 0.0)} م²"))
+                addView(Ui.kv(ctx, "أمتار الشريط", "${fmt(totals?.edgeMeters ?: 0.0)} م"))
+                addView(Ui.button(ctx, "افتح المشروع", primary = true) {
+                    (activity as? MainActivity)?.push(ProjectFragment.newInstance(last.id))
+                })
+                addView(Ui.button(ctx, "وحدة جديدة في نفس المشروع", primary = false) {
+                    (activity as? MainActivity)?.push(UnitFormFragment.newInstance(last.id))
+                })
+            })
+        }
+
+        content.addView(Ui.button(ctx, "كل المشاريع", primary = false) {
+            (activity as? MainActivity)?.selectTab(R.id.nav_projects)
         })
-
-        content.addView(Ui.card(ctx) {
-            addView(Ui.label(ctx, "اللي عندك دلوقتي"))
-            addView(Ui.kv(ctx, "المشاريع", Data.projects.size.toString()))
-            addView(Ui.kv(ctx, "الوحدات", Data.totalUnits().toString()))
-        })
-
-        content.addView(Ui.card(ctx) {
-            addView(Ui.label(ctx, "الأنواع المحسوبة في النسخة دي"))
-            addView(Ui.kv(ctx, "خزانة سفلية", "ground"))
-            addView(Ui.kv(ctx, "أرضي ثابت", "ground_fixed"))
-            addView(Ui.kv(ctx, "علوي ضلف", "wall"))
-            addView(Ui.kv(ctx, "علوي ثابت", "wall_fixed"))
-            addView(Ui.kv(ctx, "أدراج", "drawers"))
-            addView(Ui.sub(ctx, "باقي الأنواع الـ٥٢ هتظهر في القايمة كـ«قريبًا» لحد ما معادلاتها تقفل."))
-        })
-
-        content.addView(Ui.button(ctx, "المشاريع", primary = true) {
-            (activity as? MainActivity)?.selectTab(com.nova.kupecut.R.id.nav_projects)
+        content.addView(Ui.button(ctx, "إعدادات التقطيع", primary = false) {
+            (activity as? MainActivity)?.selectTab(R.id.nav_settings)
         })
     }
 }

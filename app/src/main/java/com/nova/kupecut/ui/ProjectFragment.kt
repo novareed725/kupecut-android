@@ -4,8 +4,14 @@ import android.content.Context
 import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
 import com.nova.kupecut.data.Data
+import com.nova.kupecut.data.Prefs
+import com.nova.kupecut.data.ProjectStatus
+import com.nova.kupecut.data.SettingsStore
+import com.nova.kupecut.engine.EdgeMeters
+import com.nova.kupecut.engine.ProjectTotalsCalc
 import com.nova.kupecut.engine.UnitTypes
 
+/** صفحة المشروع: الحالة، إجمالي الخامات، ووحدات المشروع بأزرارها. */
 class ProjectFragment : BaseFragment() {
 
     companion object {
@@ -25,9 +31,38 @@ class ProjectFragment : BaseFragment() {
             content.addView(Ui.heading(ctx, "المشروع مش موجود"))
             return
         }
+        Prefs.setLastProjectId(ctx, p.id)
 
         content.addView(Ui.heading(ctx, p.name.ifBlank { "من غير اسم" }))
-        content.addView(Ui.sub(ctx, listOf(p.client, p.description).filter { it.isNotBlank() }.joinToString(" — ")))
+        content.addView(Ui.sub(ctx, listOf(p.client, p.description).filter { it.isNotBlank() }.joinToString(" · ")))
+        content.addView(Ui.pill(ctx, ProjectStatus.label(p.status)))
+
+        content.addView(Ui.section(ctx, "حالة المشروع"))
+        content.addView(Ui.card(ctx) {
+            addView(Ui.chips(ctx, "", ProjectStatus.all, p.status) { key ->
+                p.status = key
+                p.updatedAt = System.currentTimeMillis()
+                Data.save(ctx)
+                rerender()
+            })
+        })
+
+        val settings = SettingsStore.load(ctx)
+        val totals = ProjectTotalsCalc.of(settings, p.units)
+
+        content.addView(Ui.section(ctx, "إجمالي خامات المشروع"))
+        content.addView(Ui.card(ctx) {
+            addView(Ui.kv(ctx, "عدد الوحدات", p.units.size.toString()))
+            addView(Ui.kv(ctx, "عدد القطع", totals.pieces.toString()))
+            addView(Ui.kv(ctx, "مساحة الخام", "${fmt(totals.areaM2)} م²"))
+            if (totals.edgeByCode.isNotEmpty()) {
+                addView(Ui.divider(ctx))
+                totals.edgeByCode.toList().sortedByDescending { it.second }.forEach { (code, m) ->
+                    addView(Ui.kv(ctx, EdgeMeters.describe(code), "${fmt(m)} م"))
+                }
+                addView(Ui.kv(ctx, "إجمالي أمتار الشريط", "${fmt(totals.edgeMeters)} م"))
+            }
+        })
 
         content.addView(Ui.button(ctx, "إنشاء وحدة جديدة", primary = true) {
             (activity as? MainActivity)?.push(UnitFormFragment.newInstance(p.id))
@@ -35,14 +70,15 @@ class ProjectFragment : BaseFragment() {
 
         if (p.units.isEmpty()) {
             content.addView(Ui.card(ctx) {
-                addView(Ui.label(ctx, "المشروع فاضي"))
+                addView(Ui.value(ctx, "المشروع فاضي"))
                 addView(Ui.sub(ctx, "ضيف أول وحدة بالمقاسات."))
             })
         } else {
+            content.addView(Ui.section(ctx, "وحدات المشروع"))
             p.units.forEachIndexed { index, u ->
                 content.addView(Ui.card(ctx) {
                     addView(Ui.value(ctx, UnitTypes.labelOf(u.type)))
-                    addView(Ui.kv(ctx, "المقاس", "${fmt(u.width)} × ${fmt(u.height)} × ${fmt(u.depth)}"))
+                    addView(Ui.kv(ctx, "المقاس", "${fmt(u.width)} × ${fmt(u.height)} × ${fmt(u.depth)} سم"))
                     if (UnitTypes.hasShelves(u.type)) addView(Ui.kv(ctx, "عدد الرفوف", u.shelfCount.toString()))
                     if (UnitTypes.hasDoors(u.type)) addView(Ui.kv(ctx, "عدد الضلف", u.doorCount.toString()))
                     if (UnitTypes.hasFixedPart(u.type)) addView(Ui.kv(ctx, "الجزء الثابت", "${fmt(u.fixedPart)} سم"))
@@ -51,13 +87,34 @@ class ProjectFragment : BaseFragment() {
                         addView(Ui.kv(ctx, "ارتفاع الدرج", "${fmt(u.drawerHeight)} سم"))
                     }
                     if (u.copies > 1) addView(Ui.kv(ctx, "عدد الوحدات", u.copies.toString()))
-                    addView(Ui.button(ctx, "قائمة الأجزاء", primary = false) {
+                    addView(Ui.button(ctx, "قائمة الأجزاء", primary = true) {
                         (activity as? MainActivity)?.push(UnitFragment.newInstance(p.id, index))
                     })
+                    addView(Ui.button(ctx, "نسخ الوحدة", primary = false) {
+                        Data.duplicateUnit(ctx, p.id, index)
+                        rerender()
+                    })
+                    addView(Ui.button(ctx, "تعديل الوحدة", primary = false) {
+                        (activity as? MainActivity)?.push(UnitFormFragment.newInstance(p.id, index))
+                    })
+                    addView(Ui.button(ctx, "حذف الوحدة", primary = false) {
+                        AlertDialog.Builder(ctx)
+                            .setTitle("حذف الوحدة")
+                            .setMessage("هتتحذف من المشروع.")
+                            .setPositiveButton("حذف") { _, _ ->
+                                if (index in p.units.indices) p.units.removeAt(index)
+                                p.updatedAt = System.currentTimeMillis()
+                                Data.save(ctx)
+                                rerender()
+                            }
+                            .setNegativeButton("إلغاء", null)
+                            .show()
+                    }
                 })
             }
         }
 
+        content.addView(Ui.space(ctx, 8))
         content.addView(Ui.button(ctx, "حذف المشروع", primary = false) {
             AlertDialog.Builder(ctx)
                 .setTitle("حذف المشروع")

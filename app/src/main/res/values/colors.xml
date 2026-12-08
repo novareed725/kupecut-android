@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="brand">#0F5C4A</color>
-    <color name="brand_dark">#0A3D31</color>
-    <color name="brand_soft">#E3F0EB</color>
-    <color name="ink">#14201C</color>
-    <color name="ink_soft">#5B6B66</color>
+    <color name="brand">#0E4C55</color>
+    <color name="brand_dark">#08333A</color>
+    <color name="brand_soft">#E6F2F1</color>
+    <color name="accent">#14A085</color>
+    <color name="accent_soft">#DFF3EE</color>
+    <color name="ink">#12232A</color>
+    <color name="ink_soft">#6B7C82</color>
     <color name="surface">#FFFFFF</color>
-    <color name="bg">#F4F7F6</color>
-    <color name="line">#DCE5E2</color>
+    <color name="bg">#F5F8F8</color>
+    <color name="line">#E2EAE9</color>
     <color name="white">#FFFFFF</color>
     <color name="warn">#B45309</color>
 </resources>

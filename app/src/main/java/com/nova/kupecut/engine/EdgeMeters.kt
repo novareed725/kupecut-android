@@ -10,6 +10,9 @@ import com.nova.kupecut.model.Part
  */
 object EdgeMeters {
 
+    /** سمك الشريط: القاعدة بتتقصر ٠٫٢ سم لما كودها O/OM/C/CM. */
+    const val EDGE_THICKNESS_CM = 0.2
+
     /** الأجناب اللي بياخدها الكود على قطعة مقاسها w × h (الطول = الضلع الأكبر). */
     fun sidesOf(code: String, w: Double, h: Double): List<Double> {
         val long = maxOf(w, h)
@@ -17,7 +20,7 @@ object EdgeMeters {
         return when (code.trim().uppercase()) {
             "I", "IM" -> listOf(long)                      // شريط طول (مفحار عكس = نفس الأمتار)
             "II", "IIM" -> listOf(long, long)              // شريط ٢ طول
-            "O", "OM" -> listOf(long, short, long, short)  // داير
+            "O", "OM", "-" -> listOf(long, short, long, short)  // داير
             "U", "UM" -> listOf(long, long, short)         // ٢ طول + عرض
             "C", "CM" -> listOf(long, short, short)        // طول + ٢ عرض
             "L", "LM", "LS", "LSM" -> listOf(long, short)  // طول + عرض
@@ -30,9 +33,24 @@ object EdgeMeters {
     /** عدد الأجناب المشرّطة في قطعة واحدة. */
     fun sidesCount(code: String): Int = sidesOf(code, 10.0, 20.0).size
 
-    /** أمتار الشريط لقطعة واحدة (بالكمية). */
+    /** الأكواد اللي الموقع بيقصّر بيها القاعدة ٠٫٢ سم (سمك الشريط) قبل حساب الشريط — §١٠.١. */
+    val SHORTEN_BASE_CODES = setOf("O", "OM", "C", "CM")
+
+    /** مقاس القطعة بعد قص ٢ مم للقاعدة لو كودها O/OM/C/CM، وباقي الأكواد زي ما هي. */
+    fun partDims(part: Part): Pair<Double, Double> {
+        var w = part.width
+        var h = part.height
+        val code = part.edge.trim().uppercase()
+        if (part.name == "قاعدة" && code in SHORTEN_BASE_CODES) {
+            if (w >= h) w -= EDGE_THICKNESS_CM else h -= EDGE_THICKNESS_CM
+        }
+        return w to h
+    }
+
+    /** أمتار الشريط لقطعة واحدة (بالكمية) — من غير أي تقريب. */
     fun meters(part: Part, wasteCm: Double): Double {
-        val sides = sidesOf(part.edge, part.width, part.height)
+        val (w, h) = partDims(part)
+        val sides = sidesOf(part.edge, w, h)
         if (sides.isEmpty()) return 0.0
         val lengthCm = sides.sum()
         return part.qty * ((lengthCm + sides.size * wasteCm) / 100.0)
@@ -77,6 +95,7 @@ object EdgeMeters {
         "\\\\" -> "٢ عرض"
         "\\M" -> "عرض + مفحار"
         "\\\\M" -> "٢ عرض + مفحار"
+        "-" -> "داير (من غير قص)"
         "LL" -> "مفيش شريط"
         "DR" -> "طول + مفحار درج"
         else -> if (code.isBlank()) "مفيش شريط" else code
