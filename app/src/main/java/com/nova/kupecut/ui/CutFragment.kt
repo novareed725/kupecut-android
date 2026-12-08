@@ -76,6 +76,8 @@ class CutFragment : BaseFragment() {
 
         // قطع كل وحدة على نوع لوحها، والعدد بيعمل وحدات كاملة
         val byType = linkedMapOf<String, MutableList<Nesting.Piece>>()
+        var skippedParts = 0
+        val skippedUnits = sortedSetOf<Int>()
         units.forEachIndexed { ui, u ->
             val copies = if (u.copies > 0) u.copies else 1
             val parts = PartsEngine(settings).parts(u)
@@ -87,7 +89,11 @@ class CutFragment : BaseFragment() {
                 }.let { if (typeById.containsKey(it)) it else BoardType.DEFAULT_ID }
                 val wMm = Math.round(p.width * 10.0).toInt()
                 val hMm = Math.round(p.height * 10.0).toInt()
-                if (wMm <= 0 || hMm <= 0) return@forEach
+                if (wMm <= 0 || hMm <= 0) {
+                    skippedParts++
+                    skippedUnits += ui + 1
+                    return@forEach
+                }
                 val list = byType.getOrPut(typeId) { mutableListOf() }
                 for (c in 1..copies) {
                     list.add(
@@ -132,6 +138,15 @@ class CutFragment : BaseFragment() {
             addView(Ui.cardTitle(ctx, "الملخص"))
             addView(Ui.kv(ctx, "عدد الألواح", totalBoards.toString()))
             addView(Ui.kv(ctx, "أنواع الألواح المستخدمة", results.size.toString()))
+            if (skippedParts > 0) {
+                addView(
+                    Ui.warn(
+                        ctx,
+                        "$skippedParts قطعة اتجاهلت لأن مقاسها صفر أو سالب — الوحدات: " +
+                            skippedUnits.joinToString("، ")
+                    )
+                )
+            }
             addView(Ui.kv(ctx, "عدد القصات", totalCuts.toString()))
             addView(
                 Ui.kv(
@@ -160,6 +175,16 @@ class CutFragment : BaseFragment() {
             r.sheets.forEach { sheet ->
                 content.addView(Ui.card(ctx) {
                     addView(Ui.cardTitle(ctx, "لوح " + sheet.index + " من " + r.sheetCount))
+                    val pieceArea = sheet.placements.sumOf { it.w.toLong() * it.h }
+                    val boardArea = sheet.boardW.toLong() * sheet.boardH
+                    val sheetWaste = if (boardArea == 0L) 0.0 else (boardArea - pieceArea) * 100.0 / boardArea
+                    addView(
+                        Ui.sub(
+                            ctx,
+                            "عدد القطع على اللوح: " + sheet.placements.size +
+                                " · هالك اللوح: " + fmt(sheetWaste) + "%"
+                        )
+                    )
                     val v = SheetView(ctx, sheet)
                     v.layoutParams = LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT, ctx.dp(230)

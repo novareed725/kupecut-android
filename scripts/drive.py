@@ -54,18 +54,33 @@ def save_nodes(tag, ns):
 
 
 def foreground():
+    out = adb("shell", "dumpsys", "activity", "activities")
+    m = re.search(r"(?:topResumedActivity|mResumedActivity)[^\n]*?([\w\.]+)/([\w\.\$]+)", out)
+    if m:
+        return m.group(1)
     out = adb("shell", "dumpsys", "window", "windows")
-    m = re.search(r"mCurrentFocus=Window\{[^}]*?\s([\w\.]+)/([\w\.\$]+)\}", out)
+    m = re.search(r"mCurrentFocus=Window\{[^}]*?[\s/]([\w\.]+)/([\w\.\$]+)\}", out)
     return m.group(1) if m else ""
 
 
 def ensure_app(step):
+    """لو التطبيق مش في المقدمة (شاشة إشعارات أو تطبيق تاني) نرجّعه قبل أي تصوير."""
     fg = foreground()
     log("foreground[%s] = %s" % (step, fg))
-    if not fg.startswith(APP):
-        log("app not in foreground, relaunching")
+    if fg.startswith(APP):
+        return
+    for attempt in range(2):
+        if fg.startswith("com.android.systemui"):
+            adb("shell", "input", "keyevent", "4")
+            time.sleep(1)
+        adb("shell", "input", "keyevent", "3")
+        time.sleep(1)
         adb("shell", "am", "start", "-n", ACT)
         time.sleep(4)
+        fg = foreground()
+        log("foreground[%s retry%d] = %s" % (step, attempt + 1, fg))
+        if fg.startswith(APP):
+            return
 
 
 def tap(x, y, wait=1.4):
@@ -108,6 +123,16 @@ def find_prefix(prefix, down=8):
             for part in (norm(n["text"]), norm(n["desc"])):
                 if part.startswith(prefix):
                     return n
+        scroll()
+    return None
+
+
+def find_exact(text, down=0):
+    """عنصر نصه بالظبط كذا (بعد شيل المسافات) — عشان «عرض 1» متلاقيش «عرض 100»."""
+    for _ in range(down + 1):
+        for n in nodes(dump()):
+            if norm(n["text"]) == norm(text) or norm(n["desc"]) == norm(text):
+                return n
         scroll()
     return None
 
@@ -258,24 +283,33 @@ def main():
     scroll()
     screencap("03b-project-units")
 
-    # PDF المشروع: بلوك لكل وحدة بتفاصيلها
+    # PDF المشروع: نافذة «الـPDF يشمل إيه؟» وبعدها المعاينة وصفحاتها
     scroll_top()
     if tap_text("تصديرPDFللمشروع", tries=2):
-        time.sleep(4)
-        screencap("03c-project-pdf")
-        scroll()
-        screencap("03d-project-pdf-scrolled")
-        scroll_top()
-        time.sleep(0.8)
-        if tap_text("حفظفيالتنزيلات", tries=2):
-            time.sleep(2.5)
-            pull_downloads()
+        time.sleep(2)
+        screencap("03c-project-pdf-dialog")
+        if tap_text("تصدير", tries=2):
+            time.sleep(5)
+            ensure_app("project-pdf")
+            save_nodes("03e-project-pdf", nodes(dump()))
+            screencap("03e-project-pdf-page1")
+            for i in range(3):
+                scroll()
+                screencap("03f-project-pdf-page%d" % (i + 2))
+            scroll_top()
+            time.sleep(0.8)
+            if tap_text("حفظفيالتنزيلات", tries=3):
+                time.sleep(2.5)
+                pull_downloads()
+        else:
+            log("MISS PDF dialog confirm")
         adb("shell", "input", "keyevent", "4")
         time.sleep(1.5)
+        ensure_app("after-project-pdf")
 
-    # الكارت بقى هو الزرار: دوس على مقاس أول وحدة (100 × 80 × 60 سم)
+    # الكارت بقى هو الزرار: دوس على مقاس أول وحدة (عرض 100)
     scroll_top()
-    card = find_text(["100×80×60"])
+    card = find_exact("عرض 100", down=4)
     if card:
         log("unit card at", card["cx"], card["cy"], card["text"][:24])
         tap(card["cx"], card["cy"], wait=2.8)
@@ -294,23 +328,27 @@ def main():
     if not tap_text("تصديرPDFللوحدة", tries=2):
         log("PDF button not found, retry after scroll_top")
         scroll_top()
-        tap_text("تصدير", tries=2)
-    time.sleep(3.5)
+    time.sleep(2)
+    tap_text("تصدير", tries=2)
+    time.sleep(4)
     ensure_app("pdf")
     save_nodes("06-pdf-preview", nodes(dump()))
     screencap("06-pdf-preview")
-    if tap_text("حفظفيالتنزيلات", tries=2):
+    scroll()
+    screencap("06b-pdf-preview-page2")
+    scroll_top()
+    time.sleep(0.8)
+    if tap_text("حفظفيالتنزيلات", tries=3):
         time.sleep(2.5)
-        screencap("06b-pdf-saved")
+        screencap("06c-pdf-saved")
         pull_downloads()
     adb("shell", "input", "keyevent", "4")
     time.sleep(1.5)
-    adb("shell", "input", "keyevent", "4")
-    time.sleep(1.5)
+    ensure_app("after-unit-pdf")
 
     # وحدة بعرض مستحيل (10 سم) — التحذير لازم يبان في الشاشة وفي الـPDF
     scroll_top()
-    small = find_prefix("1×80×60")
+    small = find_exact("عرض 1", down=4)
     if small:
         log("small unit card", small["text"][:24], small["cx"], small["cy"])
         tap(small["cx"], small["cy"], wait=2.8)
@@ -323,14 +361,17 @@ def main():
         screencap("13-small-parts-warning")
         scroll_top()
         if tap_text("تصديرPDFللوحدة", tries=2):
-            time.sleep(3.5)
+            time.sleep(2)
+            tap_text("تصدير", tries=2)
+            time.sleep(4)
+            ensure_app("small-pdf")
             screencap("14-small-pdf-page1")
             for _ in range(2):
                 scroll()
             screencap("15-small-pdf-page2")
             scroll_top()
             time.sleep(0.8)
-            if tap_text("حفظفيالتنزيلات", tries=2):
+            if tap_text("حفظفيالتنزيلات", tries=3):
                 time.sleep(2.5)
                 pull_downloads()
             adb("shell", "input", "keyevent", "4")
@@ -491,13 +532,26 @@ def main():
     scroll()
     screencap("08-settings-scrolled")
 
+    # شاشة التقطيع: الملخص واللوح وتسلسل القص (لازم مايتقطعش تحت شريط التنقل)
+    scroll_top()
+    open_drawer()
+    tap_text("التقطيع")
+    time.sleep(3)
+    ensure_app("cutting")
+    save_nodes("09-cutting", nodes(dump()))
+    screencap("09-cutting")
+    for i in range(4):
+        scroll()
+        screencap("09b-cutting-%d" % (i + 2))
+    scroll_top()
+
     scroll_top()
     open_drawer()
     tap_text("المشاريع")
     time.sleep(2)
     ensure_app("projects")
-    save_nodes("09-projects", nodes(dump()))
-    screencap("09-projects")
+    save_nodes("09c-projects", nodes(dump()))
+    screencap("09c-projects")
 
     scroll_top()
     tap_text("لوحةالتحكم")

@@ -20,6 +20,7 @@ import com.nova.kupecut.engine.EdgeMeters
 import com.nova.kupecut.engine.PartWarnings
 import com.nova.kupecut.engine.PartsEngine
 import com.nova.kupecut.engine.ProjectTotalsCalc
+import com.nova.kupecut.engine.UnitShortDims
 import com.nova.kupecut.engine.UnitTypes
 import com.nova.kupecut.model.UnitSpec
 
@@ -150,6 +151,7 @@ class ProjectFragment : BaseFragment() {
         val parts = PartsEngine(settings).parts(u)
         val warn = PartWarnings.byIndex(u, parts, settings.chassisHandleDrop)
         val short = warn.isNotEmpty()
+        val shortDims = if (short) UnitShortDims.of(u, settings) else emptyList()
 
         val card = MaterialCardView(ctx).apply {
             radius = ctx.dp(20).toFloat()
@@ -188,13 +190,30 @@ class ProjectFragment : BaseFragment() {
             gravity = Gravity.CENTER_VERTICAL
             setPadding(0, ctx.dp(2), 0, 0)
         }
+        // كل مقاس باسمه: عشان اللي ناقص يبان بعينه، مش رقم مجهول في سطر
+        val dims = listOf("العرض" to u.width, "الارتفاع" to u.height, "العمق" to u.depth)
+        dims.forEachIndexed { i, (label, value) ->
+            if (i > 0) sizeRow.addView(TextView(ctx).apply {
+                text = "·"
+                textSize = 13f
+                setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
+                setPadding(ctx.dp(6), 0, ctx.dp(6), 0)
+            })
+            val allBad = shortDims.contains("المقاسات")
+            val bad = allBad || shortDims.any { label.startsWith(it) }
+            sizeRow.addView(TextView(ctx).apply {
+                text = label + " " + fmt(value)
+                textSize = 14f
+                setTextColor(ContextCompat.getColor(ctx, if (bad) R.color.warn else R.color.numbers))
+                typeface = Ui.semi(ctx)
+                fontFeatureSettings = "tnum"
+            })
+        }
         sizeRow.addView(TextView(ctx).apply {
-            text = "${fmt(u.width)} × ${fmt(u.height)} × ${fmt(u.depth)}"
-            textSize = 16f
-            setTextColor(ContextCompat.getColor(ctx, R.color.numbers))
-            typeface = Ui.semi(ctx)
-            fontFeatureSettings = "tnum"
-            textDirection = View.TEXT_DIRECTION_LTR
+            text = "سم"
+            textSize = 12f
+            setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
+            setPadding(ctx.dp(4), 0, 0, 0)
         })
         texts.addView(sizeRow)
         // سطر صغير جداً: الرفوف والضلف وعدد القطع بس
@@ -214,7 +233,7 @@ class ProjectFragment : BaseFragment() {
         })
         // شارة «مقاس ناقص» في سطر لوحدها تحت التفاصيل — مش فوق المقاس
         if (short) {
-            texts.addView(Ui.badgeWarn(ctx, "مقاس ناقص").apply {
+            texts.addView(Ui.badgeWarn(ctx, UnitShortDims.chip(shortDims)).apply {
                 layoutParams = LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT

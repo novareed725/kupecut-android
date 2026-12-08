@@ -149,6 +149,25 @@ class NestingEngineTest {
     }
 
     @Test
+    fun summaryWasteMatchesWhatTheDrawingsShow() {
+        // رقم «متوسط الهالك» في الملخص لازم يساوي (مساحة الألواح - مساحة القطع المرسومة) في كل لوح
+        val pieces = listOf(
+            piece("ظهر", 1200, 2300, qty = 3, unit = 1),
+            piece("جانب", 600, 800, qty = 8, unit = 2),
+            piece("رف", 540, 764, qty = 12, unit = 3),
+            piece("ضلفة", 494, 795, qty = 4, unit = 4)
+        )
+        val r = Nesting.nest(pieces, board, budgetMs = 0)
+        assertTrue(r.ok)
+        assertEquals(pieces.sumOf { it.qty }, r.sheets.sumOf { s -> s.placements.size })
+        val drawnWaste = r.sheets.sumOf { s ->
+            s.boardW.toLong() * s.boardH - s.placements.sumOf { it.w.toLong() * it.h }
+        }
+        assertEquals(r.wasteMm2, drawnWaste)
+        assertInsideAndNoOverlap(r)
+    }
+
+    @Test
     fun manyPiecesFinishAndStayValid() {
         val pieces = (1..40).map { piece("قطعة", 200 + it * 10, 300 + it * 5, qty = 10, unit = it) }
         val started = System.currentTimeMillis()
