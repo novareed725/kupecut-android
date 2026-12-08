@@ -180,9 +180,15 @@ class DesignerFragment : BaseFragment() {
                             "bottom" to "تحت", "center" to "في النص", "top" to "فوق"
                         ), drawerPos) { p -> drawerPos = p })
                     }
-                    "door" -> addView(Ui.chips(ctx, "عدد الضلف", listOf("1" to "ضلفة واحدة", "2" to "ضلفتين"), doorCount.toString()) { n ->
-                        doorCount = n.toIntOrNull() ?: 1
-                    })
+                    "door" -> {
+                        addView(Ui.chips(ctx, "عدد الضلف", listOf("1" to "ضلفة واحدة", "2" to "ضلفتين"), doorCount.toString()) { n ->
+                            doorCount = n.toIntOrNull() ?: 1
+                        })
+                        addView(Ui.chips(ctx, "خامة الضلفة (عرض فقط)", listOf(
+                            "wood" to "خشب", "glass" to "زجاج", "mirror" to "مراية"
+                        ), d.doorMaterialOf(current.id)) { m -> push(); d.setDoorMaterial(current.id, m); redraw() })
+                        addView(Ui.sub(ctx, "خامة الضلفة بتترسم وبس ومابتغيّرش أي قطعة."))
+                    }
                     else -> addView(Ui.sub(ctx, "السكة بتترسم وبس ومابتطلّعش قطع."))
                 }
                 addView(Ui.button(ctx, "+ إضافة للمحتوى") { addContent(current.id) })

@@ -206,16 +206,31 @@ class DesignerView(context: Context) : View(context) {
                         }
                     }
                     is WardrobeDesigner.Content.Doors -> {
+                        val mat = d.doorMaterialOf(op.id)
+                        val doorFill = when (mat) {
+                            "glass" -> "#D9EEF6"
+                            "mirror" -> "#E3E7EE"
+                            else -> "#E4F4F1"
+                        }
                         val step = op.w / c.count
                         for (k in 0 until c.count) {
                             val left = op.x + step * k
                             p.style = Paint.Style.FILL
-                            p.color = Color.parseColor("#E4F4F1")
+                            p.color = Color.parseColor(doorFill)
                             canvas.drawRect(X(left) + 1f, Y(op.y) + 1f, X(left + step) - 1f, Y(op.y + op.h) - 1f, p)
                             p.style = Paint.Style.STROKE
                             p.strokeWidth = 1.4f * dens
                             p.color = colBrand
                             canvas.drawRect(X(left) + 1f, Y(op.y) + 1f, X(left + step) - 1f, Y(op.y + op.h) - 1f, p)
+                            if (mat != "wood") {
+                                // إطار داخلي: الضلفة الزجاج/المراية بتترسم مزدوجة
+                                val ins = 4f * dens
+                                p.strokeWidth = 1f * dens
+                                canvas.drawRect(
+                                    X(left) + 1f + ins, Y(op.y) + 1f + ins,
+                                    X(left + step) - 1f - ins, Y(op.y + op.h) - 1f - ins, p
+                                )
+                            }
                             // سهم اتجاه الفتح
                             val hingeRight = k % 2 == 1
                             val hx = if (hingeRight) X(left + step) - 1f else X(left) + 1f

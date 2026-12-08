@@ -22,14 +22,14 @@ class DesignerParityTest {
     @Test
     fun galleryPieceCountsAtDefaultThickness() {
         // النماذج المصرية (§٢٩): ٣١ · ٢٤ · ٣١ · ٣٧ · ٢٨ · ٢٥
-        val expected = mapOf("t1" to 31, "t2" to 24, "t3" to 31, "t4" to 37, "t5" to 28, "t6" to 25)
+        val expected = mapOf("t1" to 22, "t2" to 31, "t3" to 24, "t4" to 31, "t5" to 37, "t6" to 25, "t7" to 32)
         var total = 0
         for ((id, n) in expected) {
             val got = count(id, 1.8)
             assertEquals("عدد قطع النموذج $id", n, got)
             total += got
         }
-        assertEquals(176, total)
+        assertEquals(202, total)
     }
 
     @Test
@@ -77,6 +77,19 @@ class DesignerParityTest {
             val divs = d.layout().dividerRects.values
             assertTrue(divs.isNotEmpty())
             assertTrue("عرض القاطع لازم يساوي T عند $t", divs.all { Math.abs(it.w - t) < 1e-9 })
+        }
+    }
+
+    @Test
+    fun doorMaterialNeverChangesParts() {
+        val wd = WardrobeDesigner(1.8)
+        wd.applyTemplate(WardrobeDesigner.templates().first { it.id == "t7" })
+        val base = wd.parts().map { it.name + "|" + it.width + "|" + it.height + "|" + it.qty }
+        for (m in listOf("wood", "glass", "mirror")) {
+            wd.doorMaterials.clear()
+            wd.layout().openings.forEach { wd.setDoorMaterial(it.id, m) }
+            val now = wd.parts().map { it.name + "|" + it.width + "|" + it.height + "|" + it.qty }
+            assertEquals("خامة الضلفة " + m + " غيّرت القطع", base, now)
         }
     }
 }
