@@ -301,6 +301,28 @@ def main():
     else:
         log("MISS small unit row")
 
+    # مشروع فيه 40 وحدة — تصدير PDF للمشروع ولازم يعدّي صفحة
+    tap_text("المشاريع")
+    time.sleep(2)
+    if tap_text("مشروعكبيرللاختبار", tries=2):
+        time.sleep(2.5)
+        screencap("16-big-project")
+        if tap_text("تصديرPDFللمشروع", tries=2):
+            time.sleep(4)
+            screencap("17-big-pdf-page1")
+            for _ in range(3):
+                scroll()
+            screencap("18-big-pdf-page2")
+            scroll_top()
+            time.sleep(0.8)
+            if tap_text("حفظفيالتنزيلات", tries=2):
+                time.sleep(2.5)
+                pull_downloads()
+            adb("shell", "input", "keyevent", "4")
+            time.sleep(1.5)
+    else:
+        log("MISS big project")
+
     scroll_top()
     tap_text("إعداداتالتقطيع")
     time.sleep(2)
