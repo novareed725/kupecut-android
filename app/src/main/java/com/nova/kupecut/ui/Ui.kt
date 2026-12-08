@@ -535,7 +535,11 @@ object Ui {
      */
     fun typePicker(ctx: Context, current: String, onPick: (String) -> Unit): AlertDialog {
         lateinit var dlg: AlertDialog
-        val list = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
+        val list = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            // مسافة تحت آخر نوع عشان مايتقطعش عند حد الشاشة
+            setPadding(0, 0, 0, ctx.dp(18))
+        }
 
         UnitTypes.pickerSections.forEach { (title, keys) ->
             list.addView(TextView(ctx).apply {
@@ -599,7 +603,15 @@ object Ui {
                 typeface = bold(ctx)
                 setPadding(0, 0, 0, ctx.dp(2))
             })
-            addView(ScrollView(ctx).apply { addView(list) })
+            addView(ScrollView(ctx).apply {
+                addView(list)
+                clipToPadding = false
+                // ارتفاع محدود: القايمة تتسكرول جوه النافذة بدل ما آخرها يطلع بره الشاشة
+                layoutParams = LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    (ctx.resources.displayMetrics.heightPixels * 0.52f).toInt()
+                )
+            })
         }
 
         dlg = AlertDialog.Builder(ctx).setView(box).create()

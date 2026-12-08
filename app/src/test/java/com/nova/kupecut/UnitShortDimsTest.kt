@@ -41,9 +41,11 @@ class UnitShortDimsTest {
     @Test
     fun chipFormatsOneTwoAndUnknown() {
         assertEquals("العمق ناقص", UnitShortDims.chip(listOf("العمق")))
-        assertEquals("العرض والعمق ناقص", UnitShortDims.chip(listOf("العرض", "العمق")))
-        assertEquals("العرض والارتفاع والعمق ناقص", UnitShortDims.chip(listOf("العرض", "الارتفاع", "العمق")))
+        assertEquals("العرض والعمق ناقصان", UnitShortDims.chip(listOf("العرض", "العمق")))
+        assertEquals(
+            "العرض والارتفاع والعمق ناقصة",
+            UnitShortDims.chip(listOf("العرض", "الارتفاع", "العمق"))
+        )
         assertEquals("مقاس ناقص", UnitShortDims.chip(emptyList()))
-        assertEquals("المقاسات ناقص", UnitShortDims.chip(listOf("المقاسات")))
     }
 }

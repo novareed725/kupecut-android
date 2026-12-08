@@ -175,8 +175,6 @@ def tap_text(*needles, cls=None, tries=3, wait=1.5):
             scroll_top()
             time.sleep(wait)
     log("MISS", needles)
-    adb("shell", "input", "keyevent", "4")
-    time.sleep(0.8)
     return False
 
 
@@ -309,7 +307,7 @@ def main():
 
     # الكارت بقى هو الزرار: دوس على مقاس أول وحدة (عرض 100)
     scroll_top()
-    card = find_exact("عرض 100", down=4)
+    card = find_exact("العرض 100", down=4)
     if card:
         log("unit card at", card["cx"], card["cy"], card["text"][:24])
         tap(card["cx"], card["cy"], wait=2.8)
@@ -348,7 +346,7 @@ def main():
 
     # وحدة بعرض مستحيل (10 سم) — التحذير لازم يبان في الشاشة وفي الـPDF
     scroll_top()
-    small = find_exact("عرض 1", down=4)
+    small = find_exact("العرض 1", down=4)
     if small:
         log("small unit card", small["text"][:24], small["cx"], small["cy"])
         tap(small["cx"], small["cy"], wait=2.8)

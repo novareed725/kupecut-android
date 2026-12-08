@@ -1,6 +1,11 @@
 name: screenshots
 on:
   workflow_dispatch:
+    inputs:
+      script:
+        description: 'سكريبت اللقطات'
+        default: 'scripts/drive.py'
+        required: false
 jobs:
   shots:
     runs-on: ubuntu-latest
@@ -43,6 +48,7 @@ jobs:
         env:
           # FAST=1: الشاشات الأربعة المطلوبة للمراجعة بس (رئيسية، قايمة الأنواع، فورم، جدول قطع).
           FAST: "1"
+          SCRIPT: ${{ inputs.script || 'scripts/drive.py' }}
         uses: ReactiveCircus/android-emulator-runner@v2
         with:
           api-level: 30

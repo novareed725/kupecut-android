@@ -7,7 +7,7 @@ adb shell settings put global animator_duration_scale 0 || true
 adb shell settings put system font_scale 1.0 || true
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb logcat -c
-python3 scripts/drive.py
+python3 "${SCRIPT:-scripts/drive.py}"
 adb logcat -d -b crash > shots/crash.txt || true
 
 # صفحات الـPDF نفسها: بنحوّل الملفات اللي اتسحبت من التنزيلات لصور
