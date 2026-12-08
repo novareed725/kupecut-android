@@ -118,8 +118,10 @@ object CornerFamily {
         out += c.p("مراية خلفية ٢", DRESSING_MIRROR, h - c.t2, 2, c.backMirrorCode, c.thin)
         out += c.p("ضلفة ١", w - d - 1, h - c.gdd, 1, "O")
         out += c.p("ضلفة ٢", w2 - d2 - 2.6, h - c.gdd, 1, "O")
+        // §٢٤.٢١: صفّين رفوف دايمًا — عدد الصف التاني بيتبع shelf_count لو مش متحدد.
         if (sc > 0) out += c.p("رف ١", d - c.sdd, w - c.ct - c.rr, sc, "I")
-        if (s2 > 0) out += c.p("رف ٢", d2 - c.sdd, w2 - c.ct - c.rr, s2, "I")
+        val sc2 = if (s2 > 0) s2 else sc
+        if (sc2 > 0) out += c.p("رف ٢", d2 - c.sdd, w2 - c.ct - c.rr, sc2, "I")
         return out
     }
 

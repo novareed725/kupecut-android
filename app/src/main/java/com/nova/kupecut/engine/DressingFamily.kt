@@ -91,7 +91,7 @@ object DressingFamily {
         out += c.p("فيلر", TOWER_FILLER_W, tower, 2, c.fillerCode)
         out += c.p("عرض الدرج", dh - WARDROBE_DRAWER_DROP, w - WARDROBE_DRAWER_LEN - 6 * c.dCt, 2 * dc, c.drawerWidthCode)
         out += c.p("عمق الدرج", dh - WARDROBE_DRAWER_DROP, d - c.sdd - 4.0, 2 * dc, c.drawerDepthCode)
-        out += c.p("قاع درج", w - 17.8 - c.bd - 4 * c.dCt, d - c.sdd - 6.0, dc, "", c.thin)
+        out += c.p("قاع درج", w - 17.8 - c.bd - 4 * c.dCt, d - c.sdd - 4.0 - c.bd, dc, "", c.thin)
         out += c.p("وش الدرج", w - WARDROBE_FACE_W - c.dCt, dh, dc, c.doorCode)
         if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - c.gdd, n, c.doorCode)
         return out
@@ -220,7 +220,7 @@ object DressingFamily {
         if (plain > 0) {
             out += c.p("عرض الدرج", dh - WARDROBE_DRAWER_DROP, boxLen, 2 * plain, c.drawerWidthCode)
             out += c.p("عمق الدرج", dh - WARDROBE_DRAWER_DROP, d - c.sdd - 4.0, 2 * plain, c.drawerDepthCode)
-            out += c.p("قاع درج", w - 17.8 - c.bd - 4 * c.dCt, d - c.sdd - 6.0, plain, "", c.thin)
+            out += c.p("قاع درج", w - 17.8 - c.bd - 4 * c.dCt, d - c.sdd - 4.0 - c.bd, plain, "", c.thin)
         }
         out += c.p("وش الدرج", w - 10.4 - c.dCt, dh, dc, c.doorCode)
         out += c.p("عرض شماعة بناطيل", dh - WARDROBE_DRAWER_DROP, boxLen, 2, "II")
