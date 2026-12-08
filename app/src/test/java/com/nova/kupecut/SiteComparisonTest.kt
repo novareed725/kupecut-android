@@ -1,0 +1,116 @@
+package com.nova.kupecut
+
+import com.nova.kupecut.data.AppSettings
+import com.nova.kupecut.engine.PartsEngine
+import com.nova.kupecut.model.UnitSpec
+import org.json.JSONArray
+import org.json.JSONObject
+import org.junit.Assume.assumeTrue
+import org.junit.Test
+import java.io.File
+import kotlin.math.abs
+
+/**
+ * مقارنة قطعة بقطعة مع القيم المرجعية من الموقع. مش جزء من التطبيق.
+ * الملف: compare/site_cases.json (أو المسار في متغير KC_CASES).
+ * كل حالة: {id, type, config:{...}, settings?:{...}, rows:[{name,width_cm,height_cm,qty,edge_code}]}
+ * التقرير بيتكتب في compare/report.txt وبيتطبع كمان. الاختبار بيفشل لو أي حالة مش مطابقة.
+ */
+class SiteComparisonTest {
+    private val tol = 0.001
+
+    private fun camel(s: String): String {
+        val k = s.replace(Regex("_no_edge$"), "").replace(Regex("_cm$"), "")
+            .replace(Regex("_(\\d)"), "$1")
+        return k.split('_').mapIndexed { i, p -> if (i == 0) p else p.replaceFirstChar { it.uppercase() } }.joinToString("")
+    }
+
+    private val unitAlias = mapOf(
+        "fixedPartCm" to "fixedPart", "fixedPart" to "fixedPart", "flipDoorHeight" to "flipHeight",
+        "bottomDoorHeight" to "bottomDoorHeight", "tandemLength" to "tandemLength",
+        "verticalDividerCount" to "", "hiddenDrawerCount" to "", "hiddenDrawerHeight" to ""
+    )
+
+    private fun setField(target: Any, name: String, v: Any?): Boolean {
+        val f = target.javaClass.declaredFields.firstOrNull { it.name == name } ?: return false
+        f.isAccessible = true
+        when (f.type) {
+            java.lang.Integer.TYPE -> f.setInt(target, (v as Number).toInt())
+            java.lang.Double.TYPE -> f.setDouble(target, (v as Number).toDouble())
+            java.lang.Boolean.TYPE -> f.setBoolean(target, v as Boolean)
+            String::class.java -> f.set(target, v.toString())
+            else -> return false
+        }
+        return true
+    }
+
+    private fun apply(u: UnitSpec, s: AppSettings, obj: JSONObject?, unmapped: MutableSet<String>) {
+        if (obj == null) return
+        for (key in obj.keys()) {
+            val v = obj.get(key)
+            if (key == "options" && v is JSONObject) { apply(u, s, v, unmapped); continue }
+            if (v == JSONObject.NULL || v is JSONObject || v is JSONArray) continue
+            var n = camel(key)
+            n = unitAlias[n] ?: n
+            if (n.isEmpty()) { unmapped += key; continue }
+            val ok = try { setField(u, n, v) || setField(s, n, v) } catch (e: Exception) { false }
+            if (!ok) unmapped += key
+        }
+    }
+
+    private fun f(x: Double) = java.math.BigDecimal(x).setScale(3, java.math.RoundingMode.HALF_UP).toPlainString()
+
+    @Test
+    fun compareWithSite() {
+        val path = System.getenv("KC_CASES")
+            ?: listOf("compare/site_cases.json", "../compare/site_cases.json").firstOrNull { File(it).exists() }
+        assumeTrue("no site_cases.json yet", path != null && File(path).exists())
+        val names = JSONObject(javaClass.getResourceAsStream("/part_names.json")!!.bufferedReader().readText())
+        val cases = JSONArray(File(path!!).readText())
+        val out = StringBuilder()
+        var ok = 0
+        val bad = mutableListOf<String>()
+        val allUnmapped = sortedSetOf<String>()
+        for (i in 0 until cases.length()) {
+            val c = cases.getJSONObject(i)
+            val id = c.optString("id", "case$i")
+            val u = UnitSpec(type = c.getString("type"))
+            val s = AppSettings()
+            val unmapped = linkedSetOf<String>()
+            apply(u, s, c.optJSONObject("settings"), unmapped)
+            apply(u, s, c.optJSONObject("config"), unmapped)
+            allUnmapped += unmapped
+            val ours = PartsEngine(s).parts(u)
+            val rows = c.getJSONArray("rows")
+            val diffs = mutableListOf<String>()
+            if (ours.size != rows.length()) diffs += "عدد الصفوف: عندنا ${ours.size} / الموقع ${rows.length()}"
+            for (k in 0 until minOf(ours.size, rows.length())) {
+                val r = rows.getJSONObject(k)
+                val p = ours[k]
+                val code = r.getString("name")
+                val siteName = names.optString(code, code)
+                val tag = "صف ${k + 1} (${r.getString("name")})"
+                if (p.name != siteName && p.name != code) diffs += "$tag الاسم: عندنا «${p.name}» / الموقع «$siteName»"
+                val sw = r.getDouble("width_cm"); val sh = r.getDouble("height_cm")
+                if (abs(p.width - sw) > tol) diffs += "$tag العرض: عندنا ${f(p.width)} / الموقع ${f(sw)} / فرق ${f(p.width - sw)}"
+                if (abs(p.height - sh) > tol) diffs += "$tag الارتفاع: عندنا ${f(p.height)} / الموقع ${f(sh)} / فرق ${f(p.height - sh)}"
+                if (p.qty != r.getInt("qty")) diffs += "$tag الكمية: عندنا ${p.qty} / الموقع ${r.getInt("qty")}"
+                val se = r.optString("edge_code", "")
+                if (p.edge != se) diffs += "$tag كود الشريط: عندنا «${p.edge}» / الموقع «$se»"
+            }
+            if (diffs.isEmpty()) { ok++; out.append("OK   $id (${c.getString("type")})\n") }
+            else {
+                bad += id
+                out.append("DIFF $id (${c.getString("type")}) config=${c.optJSONObject("config")}\n")
+                diffs.forEach { out.append("       - $it\n") }
+                if (unmapped.isNotEmpty()) out.append("       مفاتيح اتجاهلت: $unmapped\n")
+            }
+        }
+        out.append("\nمطابق $ok من ${cases.length()} · مش مطابق ${bad.size}\n")
+        if (allUnmapped.isNotEmpty()) out.append("مفاتيح إعداد ملهاش حقل عندنا (اتجاهلت): $allUnmapped\n")
+        File("compare").mkdirs()
+        File("compare/report.txt").writeText(out.toString())
+        println(out)
+        if (bad.isNotEmpty()) throw AssertionError("site comparison: ${bad.size} of ${cases.length()} differ")
+    }
+}

@@ -1,0 +1,19 @@
+name: compare
+on: workflow_dispatch
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.7' }
+      - name: Compare with the site
+        run: KC_CASES=$GITHUB_WORKSPACE/compare/site_cases.json gradle testDebugUnitTest --tests '*SiteComparisonTest' --no-daemon -i || true
+      - name: Report
+        if: always()
+        run: cat app/compare/report.txt 2>/dev/null || cat compare/report.txt 2>/dev/null || echo "no report"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: compare-report, path: "**/compare/report.txt" }
