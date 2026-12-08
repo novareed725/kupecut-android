@@ -35,7 +35,10 @@ object PartLabels {
     ).associateWith { mapOf("سقف" to "برنيطة") }
 
     private val map: Map<String, Map<String, String>> = buildMap {
-        putAll(face); putAll(rawFace); putAll(tallish)
+        fun merge(src: Map<String, Map<String, String>>) {
+            src.forEach { (type, m) -> put(type, (get(type) ?: emptyMap()) + m) }
+        }
+        merge(face); merge(rawFace); merge(tallish)
         fun set(type: String, vararg pairs: Pair<String, String>) {
             put(type, (get(type) ?: emptyMap()) + pairs.toMap())
         }
@@ -43,10 +46,10 @@ object PartLabels {
             "جانب أيمن" to "الجنب 1", "جانب أيسر" to "الجنب 2", "شفاط" to "هوايه",
             "ضلفة علوية" to "ضلفة علوية مفصلي")
         set("tall_drawers_bottom_appliances_doors_top", "لوح الشفاط" to "هوايه",
-            "ضلفة علوية" to "ضلفة علوية مفصلي", "رف وسط" to "رف اضافي")
-        set("tall_drawers_side_appliances_doors", "لوح الشفاط" to "هوايه", "ضلفة علوية" to "ضلفة علوية مفصلي")
-        set("tall_drawers_bottom_rail_top_doors", "رف وسط" to "رف اضافي", "ضلفة علوية" to "ضلفة علوية مفصلي")
-        set("tall_drawers_side_doors_top", "رف وسط" to "رف اضافي", "ضلفة علوية" to "ضلفة علوية مفصلي")
+            "ضلفة علوية" to "ضلفة علوية مفصلي", "رف وسط" to "رف اضافي", "رف جهاز" to "رف اضافي")
+        set("tall_drawers_side_appliances_doors", "رف جهاز" to "رف اضافي", "لوح الشفاط" to "هوايه", "ضلفة علوية" to "ضلفة علوية مفصلي")
+        set("tall_drawers_bottom_rail_top_doors", "رف جهاز" to "رف اضافي", "رف وسط" to "رف اضافي", "ضلفة علوية" to "ضلفة علوية مفصلي")
+        set("tall_drawers_side_doors_top", "رف جهاز" to "رف اضافي", "رف وسط" to "رف اضافي", "ضلفة علوية" to "ضلفة علوية مفصلي")
         set("wall_microwave", "رف الميكروويف" to "رف ميكرويف")
         set("wall", "ضلفة" to "ضلفة مفصلي")
         set("dressing_wooden_plinth", "وش وظهر" to "ظهر")

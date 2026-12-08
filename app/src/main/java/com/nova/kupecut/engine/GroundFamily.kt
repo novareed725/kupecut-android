@@ -140,8 +140,8 @@ object GroundFamily {
         out += c.p("قاعدة", d, w - c.t2, 1, "II")
         out += c.p("جانب أيسر", d, h, 1, "O")
         out += c.p("جانب أيمن", d, h, 1, "O")
-        out += c.p("مراية أمامية", c.mw, w - c.t2, 1, "O")
-        out += c.p("مراية خلفية", c.mw, w - c.t2, 1, "", c.thin)
+        out += c.p("مراية أمامية", c.mw, w - c.t2, 1, "II")
+        out += c.p("مراية خلفية", c.mw, w - c.t2, 1, "II", c.thin)
         out += c.p("عارضة عرض الدرج", c.mw, len, 2, "IM")
         out += c.p("عارضة عمق الدرج", c.mw, OVEN_STRIP_DEPTH, 2, "IM")
         out += c.p("قاع درج", bottomW, OVEN_BOTTOM_DEPTH, 1, "", c.thin)
@@ -191,15 +191,15 @@ object GroundFamily {
         out += c.p("جانب أيمن", d, h, 1, c.sidesCode)
         out += c.p("جانب أيسر", d, h, 1, c.sidesCode)
         faces.forEachIndexed { i, fh ->
-            out += c.p("عرض درج ${i + 1}", fh - CUSTOM_SIDE_DROP, h - swd, 2, c.drawerWidthCode)
+            out += c.p("عرض درج ${i + 1}", fh - CUSTOM_SIDE_DROP, w, 2, c.drawerWidthCode)
         }
         faces.forEachIndexed { i, fh ->
             out += c.p("عمق درج ${i + 1}", fh - CUSTOM_SIDE_DROP, u.slideLength, 2, c.drawerDepthCode)
         }
         faces.forEachIndexed { i, fh ->
-            out += c.p("وش درج ${i + 1}", w - c.dwd, fh - CUSTOM_FACE_DROP, 1, c.doorCode)
+            out += c.p("وش درج ${i + 1}", w - c.dwd, fh - CUSTOM_FACE_DROP - c.dLow, 1, c.doorCode)
         }
-        out += c.p("قاع درج", w + 1.6 - swd, u.slideLength - 2, 3, "", c.thin)
+        out += c.p("قاع درج", w + 1.6 - swd + 2 * c.dCt, u.slideLength - 2, 3, "", c.thin)
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         return out
     }
@@ -259,7 +259,7 @@ object GroundFamily {
         out += c.p("قاعدة", d, if (c.baseFull) w else w - c.t2, 1, c.baseCode)
         out += c.p("مرايا أمامية (عارضة)", c.mw, w - c.t2, 1, c.frontMirrorCode)
         // «م جانبية» بتاخد مراية أمامية تانية، و«م سفلية» بتاخد مراية خلفية (جدول §٩)
-        if (side) out += c.p("مراية أمامية", c.mw, w - c.t2, 1, c.frontMirrorCode)
+        if (side) out += c.p("مراية أمامية", c.mw, w - c.t2, 1, "IIM")
         else out += c.p("مرايا خلفية (عارضة)", c.mw, w - c.t2, 1, c.backMirrorCode, c.thin)
         out += c.p("جانب أيمن", d, h, 1, c.sidesCode)
         out += c.p("جانب أيسر", d, h, 1, c.sidesCode)

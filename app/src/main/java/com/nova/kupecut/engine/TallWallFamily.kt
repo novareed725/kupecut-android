@@ -115,8 +115,8 @@ object TallFamily {
         val dh = u.drawerHeight
         val dc = u.drawerCount.coerceAtLeast(1)
         val n = u.doorCount
-        val len = if (side) DRAWER_LEN_CLEARANCE + 4 * c.dCt else DRAWER_BOX_LEN_CLEARANCE
-        val bottomW = if (side) DRAWER_BOTTOM_W + 2 * c.dCt else DRAWER_BOX_BOTTOM_W
+        val len = if (side) w - DRAWER_LEN_CLEARANCE - 4 * c.dCt else w - DRAWER_BOX_LEN_CLEARANCE
+        val bottomW = if (side) w - DRAWER_BOTTOM_W - 2 * c.dCt else w - DRAWER_BOX_BOTTOM_W
         val out = mutableListOf<Part>()
         out += c.p("قاعدة", d, w - c.t2, 1, "IIM")
         out += c.p("سقف", d, w - c.t2, 1, "IIM")
@@ -130,7 +130,7 @@ object TallFamily {
         out += c.p("عمق الدرج", dh, d - DRAWER_DEPTH_CLEARANCE, 2 * dc, "IM")
         out += c.p("قاع درج", bottomW, d - DRAWER_BOTTOM_D, dc, "", c.thin)
         // §١٧.٧: وش الدرج سالب دايمًا — −الشفاط ÷ عدد الأدراج − ٤
-        out += c.p("وش الدرج", w - c.dwd, -u.ventHeight / dc - APPLIANCE_FACE_DROP, dc, "O")
+        out += c.p("وش الدرج", w - c.dwd, -u.ventHeight / dc - APPLIANCE_FACE_DROP - c.dLow, dc, "O")
         out += c.p("لوح الشفاط", w - c.dwd, u.ventHeight - APPLIANCE_VENT_DROP, 1, "O")
         if (n > 0) {
             out += c.p("ضلفة علوية", w / n - c.dwd, h - APPLIANCE_TOP_DROP - u.ovenHeight - u.microwaveHeight - c.dUp, n, "O")
@@ -158,7 +158,7 @@ object TallFamily {
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         if (n > 0) {
             out += c.p("ضلفة سفلية", w / n - c.dwd, -c.doorHandleDrop - c.gdd, n, "O")
-            out += c.p("ضلفة علوية", w / n - c.dwd, h - c.doorHandleDrop - TALL_DOOR_GAP, n, "O")
+            out += c.p("ضلفة علوية", w / n - c.dwd, h - c.doorHandleDrop - TALL_DOOR_GAP, n, "")
         }
         return out
     }

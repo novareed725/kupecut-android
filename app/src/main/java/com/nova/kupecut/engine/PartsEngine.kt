@@ -136,9 +136,9 @@ class PartsEngine(private val s: AppSettings) {
         out += Part("ظهر", w - bd, h - bd, 1, "", backThickness)
 
         if (fixed) {
-            out += Part("مراية تركيب", mw, h - t2, 1, "")
-            out += Part("الجزء الثابت", u.fixedPart + FIXED_PART_OFFSET - mw, h, 1, "")
-            out += Part("حشوة", mw, doorH, 2, "")
+            out += Part("مراية تركيب", mw, h - t2, 1, s.edgeMapInstallationMirror)
+            out += Part("الجزء الثابت", u.fixedPart + FIXED_PART_OFFSET - mw, h, 1, s.edgeMapFixedPart)
+            out += Part("حشوة", mw, doorH, 2, s.edgeMapFiller)
         }
 
         if (n > 0) {
