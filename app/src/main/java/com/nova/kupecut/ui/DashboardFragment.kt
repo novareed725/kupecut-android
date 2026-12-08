@@ -21,10 +21,14 @@ class DashboardFragment : BaseFragment() {
         val last = Data.project(Prefs.lastProjectId(ctx)) ?: Data.projects.firstOrNull()
         val totals = if (last != null) ProjectTotalsCalc.of(settings, last.units) else null
 
+        // المربعات كلها بنفس النطاق: كل الوحدات في كل المشاريع — مش مربع للمشاريع ومربع لوحدة واحدة.
+        val allUnits = Data.projects.flatMap { it.units }
+        val unitCount = allUnits.sumOf { if (it.copies > 0) it.copies else 1 }
+        val allTotals = ProjectTotalsCalc.of(settings, allUnits)
         content.addView(Ui.statRow(ctx,
-            Ui.stat(ctx, Ui.projects(Data.projects.size), Data.projects.size.toString()),
-            Ui.stat(ctx, Ui.units(Data.totalUnits()), Data.totalUnits().toString()),
-            Ui.stat(ctx, Ui.pieces(totals?.pieces ?: 0), (totals?.pieces ?: 0).toString())
+            Ui.stat(ctx, Ui.units(unitCount), unitCount.toString()),
+            Ui.stat(ctx, Ui.pieces(allTotals.pieces), allTotals.pieces.toString()),
+            Ui.stat(ctx, "متر الشريط", Ui.fmtM(allTotals.edge), R.color.stat_amber_ink, R.color.stat_amber_bg)
         ))
 
         if (last == null) {
