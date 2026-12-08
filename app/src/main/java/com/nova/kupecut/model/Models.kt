@@ -1,0 +1,42 @@
+package com.nova.kupecut.model
+
+/**
+ * وحدة واحدة جوه مشروع. الحقول دي هي اللي بتظهر في نافذة «إنشاء وحدة جديدة»
+ * في الموقع (الحقول المشتركة + الحقول الخاصة بالنوع)، والنسخة الأولى بتفعّل
+ * اللي الأنواع الخمسة بس بتستخدمه.
+ */
+data class UnitSpec(
+    var type: String = "ground",
+    var copies: Int = 1,
+    var width: Double = 0.0,
+    var height: Double = 0.0,
+    var depth: Double = 0.0,
+    var shelfCount: Int = 0,
+    var doorCount: Int = 0,
+    var fixedPart: Double = 0.0,
+    var drawerCount: Int = 0,
+    var drawerHeight: Double = 0.0,
+    var doorType: String = "hinged"
+)
+
+/** مشروع: اسم + عميل + وصف + وحداته. */
+data class Project(
+    var id: String = "",
+    var name: String = "",
+    var client: String = "",
+    var description: String = "",
+    var createdAt: Long = 0L,
+    var units: MutableList<UnitSpec> = mutableListOf()
+)
+
+/**
+ * جزء واحد في قائمة الأجزاء.
+ * width/height زي ما الموقع بيعرضهم: العرض والارتفاع بالسنتيمتر.
+ */
+data class Part(
+    val name: String,
+    val width: Double,
+    val height: Double,
+    val qty: Int,
+    val edge: String = ""
+)

@@ -1,0 +1,94 @@
+package com.nova.kupecut.data
+
+import android.content.Context
+import com.nova.kupecut.model.Project
+import com.nova.kupecut.model.UnitSpec
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
+
+/** حفظ المشاريع والوحدات في ملف على الجهاز — التطبيق بيشتغل من غير نت. */
+object ProjectStore {
+
+    private const val FILE = "projects.json"
+
+    fun load(ctx: Context): MutableList<Project> {
+        val f = File(ctx.filesDir, FILE)
+        if (!f.exists()) return mutableListOf()
+        return try {
+            val arr = JSONArray(f.readText())
+            val out = mutableListOf<Project>()
+            for (i in 0 until arr.length()) {
+                val o = arr.getJSONObject(i)
+                val units = mutableListOf<UnitSpec>()
+                val ua = o.optJSONArray("units") ?: JSONArray()
+                for (j in 0 until ua.length()) {
+                    val u = ua.getJSONObject(j)
+                    units.add(
+                        UnitSpec(
+                            type = u.optString("type", "ground"),
+                            copies = u.optInt("copies", 1),
+                            width = u.optDouble("width", 0.0),
+                            height = u.optDouble("height", 0.0),
+                            depth = u.optDouble("depth", 0.0),
+                            shelfCount = u.optInt("shelfCount", 0),
+                            doorCount = u.optInt("doorCount", 0),
+                            fixedPart = u.optDouble("fixedPart", 0.0),
+                            drawerCount = u.optInt("drawerCount", 0),
+                            drawerHeight = u.optDouble("drawerHeight", 0.0),
+                            doorType = u.optString("doorType", "hinged")
+                        )
+                    )
+                }
+                out.add(
+                    Project(
+                        id = o.optString("id", ""),
+                        name = o.optString("name", ""),
+                        client = o.optString("client", ""),
+                        description = o.optString("description", ""),
+                        createdAt = o.optLong("createdAt", 0L),
+                        units = units
+                    )
+                )
+            }
+            out
+        } catch (e: Exception) {
+            mutableListOf()
+        }
+    }
+
+    fun save(ctx: Context, projects: List<Project>) {
+        val arr = JSONArray()
+        projects.forEach { p ->
+            val o = JSONObject()
+            o.put("id", p.id)
+            o.put("name", p.name)
+            o.put("client", p.client)
+            o.put("description", p.description)
+            o.put("createdAt", p.createdAt)
+            val ua = JSONArray()
+            p.units.forEach { u ->
+                val uo = JSONObject()
+                uo.put("type", u.type)
+                uo.put("copies", u.copies)
+                uo.put("width", u.width)
+                uo.put("height", u.height)
+                uo.put("depth", u.depth)
+                uo.put("shelfCount", u.shelfCount)
+                uo.put("doorCount", u.doorCount)
+                uo.put("fixedPart", u.fixedPart)
+                uo.put("drawerCount", u.drawerCount)
+                uo.put("drawerHeight", u.drawerHeight)
+                uo.put("doorType", u.doorType)
+                ua.put(uo)
+            }
+            o.put("units", ua)
+            arr.put(o)
+        }
+        try {
+            File(ctx.filesDir, FILE).writeText(arr.toString())
+        } catch (e: Exception) {
+            // مفيش حاجة تتعمل — التطبيق بيفضل شغال في الذاكرة
+        }
+    }
+}

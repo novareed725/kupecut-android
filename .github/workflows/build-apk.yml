@@ -1,0 +1,87 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Unit tests (parts equations)
+        run: gradle testDebugUnitTest --no-daemon --stacktrace
+
+      - name: Show test results
+        if: always()
+        run: |
+          for f in app/build/test-results/testDebugUnitTest/*.xml; do
+            [ -f "$f" ] || continue
+            echo "=== $f"
+            grep -oE 'tests="[0-9]+" skipped="[0-9]+" failures="[0-9]+" errors="[0-9]+"' "$f" || true
+          done
+          echo "=== stdout from tests"
+          for f in app/build/reports/tests/testDebugUnitTest/classes/*.html; do
+            [ -f "$f" ] || continue
+          done
+          cat app/build/test-results/testDebugUnitTest/*.xml 2>/dev/null | sed -n 's/.*<system-out><!\[CDATA\[\(.*\)\]\]><\/system-out>.*/\1/p' | head -200 || true
+
+      - name: Build debug APK
+        run: |
+          set +e
+          for attempt in 1 2 3; do
+            echo "=== Build attempt $attempt ==="
+            gradle assembleDebug --no-daemon --stacktrace
+            code=$?
+            if [ $code -eq 0 ]; then
+              echo "build ok"
+              exit 0
+            fi
+            echo "attempt $attempt failed with $code, retrying in 25s"
+            sleep 25
+          done
+          echo "build failed after 3 attempts"
+          exit 1
+
+      - name: Show APK info
+        run: |
+          ls -l app/build/outputs/apk/debug/
+          sha256sum app/build/outputs/apk/debug/*.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kupecut-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Publish release with the APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="build-${GITHUB_RUN_NUMBER}"
+          cp app/build/outputs/apk/debug/app-debug.apk "KupecutCutter-${TAG}.apk"
+          sha256sum "KupecutCutter-${TAG}.apk" > "KupecutCutter-${TAG}.apk.sha256"
+          gh release create "$TAG" "KupecutCutter-${TAG}.apk" "KupecutCutter-${TAG}.apk.sha256" \
+            --title "تقطيع المطابخ ${TAG}" \
+            --notes "Debug APK built automatically from commit ${{ github.sha }}." \
+            --repo "${{ github.repository }}"
