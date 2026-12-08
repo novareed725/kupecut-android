@@ -69,9 +69,10 @@ class UnitFragment : BaseFragment() {
 
         content.addView(Ui.button(ctx, "تصدير PDF للوحدة", primary = false) {
             val rows = parts.mapIndexed { i, part ->
+                val warn = warnings[i]
                 listOf(
                     (i + 1).toString(),
-                    part.name,
+                    if (warn == null) part.name else part.name + " " + PartWarnings.MARK,
                     fmt(part.width),
                     fmt(part.height),
                     part.qty.toString(),
@@ -85,6 +86,8 @@ class UnitFragment : BaseFragment() {
                     "المقاس: ${fmt(u.width)} × ${fmt(u.height)} × ${fmt(u.depth)} سم",
                     "عدد القطع: ${parts.sumOf { it.qty }}",
                     "إجمالي الشريط: ${fmtM(EdgeMeters.total(parts, waste))} م"
+                ) + if (warnings.isEmpty()) emptyList() else listOf(
+                    "${PartWarnings.MARK} = مقاس غير منطقي — الأرقام زي ما هي، مفيش أي تغيير في الحساب"
                 ),
                 listOf(
                     PdfExport.Column("م", 0.5f),
@@ -95,7 +98,7 @@ class UnitFragment : BaseFragment() {
                     PdfExport.Column("شريط الحافة", 2.0f)
                 ),
                 rows,
-                "أجزاء-الوحدة.pdf"
+                "أجزاء-الوحدة-${fmt(u.width)}x${fmt(u.height)}.pdf"
             )
             (activity as? MainActivity)?.push(PdfPreviewFragment.newInstance(file.absolutePath, "أجزاء الوحدة"))
         })

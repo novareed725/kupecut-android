@@ -116,6 +116,15 @@ def tap_text(*needles, cls=None, tries=3, wait=1.5):
     return False
 
 
+def pull_downloads():
+    dst = os.path.join(OUT, "downloads")
+    subprocess.run(["adb", "pull", "/sdcard/Download", dst], capture_output=True)
+    log("pulled downloads ->", dst)
+    for root, _, files in os.walk(dst):
+        for f in files:
+            log("  file:", os.path.join(root, f))
+
+
 def screencap(name):
     time.sleep(0.9)
     p = os.path.join(OUT, name + ".png")
@@ -218,8 +227,39 @@ def main():
     ensure_app("pdf")
     save_nodes("06-pdf-preview", nodes(dump()))
     screencap("06-pdf-preview")
+    if tap_text("حفظفيالتنزيلات", tries=2):
+        time.sleep(2.5)
+        screencap("06b-pdf-saved")
+        pull_downloads()
     adb("shell", "input", "keyevent", "4")
     time.sleep(1.5)
+    adb("shell", "input", "keyevent", "4")
+    time.sleep(1.5)
+
+    # وحدة بعرض مستحيل (10 سم) — التحذير لازم يبان في الشاشة وفي الـPDF
+    scroll_top()
+    if tap_text("10×80×60", tries=3):
+        time.sleep(2)
+        screencap("11-small-unit")
+        tap_text("قائمةالأجزاء")
+        time.sleep(2.5)
+        ensure_app("small-parts")
+        screencap("12-small-parts")
+        scroll_to("تحذير")
+        screencap("13-small-parts-warning")
+        scroll_top()
+        if tap_text("تصديرPDFللوحدة", tries=2):
+            time.sleep(3.5)
+            screencap("14-small-pdf")
+            if tap_text("حفظفيالتنزيلات", tries=2):
+                time.sleep(2.5)
+                pull_downloads()
+            adb("shell", "input", "keyevent", "4")
+            time.sleep(1.5)
+        adb("shell", "input", "keyevent", "4")
+        time.sleep(1.5)
+    else:
+        log("MISS small unit row")
 
     tap_text("إعداداتالتقطيع")
     time.sleep(2)
