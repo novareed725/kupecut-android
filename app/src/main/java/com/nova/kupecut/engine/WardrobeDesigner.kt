@@ -22,6 +22,12 @@ class WardrobeDesigner(
     var hasBack: Boolean = true
     var hasPlinth: Boolean = false
     var plinthHeight: Double = 10.0
+    /** per_opening (ضلفة لكل فتحة) أو whole_facade (ضلفة واحدة على الواجهة كلها). */
+    var doorMode: String = "per_opening"
+    /** مجموعات ضلف على الواجهة كلها: (معرّف، عدد). */
+    val doorGroups = mutableListOf<Pair<String, Int>>()
+    /** قطع يدوية بتتضاف زي ما هي. */
+    val manualParts = mutableListOf<Part>()
 
     val dividers = mutableListOf<Divider>()
     val contents = mutableListOf<Content>()
@@ -289,7 +295,19 @@ class WardrobeDesigner(
         out.add(Part("برنيطة", depth, if (baseTopFull) width else width - 2 * t, 1, "IIM"))
         out.add(Part("جانب أيمن", depth, if (baseTopFull) height - 2 * t else height, 1, "OM"))
         out.add(Part("جانب أيسر", depth, if (baseTopFull) height - 2 * t else height, 1, "OM"))
-        if (hasBack) out.add(Part("ظهر", width - 2.0, height - 2.0, 1, "—"))
+        val cabinetMode = dividers.any { it.depthMode == "cabinet" }
+        if (hasBack) {
+            if (cabinetMode) {
+                // قاطع بعمق «كامل + تخانة ظهر» بيقسّم الظهر: ظهر لكل فتحة، والفتحة الأخيرة بتزيد ١٫٨
+                val ops = lay.openings
+                ops.forEachIndexed { i, op ->
+                    val w = op.w - 0.2 + (if (i == ops.size - 1) 1.8 else 0.0)
+                    out.add(Part("ظهر", w, height - 2.0, 1, "—"))
+                }
+            } else {
+                out.add(Part("ظهر", width - 2.0, height - 2.0, 1, "—"))
+            }
+        }
 
         for (dv in dividers) {
             val p = parentOf(dv) ?: continue
@@ -341,6 +359,16 @@ class WardrobeDesigner(
                 }
             }
         }
+
+        val root = lay.openings.firstOrNull { it.id == "root" }
+        if (doorMode == "whole_facade" && root != null) {
+            out.add(Part("ضلفة", root.w + 2.2, root.h + 2.2, 1, "O"))
+        }
+        for (g in doorGroups) {
+            val n = g.second.coerceAtLeast(1)
+            if (root != null) out.add(Part("ضلفة", (root.w + 1.8) / n - 0.5, root.h + 2.2, n, "O"))
+        }
+        out.addAll(manualParts)
 
         if (hasPlinth) {
             out.add(Part("وزرة أمامية/خلفية", plinthHeight - 0.2, width - 0.2, 2, "O"))
