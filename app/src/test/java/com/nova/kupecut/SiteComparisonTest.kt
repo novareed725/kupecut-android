@@ -52,6 +52,7 @@ class SiteComparisonTest {
             if (v == JSONObject.NULL || v is JSONObject || v is JSONArray) continue
             var n = camel(key)
             n = unitAlias[n] ?: n
+            if (key in setOf("id", "name", "type", "unit_type")) continue
             if (n.isEmpty()) { unmapped += key; continue }
             val ok = try { setField(u, n, v) || setField(s, n, v) } catch (e: Exception) { false }
             if (!ok) unmapped += key
@@ -98,16 +99,16 @@ class SiteComparisonTest {
                 val se = r.optString("edge_code", "")
                 if (p.edge != se) diffs += "$tag كود الشريط: عندنا «${p.edge}» / الموقع «$se»"
             }
+            unmapped.forEach { diffs += "الحالة $id: حقل `$it` مش مدعوم عندنا (لازم يتضاف أو نقرر إنه مش مستخدم)" }
             if (diffs.isEmpty()) { ok++; out.append("OK   $id (${c.getString("type")})\n") }
             else {
                 bad += id
                 out.append("DIFF $id (${c.getString("type")}) config=${c.optJSONObject("config")}\n")
                 diffs.forEach { out.append("       - $it\n") }
-                if (unmapped.isNotEmpty()) out.append("       مفاتيح اتجاهلت: $unmapped\n")
             }
         }
         out.append("\nمطابق $ok من ${cases.length()} · مش مطابق ${bad.size}\n")
-        if (allUnmapped.isNotEmpty()) out.append("مفاتيح إعداد ملهاش حقل عندنا (اتجاهلت): $allUnmapped\n")
+        if (allUnmapped.isNotEmpty()) out.append("مفاتيح ملهاش حقل عندنا (كل حالة فيها = فشل): $allUnmapped\n")
         File("compare").mkdirs()
         File("compare/report.txt").writeText(out.toString())
         println(out)
