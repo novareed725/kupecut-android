@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
-import android.widget.CheckBox
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -94,14 +93,6 @@ class UnitFragment : BaseFragment() {
             parts.forEachIndexed { i, part ->
                 content.addView(partCard(ctx, u, i, part, warnings[i], waste))
             }
-            val cutCount = parts.indices.count { u.cutMarks[it] == true }
-            content.addView(TextView(ctx).apply {
-                text = "اتقطعت $cutCount من ${parts.size} سطر"
-                textSize = 13f
-                setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
-                typeface = Ui.regular(ctx)
-                setPadding(ctx.dp(4), 0, ctx.dp(4), ctx.dp(12))
-            })
         }
 
         content.addView(Ui.card(ctx) {
@@ -264,7 +255,10 @@ class UnitFragment : BaseFragment() {
         return card
     }
 
-    /** كارت القطعة: الاسم والمقاس والكمية والخامة والشريط، وخانة «اتقطعت». */
+    /**
+     * كارت القطعة: اسم القطعة والكمية فوق، والمقاس الكبير في النص، وتحته الشريط والسمك لو موجود.
+     * مفيش خانة «اتقطعت» هنا — اتشالت بقرار إبراهيم.
+     */
     private fun partCard(
         ctx: Context,
         u: UnitSpec,
@@ -286,7 +280,7 @@ class UnitFragment : BaseFragment() {
         }
         val inner = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(ctx.dp(14), ctx.dp(14), ctx.dp(14), ctx.dp(10))
+            setPadding(ctx.dp(14), ctx.dp(12), ctx.dp(14), ctx.dp(12))
         }
 
         val top = LinearLayout(ctx).apply {
@@ -294,21 +288,10 @@ class UnitFragment : BaseFragment() {
             gravity = Gravity.CENTER_VERTICAL
         }
         top.addView(TextView(ctx).apply {
-            text = (index + 1).toString()
-            textSize = 12f
-            setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
-            typeface = Ui.semi(ctx)
-            gravity = Gravity.CENTER
-            width = ctx.dp(24)
-            height = ctx.dp(24)
-            background = Ui.rounded(ctx, ContextCompat.getColor(ctx, R.color.surface_alt), 12)
-        })
-        top.addView(TextView(ctx).apply {
             text = part.name
             textSize = 16f
             setTextColor(ContextCompat.getColor(ctx, R.color.ink))
             typeface = Ui.bold(ctx)
-            setPadding(ctx.dp(10), 0, 0, 0)
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         })
         top.addView(TextView(ctx).apply {
@@ -318,24 +301,25 @@ class UnitFragment : BaseFragment() {
             setTextColor(ContextCompat.getColor(ctx, R.color.brand_light))
             typeface = Ui.bold(ctx)
             fontFeatureSettings = "tnum"
+            setPadding(ctx.dp(8), 0, 0, 0)
         })
         inner.addView(top)
 
+        // المقاس هو أهم رقم في الكارت
         inner.addView(TextView(ctx).apply {
             text = "${numText(fmt(part.width))} × ${numText(fmt(part.height))} سم"
-            textSize = 17f
+            textSize = 21f
             setTextColor(ContextCompat.getColor(ctx, R.color.brand_light))
             typeface = Ui.bold(ctx)
             fontFeatureSettings = "tnum"
             textDirection = View.TEXT_DIRECTION_LTR
-            setPadding(0, ctx.dp(8), 0, 0)
+            setPadding(0, ctx.dp(6), 0, 0)
         })
 
-        // الخامة مش موجودة في الإعدادات ومش مسجّلة في المواصفات، فمش بنكتب حاجة مش مضمونة.
         val details = mutableListOf<String>()
         details += if (part.edge.isBlank()) "مفيش شريط" else EdgeMeters.describe(part.edge)
         details += "شريط ${fmtM(EdgeMeters.meters(part, waste))} م"
-        part.thickness?.let { details += "السمك ${fmt(it)} سم" }
+        part.thickness?.let { details += "سمك ${fmt(it)} سم" }
         inner.addView(TextView(ctx).apply {
             text = details.joinToString(" · ")
             textSize = 13f
@@ -353,24 +337,6 @@ class UnitFragment : BaseFragment() {
                 setPadding(0, ctx.dp(6), 0, 0)
             })
         }
-
-        val cut = CheckBox(ctx).apply {
-            text = "اتقطعت"
-            textSize = 14f
-            typeface = Ui.regular(ctx)
-            setTextColor(ContextCompat.getColor(ctx, R.color.ink))
-            buttonTintList = android.content.res.ColorStateList.valueOf(
-                ContextCompat.getColor(ctx, R.color.brand)
-            )
-            isChecked = u.cutMarks[index] == true
-            minHeight = ctx.dp(44)
-            setPadding(0, ctx.dp(4), 0, 0)
-            setOnCheckedChangeListener { _, v ->
-                u.cutMarks[index] = v
-                Data.save(ctx)
-            }
-        }
-        inner.addView(cut)
 
         card.addView(inner)
         return card

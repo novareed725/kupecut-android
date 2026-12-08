@@ -427,21 +427,23 @@ object Ui {
         tint: Int,
         bg: Int,
         border: Int? = null,
+        sizeDp: Int = 48,
+        iconDp: Int = 22,
         onClick: () -> Unit
     ): FrameLayout {
-        val size = ctx.dp(48)
+        val size = ctx.dp(sizeDp)
         val box = FrameLayout(ctx)
-        box.layoutParams = LinearLayout.LayoutParams(size, size).apply { marginStart = ctx.dp(8) }
+        box.layoutParams = LinearLayout.LayoutParams(size, size).apply { marginStart = ctx.dp(6) }
         box.background = if (border == null) {
-            rounded(ctx, ContextCompat.getColor(ctx, bg), 12)
+            rounded(ctx, ContextCompat.getColor(ctx, bg), if (sizeDp < 40) 9 else 12)
         } else {
-            outline(ctx, ContextCompat.getColor(ctx, bg), 12, 1, ContextCompat.getColor(ctx, border))
+            outline(ctx, ContextCompat.getColor(ctx, bg), if (sizeDp < 40) 9 else 12, 1, ContextCompat.getColor(ctx, border))
         }
         box.isClickable = true
         box.addView(ImageView(ctx).apply {
             setImageResource(icon)
             setColorFilter(ContextCompat.getColor(ctx, tint))
-            layoutParams = FrameLayout.LayoutParams(ctx.dp(22), ctx.dp(22), Gravity.CENTER)
+            layoutParams = FrameLayout.LayoutParams(ctx.dp(iconDp), ctx.dp(iconDp), Gravity.CENTER)
         })
         box.setOnClickListener { onClick() }
         return box

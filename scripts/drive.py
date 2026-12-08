@@ -229,8 +229,14 @@ def main():
     save_nodes("01-dashboard", nodes(dump()))
     screencap("01-dashboard")
 
-    tap_text("افتحالمشروع")
-    time.sleep(2.5)
+    # كارت آخر مشروع بقى هو الزرار
+    card = find_text(["مطبختجريبي"])
+    if card:
+        log("last project card at", card["cx"], card["cy"])
+        tap(card["cx"], card["cy"], wait=2.8)
+    else:
+        log("MISS last project card")
+    time.sleep(1.5)
     ensure_app("project")
     save_nodes("03-project", nodes(dump()))
     screencap("03-project")

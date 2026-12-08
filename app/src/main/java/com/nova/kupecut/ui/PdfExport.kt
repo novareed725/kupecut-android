@@ -154,7 +154,10 @@ object PdfExport {
             do {
                 // كل حاجة في البلوك: عنوان + مقاس + سطور + رسمة (أول صفحة بس)
                 val img = if (first) block.image else null
-                val headBlock = 24f + 18f + block.lines.size * 14f + 10f + (if (img != null) 104f else 0f)
+                // البيانات في ناحية والرسمة في الناحية المقابلة — جنب بعض مش تحت بعض
+                val textH = 22f + 17f + block.lines.size * 14f
+                val imgBoxH = if (img != null) 92f else 0f
+                val headBlock = maxOf(textH, imgBoxH) + 12f
                 val needHead = headBlock + headH + rowH
                 if (y + needHead > bottom) newPage()
                 // متقسّمش وحدة على صفحتين لو هي نفسها بتدخل في صفحة كاملة
@@ -184,16 +187,15 @@ object PdfExport {
                     c.drawText(l, right - 14f - blockLine.measureText(l), iy + 9f, blockLine)
                     iy += 14f
                 }
-                iy += 4f
                 if (img != null) {
-                    val maxW = totalW * 0.55f
-                    val sc = minOf(maxW / img.width, 96f / img.height)
+                    val maxW = totalW * 0.34f
+                    val sc = minOf(maxW / img.width, imgBoxH / img.height)
                     val iw = img.width * sc
                     val ih = img.height * sc
-                    val boxLeft = right - 14f - iw
-                    c.drawBitmap(img, null, RectF(boxLeft, iy, boxLeft + iw, iy + ih), null)
-                    iy += ih + 6f
+                    val boxLeft = left + 14f
+                    c.drawBitmap(img, null, RectF(boxLeft, boxTop + 10f, boxLeft + iw, boxTop + 10f + ih), null)
                 }
+                iy = boxTop + headBlock
                 drawTableHead(iy)
                 drawColumnLines(iy, headH)
                 iy += headH

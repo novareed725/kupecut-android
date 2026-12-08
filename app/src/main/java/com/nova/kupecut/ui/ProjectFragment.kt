@@ -185,7 +185,7 @@ class ProjectFragment : BaseFragment() {
         val row = LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(ctx.dp(16), ctx.dp(16), ctx.dp(16), ctx.dp(16))
+            setPadding(ctx.dp(14), ctx.dp(12), ctx.dp(14), ctx.dp(12))
         }
 
         val texts = LinearLayout(ctx).apply {
@@ -194,7 +194,7 @@ class ProjectFragment : BaseFragment() {
         }
         texts.addView(TextView(ctx).apply {
             text = UnitTypes.labelOf(u.type)
-            textSize = 20f
+            textSize = 18f
             setTextColor(ContextCompat.getColor(ctx, R.color.ink))
             typeface = Ui.bold(ctx)
             maxLines = 1
@@ -203,13 +203,13 @@ class ProjectFragment : BaseFragment() {
         val sizeRow = LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(0, ctx.dp(4), 0, 0)
+            setPadding(0, ctx.dp(2), 0, 0)
         }
         sizeRow.addView(TextView(ctx).apply {
-            text = "${fmt(u.width)} × ${fmt(u.height)} × ${fmt(u.depth)} سم"
-            textSize = 24f
+            text = "${fmt(u.width)} × ${fmt(u.height)} × ${fmt(u.depth)}"
+            textSize = 16f
             setTextColor(ContextCompat.getColor(ctx, R.color.brand_light))
-            typeface = Ui.bold(ctx)
+            typeface = Ui.semi(ctx)
             fontFeatureSettings = "tnum"
             textDirection = View.TEXT_DIRECTION_LTR
         })
@@ -222,27 +222,32 @@ class ProjectFragment : BaseFragment() {
             })
         }
         texts.addView(sizeRow)
-        val details = mutableListOf("${t.pieces} قطعة", "${fmt(t.areaM2)} م²", "شريط ${fmtM(t.edgeMeters)} م")
-        val bits = unitBits(u)
-        if (bits.isNotBlank()) details += bits
+        // سطر صغير جداً: الرفوف والضلف وعدد القطع بس
+        val details = mutableListOf<String>()
+        if (UnitTypes.hasShelves(u.type)) details += "رفوف ${u.shelfCount}"
+        if (UnitTypes.hasDoors(u.type)) details += "ضلف ${u.doorCount}"
+        if (UnitTypes.hasDrawers(u.type)) details += "أدراج ${u.drawerCount}"
+        details += "${t.pieces} قطعة"
         texts.addView(TextView(ctx).apply {
             text = details.joinToString(" · ")
-            textSize = 13f
+            textSize = 11.5f
             setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
             typeface = Ui.regular(ctx)
-            maxLines = 2
+            maxLines = 1
             ellipsize = android.text.TextUtils.TruncateAt.END
-            setPadding(0, ctx.dp(6), 0, 0)
+            setPadding(0, ctx.dp(5), 0, 0)
         })
 
         row.addView(texts)
         row.addView(Ui.iconButton(
-            ctx, R.drawable.ic_edit, R.color.brand_light, R.color.surface_alt, R.color.brand
+            ctx, R.drawable.ic_edit, R.color.brand_light, R.color.surface_alt, R.color.brand,
+            sizeDp = 30, iconDp = 15
         ) {
             (activity as? MainActivity)?.push(UnitFormFragment.newInstance(p.id, index))
         })
         row.addView(Ui.iconButton(
-            ctx, R.drawable.ic_delete, R.color.danger, R.color.danger_soft, R.color.danger
+            ctx, R.drawable.ic_delete, R.color.danger, R.color.danger_soft, R.color.danger,
+            sizeDp = 30, iconDp = 15
         ) {
             AlertDialog.Builder(ctx)
                 .setTitle("حذف الوحدة")

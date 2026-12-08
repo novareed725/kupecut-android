@@ -37,21 +37,21 @@ class DashboardFragment : BaseFragment() {
             })
         } else {
             content.addView(Ui.section(ctx, "آخر مشروع فتحته"))
-            content.addView(Ui.card(ctx) {
+            // كارت المشروع: الدوس عليه بيفتحه — مفيش زراير جواه
+            val lastCard = Ui.card(ctx) {
                 addView(Ui.value(ctx, last.name.ifBlank { "من غير اسم" }))
-                if (last.client.isNotBlank()) addView(Ui.kv(ctx, "العميل", last.client))
+                if (last.client.isNotBlank()) addView(Ui.sub(ctx, last.client))
                 addView(Ui.kv(ctx, "عدد الوحدات", last.units.size.toString()))
                 addView(Ui.divider(ctx))
                 addView(Ui.kv(ctx, "عدد القطع", (totals?.pieces ?: 0).toString()))
                 addView(Ui.kv(ctx, "مساحة الخام (م²)", fmt(totals?.areaM2 ?: 0.0)))
                 addView(Ui.kv(ctx, "أمتار الشريط (م)", fmtM(totals?.edgeMeters ?: 0.0)))
-                addView(Ui.button(ctx, "افتح المشروع", primary = true) {
-                    (activity as? MainActivity)?.push(ProjectFragment.newInstance(last.id))
-                })
-                addView(Ui.button(ctx, "وحدة جديدة في نفس المشروع", primary = false) {
-                    (activity as? MainActivity)?.push(UnitFormFragment.newInstance(last.id))
-                })
-            })
+            }
+            lastCard.isClickable = true
+            lastCard.setOnClickListener {
+                (activity as? MainActivity)?.push(ProjectFragment.newInstance(last.id))
+            }
+            content.addView(lastCard)
         }
 
         content.addView(Ui.button(ctx, "كل المشاريع", primary = false) {

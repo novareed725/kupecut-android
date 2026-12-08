@@ -1,14 +1,18 @@
 package com.nova.kupecut.ui
 
 import android.content.Context
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
 import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.core.content.ContextCompat
+import com.google.android.material.card.MaterialCardView
+import com.nova.kupecut.R
 import com.nova.kupecut.data.Data
 import com.nova.kupecut.data.ProjectStatus
 import com.nova.kupecut.data.SettingsStore
 import com.nova.kupecut.engine.ProjectTotalsCalc
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 /** قايمة المشاريع: بحث بالاسم والعميل، فلترة بالحالة، وترتيب بالتاريخ. */
 class ProjectsFragment : BaseFragment() {
@@ -48,11 +52,66 @@ class ProjectsFragment : BaseFragment() {
         refreshList()
     }
 
+    /** كارت المشروع: الاسم الكبير، وتحته اسم العميل، وفي نفس السطر عدد الوحدات. الدوس عليه بيفتحه. */
+    private fun projectCard(ctx: Context, p: com.nova.kupecut.model.Project): View {
+        val card = MaterialCardView(ctx).apply {
+            radius = ctx.dp(16).toFloat()
+            setCardBackgroundColor(ContextCompat.getColor(ctx, R.color.surface))
+            strokeWidth = ctx.dp(1)
+            strokeColor = ContextCompat.getColor(ctx, R.color.line)
+            cardElevation = 0f
+            isClickable = true
+            isFocusable = true
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = ctx.dp(10) }
+        }
+        val inner = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(ctx.dp(14), ctx.dp(12), ctx.dp(14), ctx.dp(12))
+        }
+        inner.addView(TextView(ctx).apply {
+            text = p.name.ifBlank { "من غير اسم" }
+            textSize = 20f
+            setTextColor(ContextCompat.getColor(ctx, R.color.ink))
+            typeface = Ui.bold(ctx)
+            maxLines = 1
+            ellipsize = android.text.TextUtils.TruncateAt.END
+        })
+        val line = LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, ctx.dp(4), 0, 0)
+        }
+        line.addView(TextView(ctx).apply {
+            text = p.client.ifBlank { "من غير عميل" }
+            textSize = 12.5f
+            setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
+            typeface = Ui.regular(ctx)
+            maxLines = 1
+            ellipsize = android.text.TextUtils.TruncateAt.END
+            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+        })
+        line.addView(TextView(ctx).apply {
+            text = if (p.units.size == 1) "وحدة واحدة" else "${p.units.size} وحدات"
+            textSize = 12.5f
+            setTextColor(ContextCompat.getColor(ctx, R.color.brand_light))
+            typeface = Ui.semi(ctx)
+            fontFeatureSettings = "tnum"
+        })
+        inner.addView(line)
+        card.addView(inner)
+        card.setOnClickListener {
+            (activity as? MainActivity)?.push(ProjectFragment.newInstance(p.id))
+        }
+        return card
+    }
+
     private fun refreshList() {
         if (!::listBox.isInitialized) return
         val ctx = requireContext()
         listBox.removeAllViews()
-        val settings = SettingsStore.load(ctx)
         val q = query.trim()
 
         val filtered = Data.projects
@@ -68,22 +127,8 @@ class ProjectsFragment : BaseFragment() {
             return
         }
 
-        val df = SimpleDateFormat("d MMM yyyy", Locale("ar", "EG"))
         filtered.forEach { p ->
-            val totals = ProjectTotalsCalc.of(settings, p.units)
-            listBox.addView(Ui.card(ctx) {
-                addView(Ui.value(ctx, p.name.ifBlank { "من غير اسم" }))
-                addView(Ui.sub(ctx, listOf(
-                    p.client.ifBlank { "من غير عميل" },
-                    df.format(Date(if (p.createdAt > 0) p.createdAt else 0L))
-                ).joinToString(" · ")))
-                addView(Ui.kv(ctx, "الوحدات", p.units.size.toString()))
-                addView(Ui.kv(ctx, "القطع", totals.pieces.toString()))
-                addView(Ui.kv(ctx, "أمتار الشريط (م)", fmtM(totals.edgeMeters)))
-                addView(Ui.button(ctx, "فتح المشروع", primary = false) {
-                    (activity as? MainActivity)?.push(ProjectFragment.newInstance(p.id))
-                })
-            })
+            listBox.addView(projectCard(ctx, p))
         }
     }
 }
