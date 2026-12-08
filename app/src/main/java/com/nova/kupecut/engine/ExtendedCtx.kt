@@ -100,6 +100,10 @@ object Extended {
             "tall_drawers_side_doors_top", "tall_doors_appliances", "tall_simple_doors",
             "tall_wooden_base" -> TallFamily.parts(u, c)
 
+            "corner_l_ground", "corner_l_wall", "dressing_corner_l_shelves",
+            "dressing_corner_l_side_shelves", "dressing_corner_straight_shelves" ->
+                CornerFamily.parts(u, c)
+
             "wall_fixed_blakar", "wall_flip_glass_door", "wall_flip_top_doors_bottom",
             "wall_microwave", "wall_strainer", "wall_three_door_divider", "wall_tray" ->
                 WallFamily.parts(u, c)

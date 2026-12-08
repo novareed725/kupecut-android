@@ -26,7 +26,25 @@ class ExtendedTypesTest {
         doorCount = 2,
         fixedPart = 30.0,
         drawerCount = 3,
-        drawerHeight = 20.0
+        drawerHeight = 20.0,
+        ovenHeight = 55.0,
+        microwaveHeight = 35.0,
+        ventHeight = 75.0,
+        flipHeight = 30.0,
+        width2 = 85.0,
+        depth2 = 45.0,
+        shelfCount2 = 2,
+        verticalCutDepth = 55.0,
+        horizontalCutDepth = 52.0,
+        drawerUnitCount = 1,
+        fillerWidth = 8.0,
+        verticalPartitionDepth = 50.0,
+        verticalPartitionHeight = 100.0,
+        horizontalPartitionDepth = 48.0,
+        smallShelfWidth = 30.0,
+        smallShelfCount = 2,
+        largeShelfCount = 2,
+        upperDoorHeight = 45.0
     )
 
     private val expectedRows = mapOf(
@@ -51,7 +69,13 @@ class ExtendedTypesTest {
         "tall_doors_appliances" to 10, "tall_drawers_side_appliances_doors" to 13,
         "tall_drawers_bottom_appliances_doors_top" to 13, "drawer_built_in_oven" to 9,
         "drawer_bottom_rail_built_in_oven" to 9, "wall_microwave" to 8,
-        "wall_flip_top_doors_bottom" to 9, "wall_flip_glass_door" to 8
+        "wall_flip_top_doors_bottom" to 9, "wall_flip_glass_door" to 8,
+        // العائلة ٤ (تقسيم الدولاب §١٩) والعائلة ٥ (الأركان §٢٠)
+        "dressing_wardrobe_four_equal_sections" to 16, "dressing_wardrobe_side_shelves" to 10,
+        "dressing_wardrobe_shelves_drawers_pants" to 16,
+        "corner_l_ground" to 13, "corner_l_wall" to 10,
+        "dressing_corner_l_shelves" to 11, "dressing_corner_straight_shelves" to 12,
+        "dressing_corner_l_side_shelves" to 13
     )
 
     /** مخرجات الموقع نفسها غير المنطقية والمسجّلة في §١٦.٨ — بتفضل زي ما هي بالتحذير بس. */
@@ -63,7 +87,9 @@ class ExtendedTypesTest {
         "tall_drawers_side_appliances_doors" to "وش الدرج",
         "tall_drawers_side_appliances_doors" to "لوح الشفاط",
         "tall_drawers_bottom_appliances_doors_top" to "وش الدرج",
-        "tall_drawers_bottom_appliances_doors_top" to "لوح الشفاط"
+        "tall_drawers_bottom_appliances_doors_top" to "لوح الشفاط",
+        // §١٨: ارتفاع القلاب الافتراضي صفر فالقلاّب بيطلع −٣٫٥
+        "wall_flip_top_doors_bottom" to "ضلفة قلاب"
     )
 
     @Test
@@ -129,7 +155,7 @@ class ExtendedTypesTest {
                 val four = engine.parts(unit(type).copy(drawerCount = 4))
                 assertEquals("$type: عدد الصفوف", two.size, four.size)
                 assertEquals("$type: نفس القطع", two.toString(), four.toString())
-                assertEquals("$type: عدد العارضتين", 2, two.first { it.name.endsWith("عرض") && it.name.contains("درج") }.qty)
+                assertEquals("$type: عدد العارضتين", 2, two.first { it.name == "عرض الدرج" }.qty)
             }
     }
 

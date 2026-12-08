@@ -21,6 +21,22 @@ data class UnitSpec(
     var microwaveHeight: Double = 0.0,
     var ventHeight: Double = 0.0,
     var flipHeight: Double = 0.0,
+    /** أركان (§٢٠): العرض ٢ والعمق ٢ وعدد رفوف ٢. */
+    var width2: Double = 0.0,
+    var depth2: Double = 0.0,
+    var shelfCount2: Int = 0,
+    /** تقسيم الدولاب (§١٩): أعماق وارتفاعات القواطع، وحدات الأدراج، عرض الفيلر، والأرفف الصغيرة/الكبيرة. */
+    var verticalCutDepth: Double = 0.0,
+    var horizontalCutDepth: Double = 0.0,
+    var drawerUnitCount: Int = 0,
+    var fillerWidth: Double = 0.0,
+    var verticalPartitionDepth: Double = 0.0,
+    var verticalPartitionHeight: Double = 0.0,
+    var horizontalPartitionDepth: Double = 0.0,
+    var smallShelfWidth: Double = 0.0,
+    var smallShelfCount: Int = 0,
+    var largeShelfCount: Int = 0,
+    var upperDoorHeight: Double = 0.0,
     var doorType: String = "hinged",
     /**
      * حوض بين المرايات العلوية — بيظهر في الرسم بس، ومش بيدخل في حساب القطع.

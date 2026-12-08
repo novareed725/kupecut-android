@@ -87,6 +87,32 @@ class UnitFormFragment : BaseFragment() {
                 any = true
                 addView(Ui.field(ctx, "ارتفاع القلاب (سم)", fmt(draft.flipHeight)) { v -> draft.flipHeight = v.toDoubleOrNull() ?: 0.0 })
             }
+            if (UnitTypes.isCorner(draft.type)) {
+                any = true
+                addView(Ui.field(ctx, "العرض ٢ (سم)", fmt(draft.width2)) { v -> draft.width2 = v.toDoubleOrNull() ?: 0.0 })
+                addView(Ui.field(ctx, "العمق ٢ (سم)", fmt(draft.depth2)) { v -> draft.depth2 = v.toDoubleOrNull() ?: 0.0 })
+            }
+            if (UnitTypes.hasShelfCount2(draft.type)) {
+                any = true
+                addView(Ui.field(ctx, "عدد رفوف ٢", draft.shelfCount2.toString()) { v -> draft.shelfCount2 = v.toIntOrNull() ?: 0 })
+            }
+            if (UnitTypes.hasDivisionFields(draft.type)) {
+                any = true
+                addView(Ui.field(ctx, "عمق القطوع العمودية (سم)", fmt(draft.verticalCutDepth)) { v -> draft.verticalCutDepth = v.toDoubleOrNull() ?: 0.0 })
+                addView(Ui.field(ctx, "عمق القطوع الأفقية (سم)", fmt(draft.horizontalCutDepth)) { v -> draft.horizontalCutDepth = v.toDoubleOrNull() ?: 0.0 })
+                addView(Ui.field(ctx, "عدد وحدات الأدراج", draft.drawerUnitCount.toString()) { v -> draft.drawerUnitCount = v.toIntOrNull() ?: 0 })
+                addView(Ui.field(ctx, "عرض الفيلر (سم)", fmt(draft.fillerWidth)) { v -> draft.fillerWidth = v.toDoubleOrNull() ?: 0.0 })
+            }
+            if (UnitTypes.hasSideShelfFields(draft.type)) {
+                any = true
+                addView(Ui.field(ctx, "عمق القاطع الرأسي (سم)", fmt(draft.verticalPartitionDepth)) { v -> draft.verticalPartitionDepth = v.toDoubleOrNull() ?: 0.0 })
+                addView(Ui.field(ctx, "ارتفاع القاطع الرأسي (سم)", fmt(draft.verticalPartitionHeight)) { v -> draft.verticalPartitionHeight = v.toDoubleOrNull() ?: 0.0 })
+                addView(Ui.field(ctx, "عمق القاطع الأفقي (سم)", fmt(draft.horizontalPartitionDepth)) { v -> draft.horizontalPartitionDepth = v.toDoubleOrNull() ?: 0.0 })
+                addView(Ui.field(ctx, "عرض الأرفف الصغيرة (سم)", fmt(draft.smallShelfWidth)) { v -> draft.smallShelfWidth = v.toDoubleOrNull() ?: 0.0 })
+                addView(Ui.field(ctx, "عدد الأرفف الصغيرة", draft.smallShelfCount.toString()) { v -> draft.smallShelfCount = v.toIntOrNull() ?: 0 })
+                addView(Ui.field(ctx, "عدد الأرفف الكبيرة", draft.largeShelfCount.toString()) { v -> draft.largeShelfCount = v.toIntOrNull() ?: 0 })
+                addView(Ui.field(ctx, "ارتفاع الضلفة العلوية (سم)", fmt(draft.upperDoorHeight)) { v -> draft.upperDoorHeight = v.toDoubleOrNull() ?: 0.0 })
+            }
             if (UnitTypes.hasDoorTypeChoice(draft.type)) {
                 any = true
                 addView(Ui.chips(ctx, "نوع الضلفة", AppSettings.doorTypeOptions(), draft.doorType) { key ->

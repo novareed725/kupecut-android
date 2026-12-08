@@ -40,6 +40,20 @@ object ProjectStore {
                             microwaveHeight = u.optDouble("microwaveHeight", 0.0),
                             ventHeight = u.optDouble("ventHeight", 0.0),
                             flipHeight = u.optDouble("flipHeight", 0.0),
+                            width2 = u.optDouble("width2", 0.0),
+                            depth2 = u.optDouble("depth2", 0.0),
+                            shelfCount2 = u.optInt("shelfCount2", 0),
+                            verticalCutDepth = u.optDouble("verticalCutDepth", 0.0),
+                            horizontalCutDepth = u.optDouble("horizontalCutDepth", 0.0),
+                            drawerUnitCount = u.optInt("drawerUnitCount", 0),
+                            fillerWidth = u.optDouble("fillerWidth", 0.0),
+                            verticalPartitionDepth = u.optDouble("verticalPartitionDepth", 0.0),
+                            verticalPartitionHeight = u.optDouble("verticalPartitionHeight", 0.0),
+                            horizontalPartitionDepth = u.optDouble("horizontalPartitionDepth", 0.0),
+                            smallShelfWidth = u.optDouble("smallShelfWidth", 0.0),
+                            smallShelfCount = u.optInt("smallShelfCount", 0),
+                            largeShelfCount = u.optInt("largeShelfCount", 0),
+                            upperDoorHeight = u.optDouble("upperDoorHeight", 0.0),
                             doorType = u.optString("doorType", "hinged"),
                             hasSink = u.optBoolean("hasSink", false),
                             cutMarks = readMarks(u.optJSONObject("cutMarks"))
@@ -102,6 +116,20 @@ object ProjectStore {
                 uo.put("microwaveHeight", u.microwaveHeight)
                 uo.put("ventHeight", u.ventHeight)
                 uo.put("flipHeight", u.flipHeight)
+                uo.put("width2", u.width2)
+                uo.put("depth2", u.depth2)
+                uo.put("shelfCount2", u.shelfCount2)
+                uo.put("verticalCutDepth", u.verticalCutDepth)
+                uo.put("horizontalCutDepth", u.horizontalCutDepth)
+                uo.put("drawerUnitCount", u.drawerUnitCount)
+                uo.put("fillerWidth", u.fillerWidth)
+                uo.put("verticalPartitionDepth", u.verticalPartitionDepth)
+                uo.put("verticalPartitionHeight", u.verticalPartitionHeight)
+                uo.put("horizontalPartitionDepth", u.horizontalPartitionDepth)
+                uo.put("smallShelfWidth", u.smallShelfWidth)
+                uo.put("smallShelfCount", u.smallShelfCount)
+                uo.put("largeShelfCount", u.largeShelfCount)
+                uo.put("upperDoorHeight", u.upperDoorHeight)
                 uo.put("doorType", u.doorType)
                 uo.put("hasSink", u.hasSink)
                 val marks = JSONObject()

@@ -38,7 +38,12 @@ object UnitTypes {
         "tall_doors_appliances", "tall_drawers_side_appliances_doors",
         "tall_drawers_bottom_appliances_doors_top", "drawer_built_in_oven",
         "drawer_bottom_rail_built_in_oven", "wall_microwave",
-        "wall_flip_top_doors_bottom", "wall_flip_glass_door"
+        "wall_flip_top_doors_bottom", "wall_flip_glass_door",
+        // العائلة ٤ (تقسيم الدولاب §١٩) والعائلة ٥ (الأركان §٢٠)
+        "dressing_wardrobe_four_equal_sections", "dressing_wardrobe_side_shelves",
+        "dressing_wardrobe_shelves_drawers_pants",
+        "corner_l_ground", "corner_l_wall", "dressing_corner_l_shelves",
+        "dressing_corner_straight_shelves", "dressing_corner_l_side_shelves"
     )
 
     /**
@@ -49,7 +54,7 @@ object UnitTypes {
         "وحدات أرضية" to listOf(
             GROUND, GROUND_FIXED, SINK, SINK_FIXED, DRAWERS, "drawers_bottom_rail",
             "ground_drawer_side_doors", "ground_drawer_bottom_doors",
-            "drawer_built_in_oven", "drawer_bottom_rail_built_in_oven",
+            "drawer_built_in_oven", "drawer_bottom_rail_built_in_oven", "corner_l_ground",
             "ground_three_door_divider", "three_turbo", "one_small_16_two_large_side",
             "one_small_16_two_large_bottom", "two_small_20_one_large_side", "two_small_20_one_large_bottom"
         ),
@@ -60,7 +65,7 @@ object UnitTypes {
         ),
         "وحدات علوية" to listOf(
             WALL, WALL_FIXED, "wall_strainer", "wall_three_door_divider", "wall_tray",
-            "wall_microwave", "wall_flip_top_doors_bottom", "wall_flip_glass_door"
+            "wall_microwave", "wall_flip_top_doors_bottom", "wall_flip_glass_door", "corner_l_wall"
         ),
         "وحدات خاصة" to listOf(
             "side_flush", "glass_side", "shoe_cabinet_doors", "shoe_cabinet_drawer_doors",
@@ -69,9 +74,14 @@ object UnitTypes {
         "وحدات الدريسينج" to listOf(
             "dressing_wardrobe_shelves", "dressing_wardrobe_shelves_drawers",
             "dressing_drawer_vanity_doors", "dressing_drawers_vanity", "dressing_horizontal_drawer",
-            "dressing_horizontal_2_drawers", "dressing_wooden_plinth"
+            "dressing_horizontal_2_drawers", "dressing_wooden_plinth",
+            "dressing_corner_l_shelves", "dressing_corner_straight_shelves",
+            "dressing_corner_l_side_shelves"
         ),
-        "دواليب ملابس" to listOf("dressing_wardrobe_drawers_inside")
+        "دواليب ملابس" to listOf(
+            "dressing_wardrobe_drawers_inside", "dressing_wardrobe_four_equal_sections",
+            "dressing_wardrobe_side_shelves", "dressing_wardrobe_shelves_drawers_pants"
+        )
     ).filter { it.second.isNotEmpty() }
 
     /** الأنواع المحسوبة فعليًا — من القايمة نفسها عشان مفيش نوع يظهر من غير حساب. */
@@ -83,7 +93,9 @@ object UnitTypes {
     /** الأنواع الجديدة اللي بتاخد عدد رفوف من المستخدم. */
     private val extendedShelfTypes = setOf(
         "tall_simple_doors", "wall_fixed_blakar", "wall_strainer", "wall_tray", "dressing_wardrobe_shelves",
-        "wall_flip_top_doors_bottom"
+        "wall_flip_top_doors_bottom", "dressing_wardrobe_four_equal_sections",
+        "dressing_corner_l_shelves", "dressing_corner_straight_shelves",
+        "dressing_corner_l_side_shelves", "corner_l_ground", "corner_l_wall"
     )
 
     /** الأنواع الجديدة اللي بتاخد عدد ضلف من المستخدم. */
@@ -103,8 +115,27 @@ object UnitTypes {
         // العائلة ١ (§١٦): عدد الأدراج بيأثر في التلاتة دول بس — في الأرضي مالوش أثر (تأكيد ٧:٤٨)
         "tall_drawers_side_doors_top", "dressing_wardrobe_shelves_drawers",
         "dressing_wardrobe_drawers_inside",
-        "tall_drawers_side_appliances_doors", "tall_drawers_bottom_appliances_doors_top"
+        "tall_drawers_side_appliances_doors", "tall_drawers_bottom_appliances_doors_top",
+        "dressing_wardrobe_four_equal_sections", "dressing_wardrobe_shelves_drawers_pants"
     )
+
+    /** أركان (§٢٠): العرض ٢ والعمق ٢. */
+    private val cornerTypes = setOf(
+        "corner_l_ground", "corner_l_wall", "dressing_corner_l_shelves",
+        "dressing_corner_straight_shelves", "dressing_corner_l_side_shelves"
+    )
+
+    private val divisionTypes = setOf("dressing_wardrobe_four_equal_sections")
+    private val sideShelfTypes = setOf("dressing_wardrobe_side_shelves")
+    private val shelfCount2Types = setOf("dressing_corner_straight_shelves")
+
+    fun isCorner(key: String): Boolean = cornerTypes.contains(key)
+
+    fun hasDivisionFields(key: String): Boolean = divisionTypes.contains(key)
+
+    fun hasSideShelfFields(key: String): Boolean = sideShelfTypes.contains(key)
+
+    fun hasShelfCount2(key: String): Boolean = shelfCount2Types.contains(key)
 
     /** حقول الأجهزة والقلاب (§١٧ و§١٨): الفرن للفرن المدمج، الميكروويف للعلوي ميكرويف، والشفاط للدواليب. */
     private val ovenTypes = setOf("drawer_built_in_oven", "drawer_bottom_rail_built_in_oven")
@@ -132,7 +163,12 @@ object UnitTypes {
         "tall_doors_appliances", "tall_drawers_side_appliances_doors",
         "tall_drawers_bottom_appliances_doors_top", "drawer_built_in_oven",
         "drawer_bottom_rail_built_in_oven", "wall_microwave",
-        "wall_flip_top_doors_bottom", "wall_flip_glass_door"
+        "wall_flip_top_doors_bottom", "wall_flip_glass_door",
+        // العائلة ٤ (تقسيم الدولاب §١٩) والعائلة ٥ (الأركان §٢٠)
+        "dressing_wardrobe_four_equal_sections", "dressing_wardrobe_side_shelves",
+        "dressing_wardrobe_shelves_drawers_pants",
+        "corner_l_ground", "corner_l_wall", "dressing_corner_l_shelves",
+        "dressing_corner_straight_shelves", "dressing_corner_l_side_shelves"
     )
 
     /**

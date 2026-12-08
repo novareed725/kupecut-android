@@ -57,6 +57,9 @@ object DressingFamily {
         "dressing_wardrobe_shelves_drawers" -> wardrobeShelvesDrawers(u, c)
         "dressing_wardrobe_drawers_inside" -> wardrobeDrawersInside(u, c)
         "dressing_drawer_vanity_doors" -> drawerVanityDoors(u, c)
+        "dressing_wardrobe_four_equal_sections" -> fourEqualSections(u, c)
+        "dressing_wardrobe_side_shelves" -> sideShelves(u, c)
+        "dressing_wardrobe_shelves_drawers_pants" -> shelvesDrawersPants(u, c)
         "dressing_drawers_vanity" -> drawersVanity(u, c)
         "dressing_horizontal_drawer" -> horizontal(u, c, two = false)
         "dressing_horizontal_2_drawers" -> horizontal(u, c, two = true)
@@ -130,6 +133,90 @@ object DressingFamily {
         out += c.p("قاع درج", w - VANITY_BOTTOM_W, d - VANITY_BOTTOM_D, 1, "", c.thin)
         out += c.p("وش الدرج", w - c.dwd, dh - VANITY_FACE_DROP, 1, c.doorCode)
         if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - dh - VANITY_DOOR_DROP, n, c.doorCode)
+        return out
+    }
+
+    /** دولاب ٤ أجزاء متساوية (§١٩.١): ٣ قواطع رأسية و٤ أفقية، والفيلر بيقص من عرض قطع الدرج (§٢١.١). */
+    private fun fourEqualSections(u: UnitSpec, c: ExtendedCtx): List<Part> {
+        val w = u.width
+        val h = u.height
+        val d = u.depth
+        val n = u.doorCount
+        val r = u.shelfCount
+        val dc = u.drawerCount.coerceAtLeast(1)
+        val dh = u.drawerHeight
+        val fw = u.fillerWidth
+        val quarter = w / 4
+        val tower = dc * (dh + TOWER_GAP)
+        val out = mutableListOf<Part>()
+        out += c.p("قاعدة", d, w, 1, "IIM")
+        out += c.p("سقف", d, w, 1, "IIM")
+        out += c.p("جانب أيمن", d, h - c.t2, 1, "OM")
+        out += c.p("جانب أيسر", d, h - c.t2, 1, "OM")
+        out += c.p("قاطع رأسي", u.verticalCutDepth, h - c.t2, 3, "I")
+        out += c.p("قاطع أفقي", u.horizontalCutDepth, quarter - 2.25, 4, "I")
+        if (r > 0) out += c.p("رف", d - c.sdd, quarter - 2.25, r, "I")
+        out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
+        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - DOOR_GAP, n, "O")
+        if (u.drawerUnitCount > 0) {
+            out += c.p("رف الدرج", d - c.sdd, quarter - 2.25, 1, "I")
+            out += c.p("جانب الدرج", d - TOWER_SIDE_DEPTH, tower, 1, "I")
+            out += c.p("فيلر", fw, tower, 1, c.fillerCode)
+            out += c.p("عرض الدرج", dh - 3, quarter - 8.65 - fw, 2 * dc, "IM")
+            out += c.p("عمق الدرج", dh - 3, d - WARDROBE_DRAWER_DEPTH, 2 * dc, "IM")
+            out += c.p("قاع درج", d - WARDROBE_BOTTOM_D, quarter - 7.05 - fw, dc, "", c.thin)
+            out += c.p("وش الدرج", quarter - 2.85 - fw, dh, dc, "O")
+        }
+        return out
+    }
+
+    /** دولاب أرفف جانبية (§١٩.٢): القاطع الرأسي والأفقي وأرفف صغيرة وكبيرة، والكبير بيقص منه عرض الصغير. */
+    private fun sideShelves(u: UnitSpec, c: ExtendedCtx): List<Part> {
+        val w = u.width
+        val h = u.height
+        val d = u.depth
+        val out = mutableListOf<Part>()
+        out += c.p("قاعدة", d, w, 1, "IIM")
+        out += c.p("سقف", d, w, 1, "IIM")
+        out += c.p("جانب أيمن", d, h - c.t2, 1, "OM")
+        out += c.p("جانب أيسر", d, h - c.t2, 1, "OM")
+        out += c.p("قاطع رأسي", u.verticalPartitionDepth, u.verticalPartitionHeight, 1, "I")
+        out += c.p("قاطع أفقي", u.horizontalPartitionDepth, w - c.t2, 1, "I")
+        if (u.smallShelfCount > 0) out += c.p("رف صغير", d - c.sdd, u.smallShelfWidth, u.smallShelfCount, "I")
+        if (u.largeShelfCount > 0) {
+            out += c.p("رف كبير", d - c.sdd, w - 5.4 - u.smallShelfWidth, u.largeShelfCount, "I")
+        }
+        out += c.p("ضلفة علوية", w - c.dwd, u.upperDoorHeight, 1, "O")
+        out += c.p("ضلفة سفلية", w / 2 - c.dwd, h - u.upperDoorHeight - DOOR_GAP, 2, "O")
+        return out
+    }
+
+    /** دولاب ارفف + ادراج + درج بناطيل (§١٩.٣): زي §١٦.٥ بدرج بناطيل، وقاع الدرج عدد درج أقل واحد. */
+    private fun shelvesDrawersPants(u: UnitSpec, c: ExtendedCtx): List<Part> {
+        val w = u.width
+        val h = u.height
+        val d = u.depth
+        val dh = u.drawerHeight
+        val dc = u.drawerCount.coerceAtLeast(1)
+        val n = u.doorCount
+        val tower = dc * (dh + TOWER_GAP)
+        val out = mutableListOf<Part>()
+        out += c.p("قاعدة", d, w - c.t2, 1, c.baseCode)
+        out += c.p("سقف", d, w - c.t2, 1, c.baseCode)
+        out += c.p("جانب أيمن", d, h, 1, c.sidesCode)
+        out += c.p("جانب أيسر", d, h, 1, c.sidesCode)
+        out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
+        out += c.p("رف", d - c.sdd, w - c.t2, 2, c.shelfCode)
+        out += c.p("رف الدرج", d - c.sdd, w - c.t2, 1, c.shelfCode)
+        out += c.p("جانب الدرج", d - TOWER_SIDE_DEPTH, tower, 2, c.drawerDepthCode)
+        out += c.p("فيلر", TOWER_FILLER_W, tower, 2, c.fillerCode)
+        out += c.p("عرض الدرج", dh - WARDROBE_DRAWER_DROP, w - WARDROBE_DRAWER_LEN, 2 * dc, c.drawerWidthCode)
+        out += c.p("عمق الدرج", dh - WARDROBE_DRAWER_DROP, d - WARDROBE_DRAWER_DEPTH, 2 * dc, c.drawerDepthCode)
+        out += c.p("قاع درج", w - WARDROBE_BOTTOM_W, d - WARDROBE_BOTTOM_D, (dc - 1).coerceAtLeast(1), "", c.thin)
+        out += c.p("وش الدرج", w - WARDROBE_FACE_W, dh, dc, c.doorCode)
+        out += c.p("عرض درج البناطيل", dh - WARDROBE_DRAWER_DROP, w - WARDROBE_DRAWER_LEN, 2, c.drawerWidthCode)
+        out += c.p("عمق درج البناطيل", dh - WARDROBE_DRAWER_DROP, d - WARDROBE_DRAWER_DEPTH, 2, c.drawerDepthCode)
+        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - DOOR_GAP, n, c.doorCode)
         return out
     }
 
