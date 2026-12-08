@@ -20,13 +20,13 @@ object PartLabels {
         "dressing_wardrobe_drawers_inside", "dressing_drawers_vanity", "dressing_horizontal_drawer",
         "dressing_horizontal_2_drawers", "dressing_wardrobe_shelves_drawers",
         "dressing_wardrobe_four_equal_sections", "dressing_drawer_vanity_doors",
-        "dressing_wardrobe_shelves_drawers_pants",
+        "dressing_wardrobe_shelves_drawers_pants", "tall_drawers_side_doors_top",
     ).associateWith { mapOf("وش الدرج" to "وجه الدرج") }
 
     private val rawFace = listOf(
         "drawer_built_in_oven", "drawer_bottom_rail_built_in_oven",
         "tall_drawers_bottom_rail_top_doors", "tall_drawers_side_appliances_doors",
-        "tall_drawers_bottom_appliances_doors_top", "tall_drawers_side_doors_top",
+        "tall_drawers_bottom_appliances_doors_top",
     ).associateWith { mapOf("وش الدرج" to "وش درج") }
 
     /** البرنيطة بدل السقف في الدولاب الطويل والقلاب، وجوانب بأسماء الموقع. */
