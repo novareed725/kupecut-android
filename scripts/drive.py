@@ -315,8 +315,6 @@ def main():
             tap(best["cx"], best["cy"])
             time.sleep(4)
         screencap("16-big-project")
-    else:
-        log("MISS big project card")
         if tap_text("تصديرPDFللمشروع", tries=2):
             time.sleep(4)
             screencap("17-big-pdf-page1")
