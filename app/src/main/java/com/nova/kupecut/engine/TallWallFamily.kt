@@ -98,9 +98,7 @@ object TallFamily {
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         if (u.shelfCount > 0) out += c.p("رف", d - c.sdd, w - c.t2, u.shelfCount, "I")
         val applianceShelves = listOf(u.ovenHeight, u.microwaveHeight, u.ventHeight).count { it > 0 }
-        // §٢٤.٢٠: في نسخة الأجهزة السفلية «رف اضافي» بيظهر دايمًا قطعة واحدة (D−٢٫٤)×(W−٢ct).
-        if (!side) out += c.p("رف اضافي", d - 2.4, w - c.t2, 1, "I")
-        else if (applianceShelves > 0) out += c.p("رف جهاز", d - c.rr, w - c.t2, applianceShelves, "I")
+        if (applianceShelves > 0) out += c.p("رف جهاز", d - c.rr, w - c.t2, applianceShelves, "I")
         out += c.p("شفاط", w - c.dwd, u.ventHeight - APPLIANCE_VENT_DROP, 1, "O")
         if (n > 0) {
             out += c.p("ضلفة علوية", w / n - c.dwd, h - APPLIANCE_TOP_DROP - u.ovenHeight - u.microwaveHeight - c.dUp, n, "O")
@@ -137,7 +135,8 @@ object TallFamily {
         out += c.p("وش الدرج", w - c.dwd, -u.ventHeight / dc - APPLIANCE_FACE_DROP - c.dLow, dc, "O")
         out += c.p("لوح الشفاط", w - c.dwd, u.ventHeight - APPLIANCE_VENT_DROP, 1, "O")
         if (n > 0) {
-            out += c.p("ضلفة علوية", w / n - c.dwd, h - APPLIANCE_TOP_DROP - u.ovenHeight - u.microwaveHeight - c.dUp, n, "O")
+            // §٢٤.٢٠ (متحقق n=٢/٣/٤): الضلفة العلوية W/n−٠٫٥ × H−٦−خصم اليد، مش بتنقص الأجهزة.
+            out += c.p("ضلفة علوية", w / n - c.dwd, h - APPLIANCE_TOP_DROP - c.dUp, n, "O")
         }
         return out
     }

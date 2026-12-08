@@ -224,7 +224,7 @@ object DressingFamily {
         out += c.p("وش الدرج", w - 10.4 - c.dCt, dh, dc, c.doorCode)
         out += c.p("عرض شماعة بناطيل", dh - WARDROBE_DRAWER_DROP, w - 21.4 - 6 * c.dCt, 2, "II")
         out += c.p("عمق شماعة بناطيل", dh - WARDROBE_DRAWER_DROP, d - 9.0, 2, "II")
-        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - c.gdd, n, c.doorCode)
+        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - DOOR_GAP, n, c.doorCode)
         return out
     }
 
@@ -242,7 +242,7 @@ object DressingFamily {
         out += c.p("جانب أيسر", d, h, 1, c.sidesCode)
         if (r > 0) out += c.p("رف", d - c.sdd, w - c.t2, r, c.shelfCode)
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
-        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - c.gdd, n, c.doorCode)
+        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - DOOR_GAP, n, c.doorCode)
         return out
     }
 
@@ -265,7 +265,8 @@ object DressingFamily {
         out += c.p("قاعدة / برنيطة علوية", d, w, 1, c.baseCode)
         out += c.p("جالة", 8.0, w - c.t2, 1, c.vanityRailCode)
         // §٢٤.١٩ (متحقق على ٤٠ حالة في الحزمة): عرض الدرج = H/n − ٤٫٥ − خصم أرضي − (ct+٨)/n
-        out += c.p("عرض الدرج", h / n - 4.5 - c.dGdd - (c.ct + 8.0) / n, w - 9.8 - 4 * c.dCt, 2 * n, c.drawerWidthCode)
+        // §٢٤.٢٠ (متحقق ٤٠ حالة): (H−٩٫٨−٤٫٥n)/n − dCt/n − dGdd — نفس صيغة الموقع العامة
+        out += c.p("عرض الدرج", (h - 9.8 - 4.5 * n) / n - c.dCt / n - c.dGdd, w - 9.8 - 4 * c.dCt, 2 * n, c.drawerWidthCode)
         out += c.p("عمق الدرج", sideH, d - c.sdd, 2 * n, c.drawerDepthCode)
         out += c.p("قاع درج", w - VANITY_BOTTOM_W, d - VANITY_BOTTOM_D, n, "", c.thin)
         out += c.p("وش الدرج", w - 2 * c.overlap, stack / n - VANITY_FACE_GAP, n, c.doorCode)
