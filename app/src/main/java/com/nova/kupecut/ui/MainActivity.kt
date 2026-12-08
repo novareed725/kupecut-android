@@ -38,6 +38,7 @@ class MainActivity : AppCompatActivity() {
                 R.id.nav_dashboard -> showRoot(DashboardFragment())
                 R.id.nav_projects -> showRoot(ProjectsFragment())
                 R.id.nav_quick -> showRoot(SoonFragment.newInstance("تقطيع سريع"))
+                R.id.nav_designer -> showRoot(DesignerFragment())
                 R.id.nav_settings -> showRoot(SettingsFragment())
             }
             true

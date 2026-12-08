@@ -4,5 +4,6 @@
     <string name="nav_dashboard">لوحة التحكم</string>
     <string name="nav_projects">المشاريع</string>
     <string name="nav_quick">تقطيع سريع</string>
+    <string name="nav_designer">دولاب مخصص</string>
     <string name="nav_settings">إعدادات التقطيع</string>
 </resources>
