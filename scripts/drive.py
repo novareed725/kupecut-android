@@ -147,9 +147,23 @@ def set_edit(idx, value, tag=""):
                 adb("shell", "input", "keyevent", "67")
             adb("shell", "input", "text", str(value))
             time.sleep(0.4)
+            got = edits()
+            now = got[idx]["text"] if idx < len(got) else ""
             hide_keyboard()
-            log("set edit", idx, "=", value, tag)
-            return True
+            log("set edit", idx, "=", value, tag, "-> now", now)
+            if norm(now) == norm(value):
+                return True
+            # محاولة تانية: امسح كل حاجة الأول
+            got = edits()
+            if idx < len(got):
+                tap(got[idx]["cx"], got[idx]["cy"])
+                adb("shell", "input", "keyevent", "123")
+                for _ in range(25):
+                    adb("shell", "input", "keyevent", "67")
+                adb("shell", "input", "text", str(value))
+                time.sleep(0.4)
+                hide_keyboard()
+                log("retry edit", idx, "=", value, tag)
         time.sleep(1.2)
     log("MISS edit", idx, tag, "count=", len(edits()))
     return False

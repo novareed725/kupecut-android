@@ -235,6 +235,9 @@ object Ui {
         }
         val et = android.widget.EditText(ctx).apply {
             setText(value)
+            // الأرقام اتجاهها LTR عشان المؤشر والكتابة يبقوا طبيعيين جوه واجهة RTL
+            textDirection = View.TEXT_DIRECTION_LTR
+            gravity = Gravity.END or Gravity.CENTER_VERTICAL
             textSize = 18f
             setTextColor(ContextCompat.getColor(ctx, R.color.ink))
             setBackgroundColor(Color.TRANSPARENT)
