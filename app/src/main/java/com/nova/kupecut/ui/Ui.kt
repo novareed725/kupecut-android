@@ -218,9 +218,18 @@ object Ui {
             fontFeatureSettings = "tnum"
             // القيم اللاتينية/الأرقام بس بتتكتب LTR عشان متلزقش في العنوان
             textDirection = if (hasArabic(v)) View.TEXT_DIRECTION_RTL else View.TEXT_DIRECTION_LTR
-            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+            setPadding(ctx.dp(12), 0, 0, 0)
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+        }
+        // مسافة مرنة في النص بين الليبل والرقم — الرقم بيقف على الطرف التاني
+        val gap = View(ctx).apply {
+            layoutParams = LinearLayout.LayoutParams(0, 1, 1f).apply { marginStart = ctx.dp(12) }
         }
         row.addView(kt)
+        row.addView(gap)
         row.addView(vt)
         return row
     }

@@ -195,7 +195,7 @@ class UnitFragment : BaseFragment() {
         val bits = mutableListOf<String>()
         if (UnitTypes.hasShelves(u.type)) bits += "رفوف ${u.shelfCount}"
         if (UnitTypes.hasDoors(u.type)) bits += "ضلف ${u.doorCount}"
-        if (UnitTypes.hasFixedPart(u.type)) bits += "ثابت ${fmt(u.fixedPart)} سم"
+        if (UnitTypes.hasFixedPart(u.type) && u.fixedPart > 0) bits += "ثابت ${fmt(u.fixedPart)} سم"
         if (UnitTypes.hasDrawers(u.type)) bits += "أدراج ${u.drawerCount} × ${fmt(u.drawerHeight)} سم"
         if (u.copies > 1) bits += "عدد ${u.copies}"
         return if (bits.isEmpty()) null else bits.joinToString(" · ")

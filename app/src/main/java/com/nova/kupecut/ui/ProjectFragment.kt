@@ -146,7 +146,7 @@ class ProjectFragment : BaseFragment() {
         val bits = mutableListOf<String>()
         if (UnitTypes.hasShelves(u.type)) bits += "رفوف ${u.shelfCount}"
         if (UnitTypes.hasDoors(u.type)) bits += "ضلف ${u.doorCount}"
-        if (UnitTypes.hasFixedPart(u.type)) bits += "ثابت ${fmt(u.fixedPart)} سم"
+        if (UnitTypes.hasFixedPart(u.type) && u.fixedPart > 0) bits += "ثابت ${fmt(u.fixedPart)} سم"
         if (UnitTypes.hasDrawers(u.type)) bits += "أدراج ${u.drawerCount} × ${fmt(u.drawerHeight)} سم"
         if (u.copies > 1) bits += "عدد ${u.copies}"
         return bits.joinToString(" · ")
@@ -213,14 +213,6 @@ class ProjectFragment : BaseFragment() {
             fontFeatureSettings = "tnum"
             textDirection = View.TEXT_DIRECTION_LTR
         })
-        if (short) {
-            sizeRow.addView(Ui.badgeWarn(ctx, "مقاس ناقص").apply {
-                layoutParams = LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT
-                ).apply { marginStart = ctx.dp(8) }
-            })
-        }
         texts.addView(sizeRow)
         // سطر صغير جداً: الرفوف والضلف وعدد القطع بس
         val details = mutableListOf<String>()
@@ -237,6 +229,15 @@ class ProjectFragment : BaseFragment() {
             ellipsize = android.text.TextUtils.TruncateAt.END
             setPadding(0, ctx.dp(5), 0, 0)
         })
+        // شارة «مقاس ناقص» في سطر لوحدها تحت التفاصيل — مش فوق المقاس
+        if (short) {
+            texts.addView(Ui.badgeWarn(ctx, "مقاس ناقص").apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = ctx.dp(6) }
+            })
+        }
 
         // شريط رفيع بلون النوع — لمسة هادية، مش خلفية كاملة للكارت
         row.addView(View(ctx).apply {
@@ -246,13 +247,13 @@ class ProjectFragment : BaseFragment() {
         row.addView(texts)
         row.addView(Ui.iconButton(
             ctx, R.drawable.ic_edit, R.color.brand_light, R.color.surface_alt, R.color.brand,
-            sizeDp = 30, iconDp = 15
+            sizeDp = 24, iconDp = 12
         ) {
             (activity as? MainActivity)?.push(UnitFormFragment.newInstance(p.id, index))
         })
         row.addView(Ui.iconButton(
             ctx, R.drawable.ic_delete, R.color.danger, R.color.danger_soft, R.color.danger,
-            sizeDp = 30, iconDp = 15
+            sizeDp = 24, iconDp = 12
         ) {
             AlertDialog.Builder(ctx)
                 .setTitle("حذف الوحدة")
