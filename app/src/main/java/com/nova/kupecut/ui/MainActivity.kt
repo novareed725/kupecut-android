@@ -63,6 +63,24 @@ class MainActivity : AppCompatActivity() {
         p.units.add(UnitSpec(type = UnitTypes.GROUND, width = 1.0, height = 80.0, depth = 60.0, shelfCount = 2, doorCount = 2))
         p.units.add(UnitSpec(type = UnitTypes.SINK, width = 100.0, height = 80.0, depth = 60.0, shelfCount = 2, doorCount = 2))
         p.units.add(UnitSpec(type = UnitTypes.SINK_FIXED, width = 100.0, height = 80.0, depth = 60.0, shelfCount = 2, doorCount = 2, fixedPart = 0.0))
+        // وحدة من كل نوع محسوب — عشان الصور توري إن لكل نوع صفحة وجدول ورسمة وPDF
+        val allTypes = Data.newProject("كل الأنواع", "فحص", "وحدة من كل نوع محسوب")
+        UnitTypes.supported.forEach { key ->
+            val c = UnitTypes.fixedCounts(key)
+            allTypes.units.add(
+                UnitSpec(
+                    type = key,
+                    width = 100.0,
+                    height = 80.0,
+                    depth = 60.0,
+                    shelfCount = if (UnitTypes.hasShelves(key)) 2 else (c?.first ?: 0),
+                    doorCount = if (UnitTypes.hasDoors(key)) 2 else (c?.second ?: 0),
+                    drawerCount = if (UnitTypes.hasDrawers(key)) 3 else (c?.third ?: 0),
+                    fixedPart = 30.0,
+                    drawerHeight = if (key.startsWith("dressing")) 20.0 else 15.0
+                )
+            )
+        }
         val big = Data.newProject("مشروع كبير للاختبار", "اختبار", "اختبار تصدير PDF على أكتر من صفحة")
         for (i in 1..40) {
             big.units.add(UnitSpec(type = UnitTypes.GROUND, width = 60.0 + i, height = 80.0, depth = 60.0, shelfCount = 2, doorCount = 2))

@@ -414,6 +414,48 @@ def main():
     else:
         log("MISS project for the type picker")
 
+    # كل الأنواع: صفحة الوحدة والرسمة والجدول والـPDF لكل نوع محسوب
+    scroll_top()
+    tap_text("المشاريع")
+    time.sleep(2.5)
+    allp = search(["كلالأنواع"], down=5)
+    if allp:
+        tap(allp["cx"], allp["cy"])
+        time.sleep(3)
+        ensure_app("all-types")
+        save_nodes("40-all-types", nodes(dump()))
+        screencap("40-all-types")
+        scroll()
+        screencap("41-all-types-scrolled")
+        for tag, label in (("42-wall-tray", "وحدةصوانيعلوية"),
+                           ("43-shoe", "جزامةضلف"),
+                           ("44-vanity", "ادراج(تسريحة/كومود)")):
+            scroll_top()
+            card = search([label], down=9)
+            if card:
+                tap(card["cx"], card["cy"], wait=2.8)
+                time.sleep(1.5)
+                ensure_app(tag)
+                save_nodes(tag, nodes(dump()))
+                screencap(tag)
+                scroll()
+                screencap(tag + "-parts")
+                scroll_top()
+                if tap_text("تصديرPDFللوحدة", tries=2):
+                    time.sleep(3.5)
+                    screencap(tag + "-pdf")
+                    if tap_text("حفظفيالتنزيلات", tries=2):
+                        time.sleep(2.0)
+                        pull_downloads()
+                    adb("shell", "input", "keyevent", "4")
+                    time.sleep(1.2)
+                adb("shell", "input", "keyevent", "4")
+                time.sleep(1.2)
+            else:
+                log("MISS all-types card", label)
+    else:
+        log("MISS all-types project")
+
     scroll_top()
     tap_text("إعداداتالتقطيع")
     time.sleep(2)
