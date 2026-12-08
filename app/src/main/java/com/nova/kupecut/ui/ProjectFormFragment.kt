@@ -26,10 +26,6 @@ class ProjectFormFragment : BaseFragment() {
             addView(Ui.field(ctx, "اسم المشروع", name, numeric = false) { name = it })
             addView(Ui.field(ctx, "اسم العميل", client, numeric = false) { client = it })
             addView(Ui.field(ctx, "وصف", description, numeric = false) { description = it })
-            addView(Ui.chips(ctx, "حالة المشروع", ProjectStatus.all, status) { key ->
-                status = key
-                rerender()
-            })
         })
 
         content.addView(Ui.button(ctx, "إنشاء المشروع", primary = true) {

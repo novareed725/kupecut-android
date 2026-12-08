@@ -1,8 +1,19 @@
 package com.nova.kupecut.ui
 
 import android.content.Context
+import android.graphics.Typeface
 import android.os.Bundle
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
+import com.nova.kupecut.R
+import com.nova.kupecut.data.AppSettings
 import com.nova.kupecut.data.Data
 import com.nova.kupecut.data.Prefs
 import com.nova.kupecut.data.ProjectStatus
@@ -10,8 +21,9 @@ import com.nova.kupecut.data.SettingsStore
 import com.nova.kupecut.engine.EdgeMeters
 import com.nova.kupecut.engine.ProjectTotalsCalc
 import com.nova.kupecut.engine.UnitTypes
+import com.nova.kupecut.model.UnitSpec
 
-/** صفحة المشروع: الحالة، إجمالي الخامات، ووحدات المشروع بأزرارها. */
+/** صفحة المشروع: الوحدات الأول، وبعدها إجمالي الخامات. */
 class ProjectFragment : BaseFragment() {
 
     companion object {
@@ -49,6 +61,22 @@ class ProjectFragment : BaseFragment() {
 
         val settings = SettingsStore.load(ctx)
         val totals = ProjectTotalsCalc.of(settings, p.units)
+
+        // الوحدات هي أول حاجة تقابل المستخدم — الملخص بينزل تحت خالص
+        if (p.units.isEmpty()) {
+            content.addView(Ui.card(ctx) {
+                addView(Ui.value(ctx, "المشروع فاضي"))
+                addView(Ui.sub(ctx, "ضيف أول وحدة بالمقاسات."))
+            })
+        } else {
+            content.addView(Ui.section(ctx, "وحدات المشروع"))
+            p.units.forEachIndexed { index, u ->
+                content.addView(unitCard(ctx, p, index, u, settings))
+            }
+        }
+        content.addView(Ui.button(ctx, "إنشاء وحدة جديدة", primary = true) {
+            (activity as? MainActivity)?.push(UnitFormFragment.newInstance(p.id))
+        })
 
         content.addView(Ui.section(ctx, "إجمالي خامات المشروع"))
         content.addView(Ui.card(ctx) {
@@ -96,55 +124,6 @@ class ProjectFragment : BaseFragment() {
             )
             (activity as? MainActivity)?.push(PdfPreviewFragment.newInstance(file.absolutePath, "خامات المشروع"))
         })
-        content.addView(Ui.button(ctx, "إنشاء وحدة جديدة", primary = true) {
-            (activity as? MainActivity)?.push(UnitFormFragment.newInstance(p.id))
-        })
-
-        if (p.units.isEmpty()) {
-            content.addView(Ui.card(ctx) {
-                addView(Ui.value(ctx, "المشروع فاضي"))
-                addView(Ui.sub(ctx, "ضيف أول وحدة بالمقاسات."))
-            })
-        } else {
-            content.addView(Ui.section(ctx, "وحدات المشروع"))
-            p.units.forEachIndexed { index, u ->
-                content.addView(Ui.card(ctx) {
-                    addView(Ui.value(ctx, UnitTypes.labelOf(u.type)))
-                    addView(Ui.kv(ctx, "المقاس", "${fmt(u.width)} × ${fmt(u.height)} × ${fmt(u.depth)} سم"))
-                    if (UnitTypes.hasShelves(u.type)) addView(Ui.kv(ctx, "عدد الرفوف", u.shelfCount.toString()))
-                    if (UnitTypes.hasDoors(u.type)) addView(Ui.kv(ctx, "عدد الضلف", u.doorCount.toString()))
-                    if (UnitTypes.hasFixedPart(u.type)) addView(Ui.kv(ctx, "الجزء الثابت", "${fmt(u.fixedPart)} سم"))
-                    if (UnitTypes.hasDrawers(u.type)) {
-                        addView(Ui.kv(ctx, "عدد الأدراج", u.drawerCount.toString()))
-                        addView(Ui.kv(ctx, "ارتفاع الدرج", "${fmt(u.drawerHeight)} سم"))
-                    }
-                    if (u.copies > 1) addView(Ui.kv(ctx, "عدد الوحدات", u.copies.toString()))
-                    addView(Ui.button(ctx, "قائمة الأجزاء", primary = true) {
-                        (activity as? MainActivity)?.push(UnitFragment.newInstance(p.id, index))
-                    })
-                    addView(Ui.button(ctx, "نسخ الوحدة", primary = false) {
-                        Data.duplicateUnit(ctx, p.id, index)
-                        rerender()
-                    })
-                    addView(Ui.button(ctx, "تعديل الوحدة", primary = false) {
-                        (activity as? MainActivity)?.push(UnitFormFragment.newInstance(p.id, index))
-                    })
-                    addView(Ui.button(ctx, "حذف الوحدة", primary = false) {
-                        AlertDialog.Builder(ctx)
-                            .setTitle("حذف الوحدة")
-                            .setMessage("هتتحذف من المشروع.")
-                            .setPositiveButton("حذف") { _, _ ->
-                                if (index in p.units.indices) p.units.removeAt(index)
-                                p.updatedAt = System.currentTimeMillis()
-                                Data.save(ctx)
-                                rerender()
-                            }
-                            .setNegativeButton("إلغاء", null)
-                            .show()
-                    })
-                })
-            }
-        }
 
         content.addView(Ui.space(ctx, 8))
         content.addView(Ui.button(ctx, "حذف المشروع", primary = false) {
@@ -159,5 +138,77 @@ class ProjectFragment : BaseFragment() {
                 .setNegativeButton("إلغاء", null)
                 .show()
         })
+    }
+
+    /** كارت الوحدة: الاسم والمقاس والتفاصيل، ومعاهم مربعين: قلم للتعديل وسلة حمرا للحذف. */
+    private fun unitCard(ctx: Context, p: com.nova.kupecut.model.Project, index: Int, u: UnitSpec, settings: AppSettings): View {
+        val t = ProjectTotalsCalc.of(settings, listOf(u))
+        val bits = mutableListOf<String>()
+        if (UnitTypes.hasShelves(u.type)) bits += "رفوف ${u.shelfCount}"
+        if (UnitTypes.hasDoors(u.type)) bits += "ضلف ${u.doorCount}"
+        if (UnitTypes.hasFixedPart(u.type)) bits += "ثابت ${fmt(u.fixedPart)} سم"
+        if (UnitTypes.hasDrawers(u.type)) bits += "أدراج ${u.drawerCount} × ${fmt(u.drawerHeight)} سم"
+        if (u.copies > 1) bits += "عدد ${u.copies}"
+        bits += "${t.lines} سطور · ${t.pieces} قطعة"
+
+        val card = Ui.card(ctx) {
+            val row = LinearLayout(ctx).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+            }
+            val texts = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
+            texts.layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+            texts.addView(Ui.value(ctx, UnitTypes.labelOf(u.type)))
+            texts.addView(TextView(ctx).apply {
+                text = "${fmt(u.width)} × ${fmt(u.height)} × ${fmt(u.depth)} سم"
+                textSize = 15f
+                typeface = Typeface.DEFAULT_BOLD
+                setTextColor(ContextCompat.getColor(ctx, R.color.ink))
+                setPadding(0, ctx.dp(3), 0, 0)
+            })
+            texts.addView(TextView(ctx).apply {
+                text = bits.joinToString(" · ")
+                textSize = 13f
+                setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
+                setPadding(0, ctx.dp(4), 0, 0)
+            })
+            row.addView(texts)
+            row.addView(iconButton(ctx, R.drawable.ic_edit, R.color.brand, R.color.brand_soft) {
+                (activity as? MainActivity)?.push(UnitFormFragment.newInstance(p.id, index))
+            })
+            row.addView(iconButton(ctx, R.drawable.ic_delete, R.color.danger, R.color.danger_soft) {
+                AlertDialog.Builder(ctx)
+                    .setTitle("حذف الوحدة")
+                    .setMessage("هتتحذف من المشروع.")
+                    .setPositiveButton("حذف") { _, _ ->
+                        if (index in p.units.indices) p.units.removeAt(index)
+                        p.updatedAt = System.currentTimeMillis()
+                        Data.save(ctx)
+                        rerender()
+                    }
+                    .setNegativeButton("إلغاء", null)
+                    .show()
+            })
+            addView(row)
+        }
+        card.setOnClickListener {
+            (activity as? MainActivity)?.push(UnitFragment.newInstance(p.id, index))
+        }
+        return card
+    }
+
+    private fun iconButton(ctx: Context, icon: Int, tint: Int, bg: Int, onClick: () -> Unit): FrameLayout {
+        val size = ctx.dp(42)
+        val box = FrameLayout(ctx)
+        box.layoutParams = LinearLayout.LayoutParams(size, size).apply { marginStart = ctx.dp(8) }
+        box.background = Ui.rounded(ctx, ContextCompat.getColor(ctx, bg), 12)
+        box.isClickable = true
+        box.addView(ImageView(ctx).apply {
+            setImageResource(icon)
+            setColorFilter(ContextCompat.getColor(ctx, tint))
+            layoutParams = FrameLayout.LayoutParams(ctx.dp(20), ctx.dp(20), Gravity.CENTER)
+        })
+        box.setOnClickListener { onClick() }
+        return box
     }
 }
