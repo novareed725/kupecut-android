@@ -84,8 +84,10 @@ class UnitFragment : BaseFragment() {
                 .setTitle("حذف الوحدة")
                 .setMessage("هتتحذف الوحدة من المشروع.")
                 .setPositiveButton("حذف") { _, _ ->
-                    p.units.removeAt(index)
-                    Data.save(ctx)
+                    if (index in p.units.indices) {
+                        p.units.removeAt(index)
+                        Data.save(ctx)
+                    }
                     (activity as? MainActivity)?.back()
                 }
                 .setNegativeButton("إلغاء", null)

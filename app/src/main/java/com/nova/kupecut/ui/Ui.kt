@@ -112,6 +112,10 @@ object Ui {
             hint = label
             boxBackgroundMode = TextInputLayout.BOX_BACKGROUND_OUTLINE
             setPadding(0, ctx.dp(6), 0, ctx.dp(6))
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
         }
         val et = TextInputEditText(ctx).apply {
             setText(value)
