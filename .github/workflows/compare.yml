@@ -14,7 +14,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
       - name: Compare with the site
-        run: KC_CASES=$GITHUB_WORKSPACE/compare/ref285_cases.json gradle testDebugUnitTest --tests '*SiteComparisonTest' --no-daemon -i
+        run: gradle testDebugUnitTest --tests '*SiteComparisonTest' --no-daemon -i
       - name: Report
         if: always()
         run: for f in app/compare/report_*.txt; do echo "== $f"; tail -3 $f; done
