@@ -272,4 +272,21 @@ class PartsEngineTest {
         assertEquals(19.772, six, 0.01)
         assertEquals("الهدر = عدد الأجناب × القيمة", 24 * 6.0 / 100.0, six - zero, 0.001)
     }
+
+    @Test
+    fun case15_project_totals_standard_unit() {
+        val u = UnitSpec(type = "ground", width = 100.0, height = 80.0, depth = 60.0, shelfCount = 2, doorCount = 2)
+        val parts = PartsEngine(defaults).parts(u)
+        val t = com.nova.kupecut.engine.ProjectTotalsCalc.of(defaults, listOf(u))
+        println("  عدد السطور ${t.lines} · عدد القطع ${t.pieces} · المساحة ${fmt(t.areaM2)} م² · الشريط ${fmt(t.edgeMeters)} م")
+        assertEquals("عدد القطع", 10, t.pieces)
+        assertEquals("مساحة الخام م²", 4.27, t.areaM2, 0.01)
+        assertEquals("أمتار الشريط (قاعدة IIM)", 19.772, t.edgeMeters, 0.01)
+
+        val s = defaults.copyWith()
+        s.edgeMapGroundBase = "I"
+        val t2 = com.nova.kupecut.engine.ProjectTotalsCalc.of(s, listOf(u))
+        println("  كود القاعدة I -> ${fmt(t2.edgeMeters)} م")
+        assertEquals("أمتار الشريط (قاعدة I)", 18.748, t2.edgeMeters, 0.01)
+    }
 }

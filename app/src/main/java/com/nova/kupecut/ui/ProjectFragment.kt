@@ -54,13 +54,13 @@ class ProjectFragment : BaseFragment() {
         content.addView(Ui.card(ctx) {
             addView(Ui.kv(ctx, "عدد الوحدات", p.units.size.toString()))
             addView(Ui.kv(ctx, "عدد القطع", totals.pieces.toString()))
-            addView(Ui.kv(ctx, "مساحة الخام", "${fmt(totals.areaM2)} م²"))
+            addView(Ui.kv(ctx, "مساحة الخام (م²)", fmt(totals.areaM2)))
             if (totals.edgeByCode.isNotEmpty()) {
                 addView(Ui.divider(ctx))
                 totals.edgeByCode.toList().sortedByDescending { it.second }.forEach { (code, m) ->
-                    addView(Ui.kv(ctx, EdgeMeters.describe(code), "${fmt(m)} م"))
+                    addView(Ui.kv(ctx, "${EdgeMeters.describe(code)} (م)", fmt(m)))
                 }
-                addView(Ui.kv(ctx, "إجمالي أمتار الشريط", "${fmt(totals.edgeMeters)} م"))
+                addView(Ui.kv(ctx, "إجمالي أمتار الشريط (م)", fmt(totals.edgeMeters)))
             }
         })
 

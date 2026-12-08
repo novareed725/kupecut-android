@@ -99,10 +99,10 @@ class UnitFragment : BaseFragment() {
                 addView(Ui.sub(ctx, "مفيش أجزاء عليها شريط."))
             } else {
                 byCode.toList().sortedByDescending { it.second }.forEach { (code, m) ->
-                    addView(Ui.kv(ctx, EdgeMeters.describe(code), "${fmt(m)} م"))
+                    addView(Ui.kv(ctx, "${EdgeMeters.describe(code)} (م)", fmt(m)))
                 }
                 addView(Ui.divider(ctx))
-                addView(Ui.kv(ctx, "إجمالي الشريط", "${fmt(EdgeMeters.total(parts, waste))} م"))
+                addView(Ui.kv(ctx, "إجمالي الشريط (م)", fmt(EdgeMeters.total(parts, waste))))
                 addView(Ui.kv(ctx, "عدد الأجناب المشرّطة", EdgeMeters.totalSides(parts).toString()))
             }
         })
