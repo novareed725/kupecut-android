@@ -103,22 +103,30 @@ class SiteComparisonTest {
             val rows = c.getJSONArray("rows")
             dump.put(JSONObject().put("id", id).put("rows", JSONArray().also { a -> ours.forEach { p ->
                 a.put(JSONObject().put("name", p.name).put("width_cm", p.width).put("height_cm", p.height).put("qty", p.qty).put("edge_code", p.edge)) } }))
+            // المطابقة بالاسم مش بالترتيب: نفس القطع بترتيب مختلف مش فرق (دفعة ٤).
             val diffs = mutableListOf<String>()
-            if (ours.size != rows.length()) diffs += "عدد الصفوف: عندنا ${ours.size} / الموقع ${rows.length()}"
-            for (k in 0 until minOf(ours.size, rows.length())) {
+            val siteRows = (0 until rows.length()).map { k ->
                 val r = rows.getJSONObject(k)
-                val p = ours[k]
                 val code = r.getString("name")
-                val siteName = names.optString(code, code)
-                val tag = "صف ${k + 1} (${r.getString("name")})"
-                if (p.name != siteName && p.name != code) diffs += "$tag الاسم: عندنا «${p.name}» / الموقع «$siteName»"
-                val sw = r.getDouble("width_cm"); val sh = r.getDouble("height_cm")
-                if (abs(p.width - sw) > tol) diffs += "$tag العرض: عندنا ${f(p.width)} / الموقع ${f(sw)} / فرق ${f(p.width - sw)}"
-                if (abs(p.height - sh) > tol) diffs += "$tag الارتفاع: عندنا ${f(p.height)} / الموقع ${f(sh)} / فرق ${f(p.height - sh)}"
-                if (p.qty != r.getInt("qty")) diffs += "$tag الكمية: عندنا ${p.qty} / الموقع ${r.getInt("qty")}"
-                val se = if (r.isNull("edge_code")) "" else r.getString("edge_code")
-                if (p.edge != se) diffs += "$tag كود الشريط: عندنا «${p.edge}» / الموقع «$se»"
+                Triple(names.optString(code, code), code, r)
             }
+            val oursByName = ours.groupBy { it.name }.toMutableMap()
+            val struct = mutableListOf<String>()
+            for ((siteName, code, r) in siteRows) {
+                val bucket = oursByName[siteName] ?: oursByName[code]
+                if (bucket.isNullOrEmpty()) { struct += "قطعة ناقصة عندنا: «$siteName» ($code)"; continue }
+                val p = bucket.first()
+                oursByName[siteName] = bucket.drop(1)
+                if (bucket.size == 1) oursByName.remove(siteName)
+                val sw = r.getDouble("width_cm"); val sh = r.getDouble("height_cm")
+                if (abs(p.width - sw) > tol) diffs += "«$siteName» العرض: عندنا ${f(p.width)} / الموقع ${f(sw)} / فرق ${f(p.width - sw)}"
+                if (abs(p.height - sh) > tol) diffs += "«$siteName» الارتفاع: عندنا ${f(p.height)} / الموقع ${f(sh)} / فرق ${f(p.height - sh)}"
+                if (p.qty != r.getInt("qty")) diffs += "«$siteName» الكمية: عندنا ${p.qty} / الموقع ${r.getInt("qty")}"
+                val se = if (r.isNull("edge_code")) "" else r.getString("edge_code")
+                if (p.edge != se) diffs += "«$siteName» كود الشريط: عندنا «${p.edge}» / الموقع «$se»"
+            }
+            oursByName.forEach { (n, rest) -> if (rest.isNotEmpty()) struct += "قطعة زيادة عندنا: «$n» ×${rest.sumOf { it.qty }}" }
+            if (struct.isNotEmpty()) diffs.addAll(0, struct)
             unmapped.forEach { diffs += "الحالة $id: حقل `$it` مش مدعوم عندنا (لازم يتضاف أو نقرر إنه مش مستخدم)" }
             if (diffs.isEmpty()) { ok++; out.append("OK   $id (${c.getString("type")})\n") }
             else {
