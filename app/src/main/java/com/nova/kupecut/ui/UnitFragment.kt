@@ -326,8 +326,13 @@ class UnitFragment : BaseFragment() {
         })
 
         val details = mutableListOf<String>()
-        details += if (part.edge.isBlank()) "مفيش شريط" else EdgeMeters.describe(part.edge)
-        details += "شريط ${fmtM(EdgeMeters.meters(part, waste))} م"
+        // القطعة اللي مالهاش شريط بتقول «مفيش شريط» وبس — مفيش أمتار صفر جنبها
+        if (part.edge.isBlank()) {
+            details += "مفيش شريط"
+        } else {
+            details += EdgeMeters.describe(part.edge)
+            details += "شريط ${fmtM(EdgeMeters.meters(part, waste))} م"
+        }
         part.thickness?.let { details += "سمك ${fmt(it)} سم" }
         inner.addView(TextView(ctx).apply {
             text = details.joinToString(" · ")

@@ -160,16 +160,20 @@ class UnitFormFragment : BaseFragment() {
             }.show()
         })
 
+        // كل الأنواع بقت مدعومة: السطر والزرار بيختفوا خالص
         val soonCount = UnitTypes.all.count { !UnitTypes.isSupported(it.key) }
-        addView(Ui.space(ctx, 12))
-        addView(Ui.sub(ctx, "باقي $soonCount نوع هيتفتحوا في تحديث جاي."))
-        addView(Ui.button(ctx, "شوف باقي الأنواع", primary = false) {
-            val names = UnitTypes.all.filter { !UnitTypes.isSupported(it.key) }.joinToString(" · ") { it.label }
-            androidx.appcompat.app.AlertDialog.Builder(ctx)
-                .setTitle("باقي الأنواع — قريبًا")
-                .setMessage(names)
-                .setPositiveButton("تمام", null)
-                .show()
-        })
+        if (soonCount > 0) {
+            addView(Ui.space(ctx, 12))
+            addView(Ui.sub(ctx, "باقي $soonCount ${Ui.types(soonCount)} هيتفتحوا في تحديث جاي."))
+            addView(Ui.button(ctx, "شوف باقي الأنواع", primary = false) {
+                val names = UnitTypes.all.filter { !UnitTypes.isSupported(it.key) }
+                    .joinToString(" · ") { it.label }
+                androidx.appcompat.app.AlertDialog.Builder(ctx)
+                    .setTitle("باقي الأنواع — قريبًا")
+                    .setMessage(names)
+                    .setPositiveButton("تمام", null)
+                    .show()
+            }
+        }
     }
 }

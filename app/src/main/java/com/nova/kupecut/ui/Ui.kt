@@ -77,6 +77,8 @@ object Ui {
 
     fun projects(n: Int): String = plural(n, "مشروع", "مشروعان", "مشاريع", "مشروع")
 
+    fun types(n: Int): String = plural(n, "نوع", "نوعين", "أنواع", "نوع")
+
     fun bold(ctx: Context): Typeface =
         ResourcesCompat.getFont(ctx, R.font.cairo_bold) ?: Typeface.DEFAULT_BOLD
 
@@ -575,6 +577,8 @@ object Ui {
                         textSize = 16f
                         setTextColor(ContextCompat.getColor(ctx, R.color.brand_light))
                         typeface = semi(ctx)
+                        // مسافة بين العلامة واسم النوع
+                        setPadding(ctx.dp(10), 0, 0, 0)
                     })
                     setOnClickListener {
                         dlg.dismiss()
