@@ -102,9 +102,21 @@ def scroll_top():
         time.sleep(0.6)
 
 
+def search(needles, cls=None, down=7):
+    n = find_text(needles, cls)
+    if n:
+        return n
+    for _ in range(down):
+        scroll()
+        n = find_text(needles, cls)
+        if n:
+            return n
+    return None
+
+
 def tap_text(*needles, cls=None, tries=3, wait=1.5):
     for attempt in range(tries):
-        n = find_text(needles, cls)
+        n = search(needles, cls)
         if n:
             if not (120 < n["cy"] < 1420):
                 n = scroll_to(needles, cls) or n
@@ -215,7 +227,6 @@ def main():
     scroll()
     screencap("03b-project-units")
 
-    scroll_top()
     tap_text("قائمةالأجزاء")
     time.sleep(2.5)
     ensure_app("unit-parts")
