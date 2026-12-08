@@ -313,6 +313,7 @@ class UnitFragment : BaseFragment() {
         })
         top.addView(TextView(ctx).apply {
             text = "×${part.qty}"
+            textDirection = View.TEXT_DIRECTION_LTR
             textSize = 16f
             setTextColor(ContextCompat.getColor(ctx, R.color.brand_light))
             typeface = Ui.bold(ctx)

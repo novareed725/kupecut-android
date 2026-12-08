@@ -146,6 +146,9 @@ object PdfExport {
                 val headBlock = 24f + 18f + block.lines.size * 14f + 10f + (if (img != null) 104f else 0f)
                 val needHead = headBlock + headH + rowH
                 if (y + needHead > bottom) newPage()
+                // متقسّمش وحدة على صفحتين لو هي نفسها بتدخل في صفحة كاملة
+                val wholeNeed = headBlock + headH + block.rows.size * rowH + 8f
+                if (first && y + wholeNeed > bottom && MARGIN + 14f + 16f + wholeNeed <= bottom) newPage()
 
                 val avail = bottom - y
                 val fit = (((avail - headBlock - headH - 6f) / rowH).toInt()).coerceAtLeast(1)
