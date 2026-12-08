@@ -306,7 +306,8 @@ def main():
     time.sleep(3)
     scroll_top()
     time.sleep(1)
-    big = search(["مشروعكبيرللاختبار"], down=4)
+    save_nodes("16-projects", nodes(dump()))
+    big = search(["مشروعكبيرللاختبار"], down=4) or search(["712.976"], down=4)
     if big:
         opens = [n for n in nodes(dump()) if norm(n["text"]) == "فتحالمشروع"]
         best = min(opens, key=lambda n: abs(n["cy"] - big["cy"])) if opens else None
