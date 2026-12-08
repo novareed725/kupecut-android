@@ -51,9 +51,11 @@ class ExtendedTypesTest {
 
     @Test
     fun rowCountsMatchTheSpec() {
-        expectedRows.forEach { (type, rows) ->
-            assertEquals("عدد صفوف $type", rows, engine.parts(unit(type)).size)
+        val bad = expectedRows.mapNotNull { (type, rows) ->
+            val got = engine.parts(unit(type)).size
+            if (got == rows) null else "$type: متوقع $rows وطلع $got"
         }
+        assertTrue("صفوف مش مطابقة:\n" + bad.joinToString("\n"), bad.isEmpty())
     }
 
     @Test

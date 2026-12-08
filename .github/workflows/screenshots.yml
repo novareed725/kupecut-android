@@ -16,6 +16,20 @@ jobs:
           gradle-version: '8.7'
       - name: Unit tests
         run: gradle testDebugUnitTest --no-daemon
+      - name: Show test results
+        if: always()
+        run: |
+          python3 - <<'PYEOF'
+          import glob, xml.etree.ElementTree as ET
+          for f in sorted(glob.glob('app/build/test-results/testDebugUnitTest/*.xml')):
+              root = ET.parse(f).getroot()
+              print("=== file:", f, "tests=", root.get('tests'), "failures=", root.get('failures'))
+              for tc in root.iter('testcase'):
+                  for fail in list(tc):
+                      if fail.tag in ('failure', 'error'):
+                          print("FAILED:", tc.get('name'), '->', (fail.get('message') or '')[:600])
+          PYEOF
+
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon
       - name: Check the screenshot driver parses
