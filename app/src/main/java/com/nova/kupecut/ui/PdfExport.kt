@@ -11,118 +11,35 @@ import java.io.File
 import java.io.FileOutputStream
 
 /**
- * تصدير PDF بسيط من غير مكتبات: A4، عنوان وبيانات فوق، وجدول بعناوين بتتكرر في كل صفحة.
+ * تصدير PDF ورقة A4 بيضا: عنوان المشروع فوق، وكل وحدة في مربع كبير لوحدها
+ * فيه اسمها ومقاسها ورسمتها وجدول قطعها. عناوين الجدول بتتكرر مع كل صفحة،
+ * وأصغر رقم في الورقة 10.5pt عشان يتقري في الورشة.
  */
 object PdfExport {
 
     data class Column(val title: String, val weight: Float)
 
+    /** وحدة واحدة في الـPDF: العنوان، سطر المقاس، سطور التفاصيل، صفوف القطع، والرسمة. */
+    data class Block(
+        val title: String,
+        val sizeLine: String,
+        val lines: List<String>,
+        val rows: List<List<String>>,
+        val image: Bitmap? = null
+    )
+
     private const val PAGE_W = 595
     private const val PAGE_H = 842
-    private const val MARGIN = 32f
+    private const val MARGIN = 24f
 
-    fun build(
-        ctx: Context,
-        title: String,
-        metaLines: List<String>,
-        columns: List<Column>,
-        rows: List<List<String>>,
-        fileName: String,
-        image: Bitmap? = null
-    ): File {
-        val doc = PdfDocument()
-        val titlePaint = Paint().apply { isAntiAlias = true; textSize = 17f; typeface = Typeface.DEFAULT_BOLD; color = 0xFF12232A.toInt() }
-        val metaPaint = Paint().apply { isAntiAlias = true; textSize = 11f; color = 0xFF6B7C82.toInt() }
-        val headPaint = Paint().apply { isAntiAlias = true; textSize = 11f; typeface = Typeface.DEFAULT_BOLD; color = 0xFF0E4C55.toInt() }
-        val cellPaint = Paint().apply { isAntiAlias = true; textSize = 11f; color = 0xFF12232A.toInt() }
-        val headFill = Paint().apply { color = 0xFFE6F2F1.toInt() }
-        val linePaint = Paint().apply { isAntiAlias = true; strokeWidth = 0.6f; color = 0xFFDDE5E4.toInt() }
+    private const val INK = 0xFF0B111B.toInt()
+    private const val SIZE_INK = 0xFF1F7A73.toInt()
+    private const val SOFT = 0xFF475569.toInt()
+    private const val BOX_FILL = 0xFFEEF2F7.toInt()
+    private const val BOX_LINE = 0xFF3EB4AA.toInt()
+    private const val HEAD_FILL = 0xFF161F2E.toInt()
+    private const val GRID = 0xFFD5DEE8.toInt()
 
-        val totalW = PAGE_W - 2 * MARGIN
-        val sumW = columns.sumOf { it.weight.toDouble() }.toFloat().let { if (it <= 0f) 1f else it }
-        val widths = columns.map { totalW * it.weight / sumW }
-        val rowH = 18f
-        val headH = 20f
-        val bottom = PAGE_H - MARGIN - 18f
-
-        var pageNo = 1
-        var i = 0
-        do {
-            val page = doc.startPage(PdfDocument.PageInfo.Builder(PAGE_W, PAGE_H, pageNo).create())
-            val c: Canvas = page.canvas
-            var y = MARGIN + 14f
-            if (pageNo == 1) {
-                c.drawText(title, PAGE_W - MARGIN - titlePaint.measureText(title), y, titlePaint)
-                y += 17f
-                metaLines.forEach { l ->
-                    c.drawText(l, PAGE_W - MARGIN - metaPaint.measureText(l), y, metaPaint)
-                    y += 13f
-                }
-                if (image != null) {
-                    val maxW = totalW * 0.55f
-                    val sc = minOf(maxW / image.width, 150f / image.height)
-                    val iw = image.width * sc
-                    val ih = image.height * sc
-                    c.drawBitmap(image, null, RectF(PAGE_W - MARGIN - iw, y, PAGE_W - MARGIN, y + ih), null)
-                    y += ih + 8f
-                }
-                y += 8f
-            } else {
-                c.drawText(title, PAGE_W - MARGIN - metaPaint.measureText(title), y, metaPaint)
-                y += 16f
-            }
-
-            drawRow(c, columns.map { it.title }, widths, y, headH, headPaint, true, linePaint, headFill)
-            y += headH
-            while (i < rows.size && y + rowH < bottom) {
-                drawRow(c, rows[i], widths, y, rowH, cellPaint, false, linePaint, headFill)
-                y += rowH
-                i++
-            }
-
-            val foot = "صفحة $pageNo"
-            c.drawText(foot, PAGE_W - MARGIN - metaPaint.measureText(foot), PAGE_H - MARGIN, metaPaint)
-            doc.finishPage(page)
-            pageNo++
-            if (rows.isEmpty()) break
-        } while (i < rows.size)
-
-        val f = File(ctx.cacheDir, fileName)
-        FileOutputStream(f).use { doc.writeTo(it) }
-        doc.close()
-        return f
-    }
-
-    private fun drawRow(
-        c: Canvas,
-        cells: List<String>,
-        widths: List<Float>,
-        top: Float,
-        h: Float,
-        p: Paint,
-        header: Boolean,
-        line: Paint,
-        fill: Paint
-    ) {
-        if (header) c.drawRect(MARGIN, top, PAGE_W - MARGIN, top + h, fill)
-        var xRight = PAGE_W - MARGIN
-        cells.forEachIndexed { idx, cell ->
-            val w = widths.getOrElse(idx) { 40f }
-            val text = if (cell.length > 30) cell.substring(0, 30) else cell
-            val tw = p.measureText(text)
-            val tx = xRight - w + (w - tw) / 2f
-            c.drawText(text, tx, top + h - 6f, p)
-            xRight -= w
-        }
-        c.drawLine(MARGIN, top + h, PAGE_W - MARGIN, top + h, line)
-    }
-
-    data class Block(val title: String, val lines: List<String>, val rows: List<List<String>>)
-
-    /**
-     * PDF بتفاصيل كل وحدة في بلوك لوحده: عنوان الوحدة ومقاسها وإجمالياتها، وتحتها قايمة أجزائها.
-     * العناوين بتتكرر مع كل صفحة جديدة.
-     */
     fun buildBlocks(
         ctx: Context,
         title: String,
@@ -132,75 +49,152 @@ object PdfExport {
         fileName: String
     ): File {
         val doc = PdfDocument()
-        val titlePaint = Paint().apply { isAntiAlias = true; textSize = 17f; typeface = Typeface.DEFAULT_BOLD; color = 0xFF12232A.toInt() }
-        val metaPaint = Paint().apply { isAntiAlias = true; textSize = 11f; color = 0xFF6B7C82.toInt() }
-        val headPaint = Paint().apply { isAntiAlias = true; textSize = 11f; typeface = Typeface.DEFAULT_BOLD; color = 0xFF0E4C55.toInt() }
-        val cellPaint = Paint().apply { isAntiAlias = true; textSize = 11f; color = 0xFF12232A.toInt() }
-        val blockPaint = Paint().apply { isAntiAlias = true; textSize = 13f; typeface = Typeface.DEFAULT_BOLD; color = 0xFF0E4C55.toInt() }
-        val headFill = Paint().apply { color = 0xFFE6F2F1.toInt() }
-        val blockFill = Paint().apply { color = 0xFFF1F7F6.toInt() }
-        val linePaint = Paint().apply { isAntiAlias = true; strokeWidth = 0.6f; color = 0xFFDDE5E4.toInt() }
 
-        val totalW = PAGE_W - 2 * MARGIN
+        val titlePaint = Paint().apply {
+            isAntiAlias = true; textSize = 17f; typeface = Typeface.DEFAULT_BOLD; color = INK
+        }
+        val metaPaint = Paint().apply { isAntiAlias = true; textSize = 10.5f; color = SOFT }
+        val blockTitle = Paint().apply {
+            isAntiAlias = true; textSize = 16f; typeface = Typeface.DEFAULT_BOLD; color = INK
+        }
+        val blockSize = Paint().apply {
+            isAntiAlias = true; textSize = 13f; typeface = Typeface.DEFAULT_BOLD; color = SIZE_INK
+        }
+        val blockLine = Paint().apply { isAntiAlias = true; textSize = 10.5f; color = SOFT }
+        val headPaint = Paint().apply {
+            isAntiAlias = true; textSize = 10.5f; typeface = Typeface.DEFAULT_BOLD; color = 0xFFFFFFFF.toInt()
+        }
+        val cellPaint = Paint().apply {
+            isAntiAlias = true; textSize = 11f; typeface = Typeface.DEFAULT_BOLD; color = INK
+        }
+        val boxFill = Paint().apply { color = BOX_FILL; style = Paint.Style.FILL }
+        val boxLine = Paint().apply {
+            color = BOX_LINE; style = Paint.Style.STROKE; strokeWidth = 1.5f; isAntiAlias = true
+        }
+        val headFill = Paint().apply { color = HEAD_FILL }
+        val grid = Paint().apply {
+            color = GRID; style = Paint.Style.STROKE; strokeWidth = 0.6f; isAntiAlias = true
+        }
+
+        val left = MARGIN
+        val right = PAGE_W - MARGIN
+        val totalW = right - left
         val sumW = columns.sumOf { it.weight.toDouble() }.toFloat().let { if (it <= 0f) 1f else it }
         val widths = columns.map { totalW * it.weight / sumW }
         val rowH = 18f
         val headH = 20f
-        val bandH = 18f
-        val bottom = PAGE_H - MARGIN - 18f
+        val bottom = PAGE_H - MARGIN - 16f
 
         var pageNo = 1
         var page = doc.startPage(PdfDocument.PageInfo.Builder(PAGE_W, PAGE_H, pageNo).create())
         var c: Canvas = page.canvas
         var y = MARGIN + 14f
 
-        c.drawText(title, PAGE_W - MARGIN - titlePaint.measureText(title), y, titlePaint)
-        y += 17f
-        metaLines.forEach { l ->
-            c.drawText(l, PAGE_W - MARGIN - metaPaint.measureText(l), y, metaPaint)
-            y += 13f
+        fun drawTableHead(at: Float) {
+            c.drawRect(left, at, right, at + headH, headFill)
+            var xRight = right
+            columns.forEachIndexed { idx, col ->
+                val w = widths.getOrElse(idx) { 40f }
+                val tw = headPaint.measureText(col.title)
+                c.drawText(col.title, xRight - w + (w - tw) / 2f, at + headH - 6f, headPaint)
+                xRight -= w
+            }
         }
-        y += 8f
-        drawRow(c, columns.map { it.title }, widths, y, headH, headPaint, true, linePaint, headFill)
-        y += headH
+
+        fun drawRow(cells: List<String>, at: Float) {
+            var xRight = right
+            cells.forEachIndexed { idx, cell ->
+                val w = widths.getOrElse(idx) { 40f }
+                val text = if (cell.length > 34) cell.substring(0, 34) else cell
+                val tw = cellPaint.measureText(text)
+                c.drawText(text, xRight - w + (w - tw) / 2f, at + rowH - 5f, cellPaint)
+                xRight -= w
+            }
+            c.drawLine(left, at + rowH, right, at + rowH, grid)
+        }
+
+        fun footer() {
+            val foot = "صفحة $pageNo"
+            c.drawText(foot, right - metaPaint.measureText(foot), PAGE_H - MARGIN + 6f, metaPaint)
+        }
 
         fun newPage() {
-            val foot = "صفحة $pageNo"
-            c.drawText(foot, PAGE_W - MARGIN - metaPaint.measureText(foot), PAGE_H - MARGIN, metaPaint)
+            footer()
             doc.finishPage(page)
             pageNo++
             page = doc.startPage(PdfDocument.PageInfo.Builder(PAGE_W, PAGE_H, pageNo).create())
             c = page.canvas
             y = MARGIN + 14f
-            c.drawText(title, PAGE_W - MARGIN - metaPaint.measureText(title), y, metaPaint)
+            c.drawText(title, right - metaPaint.measureText(title), y, metaPaint)
             y += 16f
-            drawRow(c, columns.map { it.title }, widths, y, headH, headPaint, true, linePaint, headFill)
-            y += headH
         }
+
+        c.drawText(title, right - titlePaint.measureText(title), y, titlePaint)
+        y += 18f
+        metaLines.forEach { l ->
+            c.drawText(l, right - metaPaint.measureText(l), y, metaPaint)
+            y += 13f
+        }
+        y += 10f
 
         blocks.forEach { block ->
-            val need = bandH + block.lines.size * 12f + 6f + headH + rowH * 2
-            if (y + need > bottom) newPage()
-            c.drawRect(MARGIN, y, PAGE_W - MARGIN, y + bandH, blockFill)
-            c.drawText(block.title, PAGE_W - MARGIN - 6f - blockPaint.measureText(block.title), y + 13f, blockPaint)
-            y += bandH
-            block.lines.forEach { l ->
-                c.drawText(l, PAGE_W - MARGIN - 6f - metaPaint.measureText(l), y + 9f, metaPaint)
-                y += 12f
-            }
-            y += 6f
-            drawRow(c, columns.map { it.title }, widths, y, headH, headPaint, true, linePaint, headFill)
-            y += headH
-            block.rows.forEach { r ->
-                if (y + rowH > bottom) newPage()
-                drawRow(c, r, widths, y, rowH, cellPaint, false, linePaint, headFill)
-                y += rowH
-            }
-            y += 10f
+            var idx = 0
+            var first = true
+            do {
+                // كل حاجة في البلوك: عنوان + مقاس + سطور + رسمة (أول صفحة بس)
+                val img = if (first) block.image else null
+                val headBlock = 24f + 18f + block.lines.size * 14f + 10f + (if (img != null) 104f else 0f)
+                val needHead = headBlock + headH + rowH
+                if (y + needHead > bottom) newPage()
+
+                val avail = bottom - y
+                val fit = (((avail - headBlock - headH - 6f) / rowH).toInt()).coerceAtLeast(1)
+                val take = minOf(fit, block.rows.size - idx)
+                val segRows = if (block.rows.isEmpty() && first) 0 else take
+                val segH = headBlock + headH + segRows * rowH + 8f
+
+                val boxTop = y
+                c.drawRoundRect(
+                    RectF(left, boxTop, right, boxTop + segH), 12f, 12f, boxFill
+                )
+                c.drawRoundRect(
+                    RectF(left, boxTop, right, boxTop + segH), 12f, 12f, boxLine
+                )
+
+                var iy = boxTop + 8f
+                c.drawText(block.title, right - 14f - blockTitle.measureText(block.title), iy + 13f, blockTitle)
+                iy += 22f
+                c.drawText(block.sizeLine, right - 14f - blockSize.measureText(block.sizeLine), iy + 11f, blockSize)
+                iy += 17f
+                block.lines.forEach { l ->
+                    c.drawText(l, right - 14f - blockLine.measureText(l), iy + 9f, blockLine)
+                    iy += 14f
+                }
+                iy += 4f
+                if (img != null) {
+                    val maxW = totalW * 0.55f
+                    val sc = minOf(maxW / img.width, 96f / img.height)
+                    val iw = img.width * sc
+                    val ih = img.height * sc
+                    val boxLeft = right - 14f - iw
+                    c.drawBitmap(img, null, RectF(boxLeft, iy, boxLeft + iw, iy + ih), null)
+                    iy += ih + 6f
+                }
+                drawTableHead(iy)
+                iy += headH
+                var k = 0
+                while (k < segRows) {
+                    drawRow(block.rows[idx], iy)
+                    iy += rowH
+                    idx++
+                    k++
+                }
+                y = boxTop + segH + 14f
+                first = false
+            } while (idx < block.rows.size)
         }
 
-        val foot = "صفحة $pageNo"
-        c.drawText(foot, PAGE_W - MARGIN - metaPaint.measureText(foot), PAGE_H - MARGIN, metaPaint)
+        footer()
         doc.finishPage(page)
 
         val f = File(ctx.cacheDir, fileName)

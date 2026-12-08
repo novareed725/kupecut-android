@@ -1,22 +1,20 @@
 package com.nova.kupecut.ui
 
 import android.content.Context
-import android.graphics.Typeface
 import android.os.Bundle
 import android.view.Gravity
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
-import android.widget.FrameLayout
-import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
+import com.google.android.material.card.MaterialCardView
 import com.nova.kupecut.R
 import com.nova.kupecut.data.AppSettings
 import com.nova.kupecut.data.Data
 import com.nova.kupecut.data.Prefs
-import com.nova.kupecut.data.ProjectStatus
 import com.nova.kupecut.data.SettingsStore
 import com.nova.kupecut.engine.EdgeMeters
 import com.nova.kupecut.engine.PartWarnings
@@ -25,7 +23,7 @@ import com.nova.kupecut.engine.ProjectTotalsCalc
 import com.nova.kupecut.engine.UnitTypes
 import com.nova.kupecut.model.UnitSpec
 
-/** صفحة المشروع: الوحدات الأول، وبعدها إجمالي الخامات. */
+/** صفحة المشروع: الوحدات الأول في كروت، وبعدها إجمالي الخامات. */
 class ProjectFragment : BaseFragment() {
 
     companion object {
@@ -54,10 +52,7 @@ class ProjectFragment : BaseFragment() {
 
         // الوحدات هي أول حاجة تقابل المستخدم — الملخص بينزل تحت خالص
         if (p.units.isEmpty()) {
-            content.addView(Ui.card(ctx) {
-                addView(Ui.value(ctx, "المشروع فاضي"))
-                addView(Ui.sub(ctx, "ضيف أول وحدة بالمقاسات."))
-            })
+            content.addView(emptyCard(ctx))
         } else {
             content.addView(Ui.section(ctx, "وحدات المشروع"))
             p.units.forEachIndexed { index, u ->
@@ -89,10 +84,12 @@ class ProjectFragment : BaseFragment() {
                 val parts = engine.parts(one)
                 val warn = PartWarnings.byIndex(one, parts, settings.chassisHandleDrop)
                 PdfExport.Block(
-                    "${i + 1}) ${UnitTypes.labelOf(one.type)} — ${fmt(one.width)} × ${fmt(one.height)} × ${fmt(one.depth)} سم",
+                    "${i + 1}) ${UnitTypes.labelOf(one.type)}",
+                    "${fmt(one.width)} × ${fmt(one.height)} × ${fmt(one.depth)} سم",
                     listOf(
-                        "${t.lines} سطر · ${t.pieces} قطعة · ${fmt(t.areaM2)} م² · شريط ${fmtM(t.edgeMeters)} م"
-                    ),
+                        "${t.pieces} قطعة · ${fmt(t.areaM2)} م² · شريط ${fmtM(t.edgeMeters)} م",
+                        unitBits(one)
+                    ).filter { it.isNotBlank() },
                     parts.mapIndexed { k, part ->
                         listOf(
                             (k + 1).toString(),
@@ -102,7 +99,8 @@ class ProjectFragment : BaseFragment() {
                             part.qty.toString(),
                             if (part.edge.isBlank()) "مفيش شريط" else EdgeMeters.describe(part.edge)
                         )
-                    }
+                    },
+                    UnitDrawing.bitmap(ctx, one, settings, 720, 440)
                 )
             }
             val file = PdfExport.buildBlocks(
@@ -143,56 +141,131 @@ class ProjectFragment : BaseFragment() {
         })
     }
 
-    /** كارت الوحدة: الاسم والمقاس والتفاصيل، ومعاهم مربعين: قلم للتعديل وسلة حمرا للحذف. */
-    private fun unitCard(ctx: Context, p: com.nova.kupecut.model.Project, index: Int, u: UnitSpec, settings: AppSettings): View {
-        val t = ProjectTotalsCalc.of(settings, listOf(u))
+    /** تفاصيل الوحدة في سطر واحد: قطع + خامة + شريط + اللي النوع بيضيفه. */
+    private fun unitBits(u: UnitSpec): String {
         val bits = mutableListOf<String>()
         if (UnitTypes.hasShelves(u.type)) bits += "رفوف ${u.shelfCount}"
         if (UnitTypes.hasDoors(u.type)) bits += "ضلف ${u.doorCount}"
         if (UnitTypes.hasFixedPart(u.type)) bits += "ثابت ${fmt(u.fixedPart)} سم"
         if (UnitTypes.hasDrawers(u.type)) bits += "أدراج ${u.drawerCount} × ${fmt(u.drawerHeight)} سم"
         if (u.copies > 1) bits += "عدد ${u.copies}"
-        bits += "${t.lines} سطور · ${t.pieces} قطعة"
+        return bits.joinToString(" · ")
+    }
 
-        val card = Ui.card(ctx) {
-            val row = LinearLayout(ctx).apply {
-                orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.CENTER_VERTICAL
+    /**
+     * كارت الوحدة: الاسم والمقاس والتفاصيل، ومعاهم مربعين 48dp — قلم للتعديل وسلة حمرا للحذف.
+     * أي لمسة تانية في الكارت بتفتح الوحدة.
+     */
+    private fun unitCard(
+        ctx: Context,
+        p: com.nova.kupecut.model.Project,
+        index: Int,
+        u: UnitSpec,
+        settings: AppSettings
+    ): View {
+        val t = ProjectTotalsCalc.of(settings, listOf(u))
+        val parts = PartsEngine(settings).parts(u)
+        val warn = PartWarnings.byIndex(u, parts, settings.chassisHandleDrop)
+        val short = warn.isNotEmpty()
+
+        val card = MaterialCardView(ctx).apply {
+            radius = ctx.dp(20).toFloat()
+            setCardBackgroundColor(ContextCompat.getColor(ctx, R.color.surface))
+            strokeWidth = ctx.dp(if (short) 2 else 1)
+            strokeColor = ContextCompat.getColor(ctx, if (short) R.color.warn else R.color.line)
+            cardElevation = 0f
+            isClickable = true
+            isFocusable = true
+            minHeight = ctx.dp(148)
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = ctx.dp(12) }
+        }
+        val row = LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(ctx.dp(16), ctx.dp(16), ctx.dp(16), ctx.dp(16))
+        }
+
+        val texts = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+        }
+        texts.addView(TextView(ctx).apply {
+            text = UnitTypes.labelOf(u.type)
+            textSize = 20f
+            setTextColor(ContextCompat.getColor(ctx, R.color.ink))
+            typeface = Ui.bold(ctx)
+            maxLines = 1
+            ellipsize = android.text.TextUtils.TruncateAt.END
+        })
+        val sizeRow = LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, ctx.dp(4), 0, 0)
+        }
+        sizeRow.addView(TextView(ctx).apply {
+            text = "${fmt(u.width)} × ${fmt(u.height)} × ${fmt(u.depth)} سم"
+            textSize = 24f
+            setTextColor(ContextCompat.getColor(ctx, R.color.brand_light))
+            typeface = Ui.bold(ctx)
+            fontFeatureSettings = "tnum"
+            textDirection = View.TEXT_DIRECTION_LTR
+        })
+        if (short) {
+            sizeRow.addView(Ui.badgeWarn(ctx, "مقاس ناقص").apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                ).apply { marginStart = ctx.dp(8) }
+            })
+        }
+        texts.addView(sizeRow)
+        val details = mutableListOf("${t.pieces} قطعة", "${fmt(t.areaM2)} م²", "شريط ${fmtM(t.edgeMeters)} م")
+        val bits = unitBits(u)
+        if (bits.isNotBlank()) details += bits
+        texts.addView(TextView(ctx).apply {
+            text = details.joinToString(" · ")
+            textSize = 13f
+            setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
+            typeface = Ui.regular(ctx)
+            maxLines = 2
+            ellipsize = android.text.TextUtils.TruncateAt.END
+            setPadding(0, ctx.dp(6), 0, 0)
+        })
+
+        row.addView(texts)
+        row.addView(Ui.iconButton(
+            ctx, R.drawable.ic_edit, R.color.brand_light, R.color.surface_alt, R.color.brand
+        ) {
+            (activity as? MainActivity)?.push(UnitFormFragment.newInstance(p.id, index))
+        })
+        row.addView(Ui.iconButton(
+            ctx, R.drawable.ic_delete, R.color.danger, R.color.danger_soft, R.color.danger
+        ) {
+            AlertDialog.Builder(ctx)
+                .setTitle("حذف الوحدة")
+                .setMessage("هتتحذف من المشروع.")
+                .setPositiveButton("حذف") { _, _ ->
+                    if (index in p.units.indices) p.units.removeAt(index)
+                    p.updatedAt = System.currentTimeMillis()
+                    Data.save(ctx)
+                    rerender()
+                }
+                .setNegativeButton("إلغاء", null)
+                .show()
+        })
+        card.addView(row)
+
+        // حالة مضغوط: الكارت بيصغر شوية — الحركة هي اللي بتأكد اللمسة، مش اللون لوحده
+        card.setOnTouchListener { v, e ->
+            when (e.actionMasked) {
+                MotionEvent.ACTION_DOWN -> v.animate().scaleX(0.98f).scaleY(0.98f).setDuration(90).start()
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL ->
+                    v.animate().scaleX(1f).scaleY(1f).setDuration(120).start()
             }
-            val texts = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
-            texts.layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
-            texts.addView(Ui.value(ctx, UnitTypes.labelOf(u.type)))
-            texts.addView(TextView(ctx).apply {
-                text = "${fmt(u.width)} × ${fmt(u.height)} × ${fmt(u.depth)} سم"
-                textSize = 15f
-                typeface = Typeface.DEFAULT_BOLD
-                setTextColor(ContextCompat.getColor(ctx, R.color.ink))
-                setPadding(0, ctx.dp(3), 0, 0)
-            })
-            texts.addView(TextView(ctx).apply {
-                text = bits.joinToString(" · ")
-                textSize = 13f
-                setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
-                setPadding(0, ctx.dp(4), 0, 0)
-            })
-            row.addView(texts)
-            row.addView(iconButton(ctx, R.drawable.ic_edit, R.color.brand, R.color.brand_soft) {
-                (activity as? MainActivity)?.push(UnitFormFragment.newInstance(p.id, index))
-            })
-            row.addView(iconButton(ctx, R.drawable.ic_delete, R.color.danger, R.color.danger_soft) {
-                AlertDialog.Builder(ctx)
-                    .setTitle("حذف الوحدة")
-                    .setMessage("هتتحذف من المشروع.")
-                    .setPositiveButton("حذف") { _, _ ->
-                        if (index in p.units.indices) p.units.removeAt(index)
-                        p.updatedAt = System.currentTimeMillis()
-                        Data.save(ctx)
-                        rerender()
-                    }
-                    .setNegativeButton("إلغاء", null)
-                    .show()
-            })
-            addView(row)
+            false
         }
         card.setOnClickListener {
             (activity as? MainActivity)?.push(UnitFragment.newInstance(p.id, index))
@@ -200,18 +273,48 @@ class ProjectFragment : BaseFragment() {
         return card
     }
 
-    private fun iconButton(ctx: Context, icon: Int, tint: Int, bg: Int, onClick: () -> Unit): FrameLayout {
-        val size = ctx.dp(42)
-        val box = FrameLayout(ctx)
-        box.layoutParams = LinearLayout.LayoutParams(size, size).apply { marginStart = ctx.dp(8) }
-        box.background = Ui.rounded(ctx, ContextCompat.getColor(ctx, bg), 12)
-        box.isClickable = true
-        box.addView(ImageView(ctx).apply {
-            setImageResource(icon)
-            setColorFilter(ContextCompat.getColor(ctx, tint))
-            layoutParams = FrameLayout.LayoutParams(ctx.dp(20), ctx.dp(20), Gravity.CENTER)
+    /** حالة فاضية: كارت بحواف متقطعة ورسالة واضحة. */
+    private fun emptyCard(ctx: Context): View {
+        val card = MaterialCardView(ctx).apply {
+            radius = ctx.dp(20).toFloat()
+            setCardBackgroundColor(android.graphics.Color.TRANSPARENT)
+            strokeWidth = 0
+            cardElevation = 0f
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = ctx.dp(12) }
+        }
+        val inner = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setPadding(ctx.dp(24), ctx.dp(32), ctx.dp(24), ctx.dp(32))
+            background = Ui.dashed(ctx, ContextCompat.getColor(ctx, R.color.brand), 20)
+        }
+        inner.addView(TextView(ctx).apply {
+            text = "+"
+            textSize = 40f
+            setTextColor(ContextCompat.getColor(ctx, R.color.brand_light))
+            typeface = Ui.bold(ctx)
+            gravity = Gravity.CENTER
         })
-        box.setOnClickListener { onClick() }
-        return box
+        inner.addView(TextView(ctx).apply {
+            text = "لسه مفيش وحدات في المشروع"
+            textSize = 16f
+            setTextColor(ContextCompat.getColor(ctx, R.color.ink))
+            typeface = Ui.semi(ctx)
+            gravity = Gravity.CENTER
+            setPadding(0, ctx.dp(8), 0, 0)
+        })
+        inner.addView(TextView(ctx).apply {
+            text = "ضيف أول وحدة بالمقاسات."
+            textSize = 13f
+            setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
+            typeface = Ui.regular(ctx)
+            gravity = Gravity.CENTER
+            setPadding(0, ctx.dp(4), 0, 0)
+        })
+        card.addView(inner)
+        return card
     }
 }

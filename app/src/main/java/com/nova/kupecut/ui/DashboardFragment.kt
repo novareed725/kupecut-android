@@ -65,7 +65,7 @@ class DashboardFragment : BaseFragment() {
                 val rows = (1..60).map { i ->
                     listOf(i.toString(), "قطعة اختبار $i", "96.4", "60", "1", "2 طول + مفحار")
                 }
-                val file = PdfExport.build(
+                val file = PdfExport.buildBlocks(
                     ctx,
                     "اختبار تعدد الصفحات",
                     listOf("عدد السطور: 60", "الغرض: التأكد إن عناوين الجدول بتتكرر في كل صفحة"),
@@ -77,7 +77,14 @@ class DashboardFragment : BaseFragment() {
                         PdfExport.Column("الكمية", 0.8f),
                         PdfExport.Column("شريط الحافة", 2.0f)
                     ),
-                    rows,
+                    listOf(
+                        PdfExport.Block(
+                            "وحدة اختبار طويلة",
+                            "100 × 80 × 60 سم",
+                            listOf("60 سطر · الغرض: تكرار العناوين في كل صفحة"),
+                            rows
+                        )
+                    ),
                     "اختبار-صفحتين.pdf"
                 )
                 (activity as? MainActivity)?.push(PdfPreviewFragment.newInstance(file.absolutePath, "اختبار تعدد الصفحات"))

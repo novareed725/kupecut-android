@@ -1,17 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="brand">#0E4C55</color>
-    <color name="brand_dark">#08333A</color>
-    <color name="brand_soft">#E6F2F1</color>
-    <color name="accent">#14A085</color>
-    <color name="accent_soft">#DFF3EE</color>
-    <color name="ink">#12232A</color>
-    <color name="ink_soft">#6B7C82</color>
-    <color name="surface">#FFFFFF</color>
-    <color name="bg">#F5F8F8</color>
-    <color name="line">#E2EAE9</color>
+    <!-- هوية KupeCut: تركواز على كحلي. الأسماء القديمة محفوظة زي ما هي، والقيم بقت هوية التصميم. -->
+    <color name="brand">#3EB4AA</color>
+    <color name="brand_dark">#0B111B</color>
+    <color name="brand_soft">#1E2A3D</color>
+    <color name="brand_light">#48C7BD</color>
+    <color name="accent">#3EB4AA</color>
+    <color name="accent_soft">#1E2A3D</color>
+    <color name="ink">#FFFFFF</color>
+    <color name="ink_soft">#7F8EA3</color>
+    <color name="surface">#161F2E</color>
+    <color name="surface_alt">#1E2A3D</color>
+    <color name="bg">#0B111B</color>
+    <color name="line">#243247</color>
     <color name="white">#FFFFFF</color>
-    <color name="warn">#B45309</color>
-    <color name="danger">#D64545</color>
-    <color name="danger_soft">#FDECEC</color>
+    <color name="light">#EEF2F7</color>
+    <color name="warn">#F59E0B</color>
+    <color name="danger">#EF4444</color>
+    <color name="danger_soft">#2A171C</color>
+    <color name="success">#22C55E</color>
+    <color name="on_brand">#0B111B</color>
 </resources>

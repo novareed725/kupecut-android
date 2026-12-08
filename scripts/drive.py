@@ -252,13 +252,22 @@ def main():
         adb("shell", "input", "keyevent", "4")
         time.sleep(1.5)
 
-    tap_text("قائمةالأجزاء")
-    time.sleep(2.5)
+    # الكارت بقى هو الزرار: دوس على مقاس أول وحدة (100 × 80 × 60 سم)
+    scroll_top()
+    card = find_text(["100×80×60"])
+    if card:
+        log("unit card at", card["cx"], card["cy"], card["text"][:24])
+        tap(card["cx"], card["cy"], wait=2.8)
+    else:
+        log("MISS unit card")
+    time.sleep(1.5)
     ensure_app("unit-parts")
     save_nodes("04-unit-parts", nodes(dump()))
     screencap("04-unit-parts")
     scroll()
     screencap("05-unit-parts-scrolled")
+    scroll()
+    screencap("05b-unit-parts-scrolled2")
 
     scroll_top()
     if not tap_text("تصديرPDFللوحدة", tries=2):
@@ -283,19 +292,13 @@ def main():
     small = find_prefix("1×80×60")
     if small:
         log("small unit card", small["text"][:24], small["cx"], small["cy"])
-        # الكارت نفسه مش زرار — دوس على «قائمة الأجزاء» اللي جنبه
-        btns = [n for n in nodes(dump()) if norm(n["text"]) == "قائمةالأجزاء"]
-        best = min(btns, key=lambda n: abs(n["cy"] - small["cy"])) if btns else None
-        if best:
-            log("small unit button at", best["cx"], best["cy"], "card cy", small["cy"])
-            tap(best["cx"], best["cy"])
-        time.sleep(2)
-        screencap("11-small-unit")
-        tap_text("قائمةالأجزاء")
-        time.sleep(2.5)
+        tap(small["cx"], small["cy"], wait=2.8)
+        time.sleep(1.5)
         ensure_app("small-parts")
+        screencap("11-small-unit")
+        scroll()
         screencap("12-small-parts")
-        scroll_to("تحذير")
+        scroll_to("الرقمزياماهو")
         screencap("13-small-parts-warning")
         scroll_top()
         if tap_text("تصديرPDFللوحدة", tries=2):

@@ -17,20 +17,34 @@ import com.nova.kupecut.model.UnitSpec
  */
 object UnitDrawing {
 
+    // على الشاشة (غامق): خطوط تركواز فاتح على كارت غامق — وفي الـPDF (فاتح): خطوط غامقة على ورقة بيضا.
     private const val BRAND = 0xFF0E4C55.toInt()
     private const val ACCENT = 0xFFDFF3EE.toInt()
     private const val INK_SOFT = 0xFF6B7C82.toInt()
     private const val LINE = 0xFFCBD9D7.toInt()
 
-    fun bitmap(ctx: Context, u: UnitSpec, settings: AppSettings, widthPx: Int, heightPx: Int): Bitmap {
+    private const val D_BRAND = 0xFF48C7BD.toInt()
+    private const val D_ACCENT = 0xFF1E2A3D.toInt()
+    private const val D_INK_SOFT = 0xFF7F8EA3.toInt()
+    private const val D_LINE = 0xFF3EB4AA.toInt()
+    private const val D_BG = 0xFF161F2E.toInt()
+
+    fun bitmap(
+        ctx: Context,
+        u: UnitSpec,
+        settings: AppSettings,
+        widthPx: Int,
+        heightPx: Int,
+        dark: Boolean = false
+    ): Bitmap {
         val bmp = Bitmap.createBitmap(widthPx.coerceAtLeast(1), heightPx.coerceAtLeast(1), Bitmap.Config.ARGB_8888)
         val c = Canvas(bmp)
-        c.drawColor(Color.WHITE)
-        draw(c, u, settings, widthPx.toFloat(), heightPx.toFloat())
+        c.drawColor(if (dark) D_BG else Color.WHITE)
+        draw(c, u, settings, widthPx.toFloat(), heightPx.toFloat(), dark)
         return bmp
     }
 
-    fun draw(c: Canvas, u: UnitSpec, settings: AppSettings, w: Float, h: Float) {
+    fun draw(c: Canvas, u: UnitSpec, settings: AppSettings, w: Float, h: Float, dark: Boolean = false) {
         if (u.width <= 0 || u.height <= 0) return
         val uw = u.width.toFloat()
         val uh = u.height.toFloat()
@@ -40,18 +54,22 @@ object UnitDrawing {
             isAntiAlias = true
             style = Paint.Style.STROKE
             strokeWidth = maxOf(2f, w * 0.006f)
-            color = BRAND
+            color = if (dark) D_BRAND else BRAND
         }
-        val fill = Paint().apply { isAntiAlias = true; style = Paint.Style.FILL; color = ACCENT }
+        val fill = Paint().apply {
+            isAntiAlias = true
+            style = Paint.Style.FILL
+            color = if (dark) D_ACCENT else ACCENT
+        }
         val thin = Paint().apply {
             isAntiAlias = true
             style = Paint.Style.STROKE
             strokeWidth = maxOf(1.4f, w * 0.004f)
-            color = LINE
+            color = if (dark) D_LINE else LINE
         }
         val text = Paint().apply {
             isAntiAlias = true
-            color = INK_SOFT
+            color = if (dark) D_INK_SOFT else INK_SOFT
             textSize = maxOf(11f, w * 0.045f)
             typeface = Typeface.DEFAULT
             textAlign = Paint.Align.CENTER

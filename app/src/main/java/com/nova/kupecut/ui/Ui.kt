@@ -8,9 +8,12 @@ import android.text.InputType
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.widget.doAfterTextChanged
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
@@ -47,8 +50,26 @@ fun fmtM(v: Double): String {
     return String.format(Locale.US, "%.3f", v)
 }
 
-/** الهوية البصرية: أخضر مزرق غامق + كروت بيضاء بحدود ناعمة وزوايا مدورة. */
+/**
+ * هوية KupeCut: كحلي #0B111B للخلفية، كروت #161F2E، تركواز #3EB4AA و#48C7BD للأرقام،
+ * وخط Cairo. كل الأرقام بتتكتب بأرقام متساوية العرض (tnum) عشان ما تهزش وهي بتتغير.
+ */
 object Ui {
+
+    fun bold(ctx: Context): Typeface =
+        ResourcesCompat.getFont(ctx, R.font.cairo_bold) ?: Typeface.DEFAULT_BOLD
+
+    fun semi(ctx: Context): Typeface =
+        ResourcesCompat.getFont(ctx, R.font.cairo_semibold) ?: Typeface.DEFAULT_BOLD
+
+    fun regular(ctx: Context): Typeface =
+        ResourcesCompat.getFont(ctx, R.font.cairo_regular) ?: Typeface.DEFAULT
+
+    /** أرقام متساوية العرض — عشان المقاسات ما تتزحلقش. */
+    fun tnum(tv: TextView): TextView {
+        tv.fontFeatureSettings = "tnum"
+        return tv
+    }
 
     fun rounded(ctx: Context, color: Int, radiusDp: Int): GradientDrawable =
         GradientDrawable().apply {
@@ -56,46 +77,72 @@ object Ui {
             cornerRadius = ctx.dp(radiusDp).toFloat()
         }
 
+    fun outline(ctx: Context, color: Int, radiusDp: Int, strokeDp: Int, stroke: Int): GradientDrawable =
+        GradientDrawable().apply {
+            setColor(color)
+            cornerRadius = ctx.dp(radiusDp).toFloat()
+            setStroke(ctx.dp(strokeDp), stroke)
+        }
+
+    /** كارت فاضي بحواف متقطعة — لحالة «لسه مفيش وحدات». */
+    fun dashed(ctx: Context, stroke: Int, radiusDp: Int): GradientDrawable =
+        GradientDrawable().apply {
+            setColor(Color.TRANSPARENT)
+            cornerRadius = ctx.dp(radiusDp).toFloat()
+            setStroke(ctx.dp(2), stroke, ctx.dp(6).toFloat(), ctx.dp(5).toFloat())
+        }
+
     fun heading(ctx: Context, text: String): TextView = TextView(ctx).apply {
         this.text = text
-        textSize = 24f
+        textSize = 22f
         setTextColor(ContextCompat.getColor(ctx, R.color.ink))
-        typeface = Typeface.DEFAULT_BOLD
-        setPadding(0, ctx.dp(4), 0, ctx.dp(4))
+        typeface = bold(ctx)
+        setPadding(0, ctx.dp(6), 0, ctx.dp(2))
     }
 
     fun section(ctx: Context, text: String): TextView = TextView(ctx).apply {
         this.text = text
-        textSize = 15f
+        textSize = 14f
         setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
-        typeface = Typeface.DEFAULT_BOLD
-        setPadding(0, ctx.dp(10), 0, ctx.dp(8))
+        typeface = semi(ctx)
+        letterSpacing = 0.02f
+        setPadding(0, ctx.dp(14), 0, ctx.dp(8))
     }
 
     fun sub(ctx: Context, text: String): TextView = TextView(ctx).apply {
         this.text = text
-        textSize = 15f
+        textSize = 14f
         setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
-        setPadding(0, 0, 0, ctx.dp(12))
+        typeface = regular(ctx)
+        setPadding(0, 0, 0, ctx.dp(10))
     }
 
     fun label(ctx: Context, text: String): TextView = TextView(ctx).apply {
         this.text = text
-        textSize = 14f
+        textSize = 13f
         setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
+        typeface = regular(ctx)
         setPadding(0, ctx.dp(8), 0, ctx.dp(4))
     }
 
     fun value(ctx: Context, text: String): TextView = TextView(ctx).apply {
         this.text = text
-        textSize = 19f
+        textSize = 18f
         setTextColor(ContextCompat.getColor(ctx, R.color.ink))
-        typeface = Typeface.DEFAULT_BOLD
+        typeface = bold(ctx)
+    }
+
+    /** عنوان كارت: 18sp عريض أبيض. */
+    fun cardTitle(ctx: Context, text: String): TextView = TextView(ctx).apply {
+        this.text = text
+        textSize = 18f
+        setTextColor(ContextCompat.getColor(ctx, R.color.ink))
+        typeface = bold(ctx)
     }
 
     fun card(ctx: Context, block: LinearLayout.() -> Unit): MaterialCardView {
         val card = MaterialCardView(ctx).apply {
-            radius = ctx.dp(18).toFloat()
+            radius = ctx.dp(20).toFloat()
             setCardBackgroundColor(ContextCompat.getColor(ctx, R.color.surface))
             strokeWidth = ctx.dp(1)
             strokeColor = ContextCompat.getColor(ctx, R.color.line)
@@ -114,12 +161,13 @@ object Ui {
         return card
     }
 
-    /** كارت غامق للهوية (زي الشريط الجانبي في الموقع) — للوحة التحكم. */
+    /** كارت غامق للهوية — للوحة التحكم. */
     fun hero(ctx: Context, title: String, subtitle: String): MaterialCardView {
         val card = MaterialCardView(ctx).apply {
             radius = ctx.dp(20).toFloat()
-            setCardBackgroundColor(ContextCompat.getColor(ctx, R.color.brand))
-            strokeWidth = 0
+            setCardBackgroundColor(ContextCompat.getColor(ctx, R.color.surface_alt))
+            strokeWidth = ctx.dp(1)
+            strokeColor = ContextCompat.getColor(ctx, R.color.line)
             cardElevation = 0f
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -133,13 +181,14 @@ object Ui {
         inner.addView(TextView(ctx).apply {
             text = title
             textSize = 22f
-            setTextColor(ContextCompat.getColor(ctx, R.color.white))
-            typeface = Typeface.DEFAULT_BOLD
+            setTextColor(ContextCompat.getColor(ctx, R.color.ink))
+            typeface = bold(ctx)
         })
         inner.addView(TextView(ctx).apply {
             text = subtitle
-            textSize = 14.5f
-            setTextColor(Color.parseColor("#CFE3E2"))
+            textSize = 14f
+            setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
+            typeface = regular(ctx)
             setPadding(0, ctx.dp(6), 0, 0)
         })
         card.addView(inner)
@@ -154,16 +203,18 @@ object Ui {
         }
         val kt = TextView(ctx).apply {
             text = k
-            textSize = 15f
+            textSize = 14f
             setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
+            typeface = regular(ctx)
             setPadding(0, 0, ctx.dp(10), 0)
         }
         val vt = TextView(ctx).apply {
             text = v
             textSize = 16f
             setTextColor(ContextCompat.getColor(ctx, R.color.ink))
-            typeface = Typeface.DEFAULT_BOLD
+            typeface = bold(ctx)
             gravity = Gravity.END
+            fontFeatureSettings = "tnum"
             // القيم اللاتينية/الأرقام بس بتتكتب LTR عشان متلزقش في العنوان
             textDirection = if (hasArabic(v)) View.TEXT_DIRECTION_RTL else View.TEXT_DIRECTION_LTR
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
@@ -173,25 +224,27 @@ object Ui {
         return row
     }
 
-    /** سطر إحصائية كبيرة: رقم فوقه عنوان. */
-    fun stat(ctx: Context, title: String, value: String, tint: Int = R.color.accent): LinearLayout {
+    /** مربع إحصائية: رقم كبير فوقه عنوان. */
+    fun stat(ctx: Context, title: String, value: String, tint: Int = R.color.brand_light): LinearLayout {
         val col = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(ctx.dp(12), ctx.dp(12), ctx.dp(12), ctx.dp(12))
-            background = rounded(ctx, ContextCompat.getColor(ctx, R.color.bg), 14)
+            setPadding(ctx.dp(12), ctx.dp(14), ctx.dp(12), ctx.dp(12))
+            background = rounded(ctx, ContextCompat.getColor(ctx, R.color.surface_alt), 14)
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         }
         col.addView(TextView(ctx).apply {
             text = value
             textSize = 22f
             setTextColor(ContextCompat.getColor(ctx, tint))
-            typeface = Typeface.DEFAULT_BOLD
+            typeface = bold(ctx)
+            fontFeatureSettings = "tnum"
         })
         col.addView(TextView(ctx).apply {
             text = title
-            textSize = 13.5f
+            textSize = 12f
             setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
-            setPadding(0, ctx.dp(2), 0, 0)
+            typeface = regular(ctx)
+            setPadding(0, ctx.dp(3), 0, 0)
         })
         return col
     }
@@ -199,7 +252,7 @@ object Ui {
     fun statRow(ctx: Context, vararg cells: View): LinearLayout {
         val row = LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
-            setPadding(0, ctx.dp(4), 0, ctx.dp(8))
+            setPadding(0, ctx.dp(4), 0, ctx.dp(10))
         }
         cells.forEachIndexed { i, v ->
             if (i > 0) {
@@ -212,19 +265,33 @@ object Ui {
         return row
     }
 
-    fun pill(ctx: Context, text: String, color: Int = R.color.accent_soft, textColor: Int = R.color.brand): TextView =
-        TextView(ctx).apply {
-            this.text = text
-            textSize = 13f
-            setTextColor(ContextCompat.getColor(ctx, textColor))
-            typeface = Typeface.DEFAULT_BOLD
-            setPadding(ctx.dp(10), ctx.dp(5), ctx.dp(10), ctx.dp(5))
-            background = rounded(ctx, ContextCompat.getColor(ctx, color), 20)
-            layoutParams = LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
-            ).apply { topMargin = ctx.dp(2); bottomMargin = ctx.dp(2) }
-        }
+    fun pill(
+        ctx: Context,
+        text: String,
+        color: Int = R.color.surface_alt,
+        textColor: Int = R.color.brand_light
+    ): TextView = TextView(ctx).apply {
+        this.text = text
+        textSize = 12f
+        setTextColor(ContextCompat.getColor(ctx, textColor))
+        typeface = semi(ctx)
+        setPadding(ctx.dp(10), ctx.dp(5), ctx.dp(10), ctx.dp(5))
+        background = rounded(ctx, ContextCompat.getColor(ctx, color), 20)
+        layoutParams = LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        ).apply { topMargin = ctx.dp(2); bottomMargin = ctx.dp(2) }
+    }
+
+    /** شارة تحذير عنبرية: أيقونة + نص، مش لون لوحده. */
+    fun badgeWarn(ctx: Context, text: String): TextView = TextView(ctx).apply {
+        this.text = "⚠ $text"
+        textSize = 12f
+        setTextColor(ContextCompat.getColor(ctx, R.color.on_brand))
+        typeface = semi(ctx)
+        setPadding(ctx.dp(10), ctx.dp(4), ctx.dp(10), ctx.dp(4))
+        background = rounded(ctx, ContextCompat.getColor(ctx, R.color.warn), 20)
+    }
 
     fun field(
         ctx: Context,
@@ -242,17 +309,20 @@ object Ui {
         }
         wrap.addView(TextView(ctx).apply {
             text = label
-            textSize = 13.5f
+            textSize = 13f
             setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
-            setPadding(ctx.dp(2), 0, ctx.dp(2), ctx.dp(4))
+            typeface = regular(ctx)
+            setPadding(ctx.dp(2), 0, ctx.dp(2), ctx.dp(6))
         })
         val box = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
-            background = GradientDrawable().apply {
-                setColor(ContextCompat.getColor(ctx, R.color.surface))
-                cornerRadius = ctx.dp(12).toFloat()
-                setStroke(ctx.dp(1), ContextCompat.getColor(ctx, R.color.line))
-            }
+            background = outline(
+                ctx,
+                ContextCompat.getColor(ctx, R.color.surface_alt),
+                12,
+                1,
+                ContextCompat.getColor(ctx, R.color.line)
+            )
             setPadding(ctx.dp(12), ctx.dp(4), ctx.dp(12), ctx.dp(4))
         }
         val et = android.widget.EditText(ctx).apply {
@@ -262,6 +332,8 @@ object Ui {
             gravity = Gravity.END or Gravity.CENTER_VERTICAL
             textSize = 18f
             setTextColor(ContextCompat.getColor(ctx, R.color.ink))
+            typeface = bold(ctx)
+            fontFeatureSettings = "tnum"
             setBackgroundColor(Color.TRANSPARENT)
             inputType = if (numeric) InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL else InputType.TYPE_CLASS_TEXT
             setPadding(0, ctx.dp(8), 0, ctx.dp(8))
@@ -281,7 +353,7 @@ object Ui {
         onPick: (String) -> Unit
     ): LinearLayout {
         val wrap = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
-        if (label.isNotBlank()) wrap.addView(label(ctx, label))
+        if (label.isNotBlank()) wrap.addView(this.label(ctx, label))
         val group = ChipGroup(ctx).apply {
             isSingleSelection = true
             isSelectionRequired = false
@@ -296,7 +368,24 @@ object Ui {
                 isCheckable = true
                 isChecked = key == selected
                 tag = key
-                textSize = 15f
+                textSize = 14f
+                typeface = semi(ctx)
+                setTextColor(ContextCompat.getColor(ctx, R.color.ink))
+                chipBackgroundColor = android.content.res.ColorStateList.valueOf(
+                    ContextCompat.getColor(ctx, if (key == selected) R.color.brand else R.color.surface_alt)
+                )
+                setTextColor(android.content.res.ColorStateList(
+                    arrayOf(
+                        intArrayOf(android.R.attr.state_checked),
+                        intArrayOf()
+                    ),
+                    intArrayOf(
+                        ContextCompat.getColor(ctx, R.color.on_brand),
+                        ContextCompat.getColor(ctx, R.color.ink)
+                    )
+                ))
+                isCheckedIconVisible = false
+                minHeight = ctx.dp(44)
             }
             chip.setOnClickListener { onPick(key) }
             group.addView(chip)
@@ -308,16 +397,21 @@ object Ui {
     fun button(ctx: Context, text: String, primary: Boolean = true, onClick: () -> Unit): MaterialButton =
         MaterialButton(ctx).apply {
             this.text = text
-            textSize = 17f
+            textSize = 16f
             minHeight = ctx.dp(52)
             cornerRadius = ctx.dp(14)
             isAllCaps = false
+            typeface = semi(ctx)
             if (primary) {
-                setBackgroundColor(ContextCompat.getColor(ctx, R.color.accent))
-                setTextColor(ContextCompat.getColor(ctx, R.color.white))
+                setBackgroundColor(ContextCompat.getColor(ctx, R.color.brand))
+                setTextColor(ContextCompat.getColor(ctx, R.color.on_brand))
             } else {
-                setBackgroundColor(ContextCompat.getColor(ctx, R.color.brand_soft))
-                setTextColor(ContextCompat.getColor(ctx, R.color.brand))
+                setBackgroundColor(ContextCompat.getColor(ctx, R.color.surface_alt))
+                setTextColor(ContextCompat.getColor(ctx, R.color.brand_light))
+                strokeWidth = ctx.dp(1)
+                strokeColor = android.content.res.ColorStateList.valueOf(
+                    ContextCompat.getColor(ctx, R.color.line)
+                )
             }
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -326,19 +420,52 @@ object Ui {
             setOnClickListener { onClick() }
         }
 
+    /** مربع أيقونة 48×48dp بحواف 12dp — قلم التعديل أو سلة الحذف. */
+    fun iconButton(
+        ctx: Context,
+        icon: Int,
+        tint: Int,
+        bg: Int,
+        border: Int? = null,
+        onClick: () -> Unit
+    ): FrameLayout {
+        val size = ctx.dp(48)
+        val box = FrameLayout(ctx)
+        box.layoutParams = LinearLayout.LayoutParams(size, size).apply { marginStart = ctx.dp(8) }
+        box.background = if (border == null) {
+            rounded(ctx, ContextCompat.getColor(ctx, bg), 12)
+        } else {
+            outline(ctx, ContextCompat.getColor(ctx, bg), 12, 1, ContextCompat.getColor(ctx, border))
+        }
+        box.isClickable = true
+        box.addView(ImageView(ctx).apply {
+            setImageResource(icon)
+            setColorFilter(ContextCompat.getColor(ctx, tint))
+            layoutParams = FrameLayout.LayoutParams(ctx.dp(22), ctx.dp(22), Gravity.CENTER)
+        })
+        box.setOnClickListener { onClick() }
+        return box
+    }
+
     fun tableRow(ctx: Context, cells: List<String>, weights: FloatArray, header: Boolean): LinearLayout {
         val row = LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
             setPadding(ctx.dp(6), ctx.dp(8), ctx.dp(6), ctx.dp(8))
-            if (header) background = rounded(ctx, ContextCompat.getColor(ctx, R.color.brand_soft), 10)
+            if (header) background = rounded(ctx, ContextCompat.getColor(ctx, R.color.surface_alt), 10)
         }
         cells.forEachIndexed { i, c ->
             val tv = TextView(ctx).apply {
                 text = c
-                textSize = if (header) 14f else 15f
-                setTextColor(ContextCompat.getColor(ctx, if (header) R.color.brand else R.color.ink))
-                if (header) typeface = Typeface.DEFAULT_BOLD
+                textSize = if (header) 13f else 15f
+                setTextColor(
+                    ContextCompat.getColor(
+                        ctx,
+                        if (header) R.color.brand_light else R.color.ink
+                    )
+                )
+                typeface = if (header) semi(ctx) else regular(ctx)
                 gravity = Gravity.CENTER
+                fontFeatureSettings = "tnum"
                 layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, weights[i])
             }
             row.addView(tv)
@@ -349,15 +476,16 @@ object Ui {
     fun divider(ctx: Context): View = View(ctx).apply {
         setBackgroundColor(ContextCompat.getColor(ctx, R.color.line))
         layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ctx.dp(1)).apply {
-            topMargin = ctx.dp(6); bottomMargin = ctx.dp(6)
+            topMargin = ctx.dp(8); bottomMargin = ctx.dp(8)
         }
     }
 
     fun warn(ctx: Context, text: String): TextView = TextView(ctx).apply {
-        this.text = text
-        textSize = 14f
+        this.text = "⚠ $text"
+        textSize = 13f
         setTextColor(ContextCompat.getColor(ctx, R.color.warn))
-        setPadding(ctx.dp(8), ctx.dp(2), 0, ctx.dp(6))
+        typeface = regular(ctx)
+        setPadding(ctx.dp(2), ctx.dp(2), ctx.dp(2), ctx.dp(6))
     }
 
     fun space(ctx: Context, h: Int): View = View(ctx).apply {
