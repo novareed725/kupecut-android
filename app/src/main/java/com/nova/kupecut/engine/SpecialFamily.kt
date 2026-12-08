@@ -31,7 +31,8 @@ object SpecialFamily {
 
     /** جنب لطش: لوح واحد بعرض الوحدة وارتفاعها، قطعتين. */
     private fun sideFlush(u: UnitSpec, c: ExtendedCtx): List<Part> =
-        listOf(c.p("جنب لطش", u.width, u.height, 2, c.sideFlushCode))
+        // §١٤: جنب لطش بدون شريط
+        listOf(c.p("جنب لطش", u.width, u.height, 2, ""))
 
     /** وحدة زجاج من الجنب: قاعدتين وجنبين ورفوف وضلفتين. */
     private fun glassSide(u: UnitSpec, c: ExtendedCtx): List<Part> {
@@ -40,11 +41,12 @@ object SpecialFamily {
         val d = u.depth
         val n = u.doorCount
         val out = mutableListOf<Part>()
-        out += c.p("قاعدة", d, w, 2, c.baseCode)
-        out += c.p("جنب ١", d, h - c.t2, 1, c.sidesCode)
-        out += c.p("جنب ٢", w - c.ct, h - c.t2, 1, c.sidesCode)
-        out += c.p("رف", d - c.sdd, w - c.ct, 2, c.shelfCode)
-        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - c.upperHandle - c.udd, n, c.doorCode)
+        // §١٤: القاعدة O · الجنبين II · الرف والضلفة بدون شريط
+        out += c.p("قاعدة", d, w, 2, "O")
+        out += c.p("جنب ١", d, h - c.t2, 1, "II")
+        out += c.p("جنب ٢", w - c.ct, h - c.t2, 1, "II")
+        out += c.p("رف", d - c.sdd, w - c.ct, 2, "")
+        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - c.upperHandle - c.udd, n, "")
         return out
     }
 
@@ -55,14 +57,15 @@ object SpecialFamily {
         val d = u.depth
         val n = u.doorCount
         val out = mutableListOf<Part>()
-        out += c.p("قاعدة", d - c.bd, w - c.t2, 1, c.baseCode)
-        out += c.p("جنب ١", d - c.bd, h - c.t2, 1, c.sidesCode)
-        out += c.p("جنب ٢", d - c.bd, h - c.t2, 1, c.sidesCode)
-        out += c.p("برنيطة", d, w - c.overlap, 1, c.baseCode)
-        out += c.p("رف", d - SHOE_SHELF_DEPTH, w - c.t2, 2, c.shelfCode)
-        out += c.p("جالسة", c.mw, w - c.t2, 1, c.shoeRailCode)
+        // §١٤: قاعدة IIM · جنب ١ UM-يمين · جنب ٢ UM-شمال · برنيطة OM · رف I · جالسة I
+        out += c.p("قاعدة", d - c.bd, w - c.t2, 1, "IIM")
+        out += c.p("جنب ١", d - c.bd, h - c.t2, 1, c.sideRightCode)
+        out += c.p("جنب ٢", d - c.bd, h - c.t2, 1, c.sideLeftCode)
+        out += c.p("برنيطة", d, w - c.overlap, 1, "OM")
+        out += c.p("رف", d - SHOE_SHELF_DEPTH, w - c.t2, 2, "I")
+        out += c.p("جالسة", c.mw, w - c.t2, 1, "I")
         out += c.p("ظهر", w - c.bd, h - SHOE_BACK_DROP, 1, "", c.thin)
-        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - SHOE_DOOR_DROP, n, c.doorCode)
+        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - SHOE_DOOR_DROP, n, "")
         return out
     }
 
@@ -73,13 +76,14 @@ object SpecialFamily {
         val d = u.depth
         val n = u.doorCount
         val out = mutableListOf<Part>()
-        out += c.p("قاعدة", d - c.bd, w - 2 * c.overlap, 1, c.baseCode)
-        out += c.p("جنب ١", d - c.bd, h - c.t2, 1, c.sidesCode)
-        out += c.p("جنب ٢", d - c.bd, h - c.t2, 1, c.sidesCode)
-        out += c.p("برنيطة", d, w - 2 * c.overlap, 1, c.baseCode)
+        // §١٤: قاعدة OM · الجنبين IIM · برنيطة OM · قاطوع عمودي I · ظهر وضلفة بدون شريط
+        out += c.p("قاعدة", d - c.bd, w - 2 * c.overlap, 1, "OM")
+        out += c.p("جنب ١", d - c.bd, h - c.t2, 1, "IIM")
+        out += c.p("جنب ٢", d - c.bd, h - c.t2, 1, "IIM")
+        out += c.p("برنيطة", d, w - 2 * c.overlap, 1, "OM")
         out += c.p("قاطوع عمودي", d - c.bd, h - c.t2, 1, c.partitionCode)
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
-        if (n > 0) out += c.p("ضلفة", w / n - 2 * c.overlap, h - TV_DOOR_DROP, n, c.doorCode)
+        if (n > 0) out += c.p("ضلفة", w / n - 2 * c.overlap, h - TV_DOOR_DROP, n, "")
         return out
     }
 
@@ -90,14 +94,15 @@ object SpecialFamily {
         val d = u.depth
         val n = u.doorCount
         val out = mutableListOf<Part>()
-        out += c.p("قاعدة", d - c.bd, w - 2 * c.overlap, 1, c.baseCode)
-        out += c.p("جنب", d - c.bd, h - c.t2, 4, c.sidesCode)
-        out += c.p("برنيطة", d, w - 2 * c.overlap, 1, c.baseCode)
-        out += c.p("عرض درج", h - TV_DRAWER_HEIGHT_DROP, w / 3 - TV_DRAWER_WIDTH_DIV, 6, c.drawerWidthCode)
-        out += c.p("عمق درج", h - TV_DRAWER_HEIGHT_DROP, d - TV_DRAWER_DEPTH_DROP, 6, c.drawerDepthCode)
+        // §١٤: قاعدة O · جنب II · برنيطة O · عرض/عمق درج IIM · ظهر وقاع درج وضلفة بدون شريط
+        out += c.p("قاعدة", d - c.bd, w - 2 * c.overlap, 1, "O")
+        out += c.p("جنب", d - c.bd, h - c.t2, 4, "II")
+        out += c.p("برنيطة", d, w - 2 * c.overlap, 1, "O")
+        out += c.p("عرض درج", h - TV_DRAWER_HEIGHT_DROP, w / 3 - TV_DRAWER_WIDTH_DIV, 6, "IIM")
+        out += c.p("عمق درج", h - TV_DRAWER_HEIGHT_DROP, d - TV_DRAWER_DEPTH_DROP, 6, "IIM")
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         out += c.p("قاع درج", w / 3 - TV_BOTTOM_WIDTH_DIV, d - TV_BOTTOM_DEPTH_DROP, 3, "", c.thin)
-        if (n > 0) out += c.p("ضلفة", w / n - 2 * c.overlap, h - TV_DOOR_DROP, n, c.doorCode)
+        if (n > 0) out += c.p("ضلفة", w / n - 2 * c.overlap, h - TV_DOOR_DROP, n, "")
         out += c.p("قاطوع عمودي", d - c.bd, h - c.t2, 2, c.partitionCode)
         return out
     }

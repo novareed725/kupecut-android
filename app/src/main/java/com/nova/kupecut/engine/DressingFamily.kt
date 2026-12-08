@@ -85,12 +85,13 @@ object DressingFamily {
         val d = u.depth
         val out = mutableListOf<Part>()
         val half = if (two) w / 2 else w
-        out += c.p("قاعدة سفلية", d - c.bd, w - 2 * c.overlap, 1, c.baseCode)
+        // §١٤: في الأدراج الافقية القاعدة السفلية والعلوية OM
+        out += c.p("قاعدة سفلية", d - c.bd, w - 2 * c.overlap, 1, "OM")
         // جوانب الأدراج الافقية (متحقق ٧:١٣): (D − ٢) × (H − ٣٫٦)
         out += c.p("جانب أيمن", d - c.bd, h - c.t2, 1, c.sideRightCode)
         out += c.p("جانب أيسر", d - c.bd, h - c.t2, 1, c.sideLeftCode)
         if (two) out += c.p("فاصل", d - c.bd, h - c.t2, 1, c.dividerCode)
-        out += c.p("قاعدة / برنيطة علوية", d, w - 2 * c.overlap, 1, c.baseCode)
+        out += c.p("قاعدة / برنيطة علوية", d, w - 2 * c.overlap, 1, "OM")
         out += c.p("عرض الدرج", h - HORIZONTAL_SIDE,
             if (two) w / 2 - HORIZONTAL_HALF_LEN else w - HORIZONTAL_SIDE_LEN,
             if (two) 4 else 2, c.drawerWidthCode)
@@ -108,8 +109,9 @@ object DressingFamily {
         val h = u.height
         val d = u.depth
         val out = mutableListOf<Part>()
-        out += c.p("وش وظهر", w - c.t2, h - c.overlap, 2, c.doorCode)
-        out += c.p("جوانب", d, h - c.overlap, 2, c.sidesCode)
+        // §١٤: وش وظهر OM · جوانب OM · شرائح II
+        out += c.p("وش وظهر", w - c.t2, h - c.overlap, 2, "OM")
+        out += c.p("جوانب", d, h - c.overlap, 2, "OM")
         out += c.p("شرائح", d - c.t2, h - c.overlap, 2, c.slatsCode)
         return out
     }

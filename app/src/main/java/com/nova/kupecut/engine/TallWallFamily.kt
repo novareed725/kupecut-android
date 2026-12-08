@@ -129,7 +129,7 @@ object WallFamily {
         return out
     }
 
-    /** وحدة صواني علوية. */
+    /** وحدة صواني علوية — كل قطعها بأسماء عربي وبدون شريط حافة (§١٤). */
     private fun tray(u: UnitSpec, c: ExtendedCtx): List<Part> {
         val w = u.width
         val h = u.height
@@ -137,14 +137,14 @@ object WallFamily {
         val n = u.doorCount
         val r = u.shelfCount
         val out = mutableListOf<Part>()
-        out += c.p("قاعدة", d, w - c.t2, 1, c.wallBaseCode)
-        out += c.p("برنيطة", d, w - c.t2, 1, c.wallBaseCode)
-        out += c.p("جانب أيمن", d, h, 1, c.wallSidesCode)
-        out += c.p("جانب أيسر", d, h, 1, c.wallSidesCode)
+        out += c.p("قاعدة", d, w - c.t2, 1, "")
+        out += c.p("برنيطة", d, w - c.t2, 1, "")
+        out += c.p("جانب أيمن", d, h, 1, "")
+        out += c.p("جانب أيسر", d, h, 1, "")
         // رف الصواني طوله بيتبع الارتفاع مش العرض (متحقق ٧:١٣: ٥٥ × ٧٦٫٤ عند ١٠٠×٨٠×٦٠)
-        if (r > 0) out += c.p("رف", d - c.sdd, h - c.t2, r, c.shelfCode)
+        if (r > 0) out += c.p("رف", d - c.sdd, h - c.t2, r, "")
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
-        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - c.upperHandle - c.udd, n, c.doorCode)
+        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - c.upperHandle - c.udd, n, "")
         return out
     }
 }
