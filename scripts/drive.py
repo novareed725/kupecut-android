@@ -83,12 +83,16 @@ def find_text(needles, cls=None):
     return None
 
 
-def scroll_to(needles, cls=None, max_scrolls=6):
+def scroll_to(needles, cls=None, max_scrolls=10):
     for i in range(max_scrolls + 1):
         n = find_text(needles, cls)
-        if n and 120 < n["cy"] < 1420:
+        if n and 130 < n["cy"] < 1400:
             return n
-        scroll()
+        if n and n["cy"] <= 130:
+            adb("shell", "input", "swipe", "540", "700", "540", "1500", "300")
+            time.sleep(1.0)
+        else:
+            scroll()
     return find_text(needles, cls)
 
 
@@ -177,80 +181,55 @@ def scroll():
 def main():
     adb("shell", "pm", "clear", APP)
     time.sleep(1)
-    adb("shell", "am", "start", "-n", ACT)
-    time.sleep(7)
+    adb("shell", "am", "start", "-n", ACT, "--ez", "seed", "true")
+    time.sleep(8)
     ensure_app("start")
     save_nodes("01-dashboard", nodes(dump()))
     screencap("01-dashboard")
 
-    tap_text("مشروعجديد")
-    time.sleep(2)
-    ensure_app("project-form")
-    save_nodes("02-project-form", nodes(dump()))
-    set_edit(0, "Kitchen")
-    set_edit(1, "Ahmed")
-    screencap("02-project-form")
-
-    tap_text("إنشاءالمشروع")
+    tap_text("افتحالمشروع")
     time.sleep(2.5)
     ensure_app("project")
     save_nodes("03-project", nodes(dump()))
     screencap("03-project")
-
-    tap_text("إنشاءوحدةجديدة")
-    time.sleep(2.5)
-    ensure_app("unit-form")
-    save_nodes("04-unit-form", nodes(dump()))
-    screencap("04-unit-form")
-
-    set_edit(1, "100", "width")
-    set_edit(2, "80", "height")
-    set_edit(3, "60", "depth")
-    set_edit(4, "2", "shelves")
-    set_edit(5, "2", "doors")
-    screencap("05-unit-form-filled")
-
-    tap_text("إضافةالوحدة")
-    time.sleep(3)
-    ensure_app("project-with-unit")
-    save_nodes("06-project-with-unit", nodes(dump()))
-    screencap("06-project-with-unit")
+    scroll()
+    screencap("03b-project-units")
 
     tap_text("قائمةالأجزاء")
     time.sleep(2.5)
     ensure_app("unit-parts")
-    save_nodes("07-unit-parts", nodes(dump()))
-    screencap("07-unit-parts")
+    save_nodes("04-unit-parts", nodes(dump()))
+    screencap("04-unit-parts")
     scroll()
-    screencap("08-unit-parts-scrolled")
+    screencap("05-unit-parts-scrolled")
 
     tap_text("تصديرPDFللوحدة")
-    time.sleep(3)
+    time.sleep(3.5)
     ensure_app("pdf")
-    save_nodes("08b-pdf-preview", nodes(dump()))
-    screencap("08b-pdf-preview")
+    save_nodes("06-pdf-preview", nodes(dump()))
+    screencap("06-pdf-preview")
     adb("shell", "input", "keyevent", "4")
     time.sleep(1.5)
 
     tap_text("إعداداتالتقطيع")
     time.sleep(2)
     ensure_app("settings")
-    save_nodes("09-settings", nodes(dump()))
-    screencap("09-settings")
+    save_nodes("07-settings", nodes(dump()))
+    screencap("07-settings")
     scroll()
-    screencap("10-settings-scrolled")
+    screencap("08-settings-scrolled")
 
     tap_text("المشاريع")
     time.sleep(2)
     ensure_app("projects")
-    save_nodes("11-projects", nodes(dump()))
-    screencap("11-projects")
+    save_nodes("09-projects", nodes(dump()))
+    screencap("09-projects")
 
     tap_text("لوحةالتحكم")
     time.sleep(2)
     ensure_app("dashboard2")
-    save_nodes("12-dashboard-filled", nodes(dump()))
-    screencap("12-dashboard-filled")
+    save_nodes("10-dashboard-filled", nodes(dump()))
+    screencap("10-dashboard-filled")
 
     with open(os.path.join(OUT, "logcat.txt"), "w") as f:
         f.write(adb("logcat", "-d", "-b", "crash", "-b", "main", "-t", "3000"))

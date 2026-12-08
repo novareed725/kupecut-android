@@ -1,5 +1,6 @@
 package com.nova.kupecut.ui
 
+import android.content.pm.ApplicationInfo
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
@@ -7,6 +8,11 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.nova.kupecut.R
+import com.nova.kupecut.data.Data
+import com.nova.kupecut.data.Prefs
+import com.nova.kupecut.data.ProjectStatus
+import com.nova.kupecut.engine.UnitTypes
+import com.nova.kupecut.model.UnitSpec
 
 class MainActivity : AppCompatActivity() {
 
@@ -27,8 +33,25 @@ class MainActivity : AppCompatActivity() {
             true
         }
         if (savedInstanceState == null) {
+            if (intent.getBooleanExtra("seed", false)) seedDemo()
             nav.selectedItemId = R.id.nav_dashboard
         }
+    }
+
+    /**
+     * بيانات تجريبية للتصوير والاختبار بس — بتشتغل في نسخة الـdebug فقط.
+     */
+    private fun seedDemo() {
+        val debuggable = (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
+        if (!debuggable) return
+        Data.ensure(this)
+        val p = Data.newProject("مطبخ تجريبي", "عميل تجريبي", "بيانات تجريبية للتصوير")
+        p.status = ProjectStatus.CUTTING
+        p.units.add(UnitSpec(type = UnitTypes.GROUND, width = 100.0, height = 80.0, depth = 60.0, shelfCount = 2, doorCount = 2))
+        p.units.add(UnitSpec(type = UnitTypes.WALL_FIXED, width = 70.0, height = 70.0, depth = 35.0, shelfCount = 1, doorCount = 2, fixedPart = 30.0))
+        p.units.add(UnitSpec(type = UnitTypes.DRAWERS, width = 100.0, height = 80.0, depth = 60.0, drawerCount = 3, drawerHeight = 20.0))
+        Data.save(this)
+        Prefs.setLastProjectId(this, p.id)
     }
 
     fun showRoot(f: Fragment) {
