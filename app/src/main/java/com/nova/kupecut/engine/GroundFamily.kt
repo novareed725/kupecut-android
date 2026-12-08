@@ -259,7 +259,7 @@ object GroundFamily {
         out += c.p("قاعدة", d, if (c.baseFull) w else w - c.t2, 1, c.baseCode)
         out += c.p("مرايا أمامية (عارضة)", c.mw, w - c.t2, 1, c.frontMirrorCode)
         // «م جانبية» بتاخد مراية أمامية تانية، و«م سفلية» بتاخد مراية خلفية (جدول §٩)
-        if (side) out += c.p("مراية أمامية", c.mw, w - c.t2, 1, "IIM")
+        if (side) out += c.p("مراية أمامية", c.mw, w - c.t2, 1, if (u.type == "one_small_16_two_large_side") "IIM" else "II")
         else out += c.p("مرايا خلفية (عارضة)", c.mw, w - c.t2, 1, c.backMirrorCode, c.thin)
         out += c.p("جانب أيمن", d, h, 1, c.sidesCode)
         out += c.p("جانب أيسر", d, h, 1, c.sidesCode)
