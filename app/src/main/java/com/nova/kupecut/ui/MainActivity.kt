@@ -77,7 +77,11 @@ class MainActivity : AppCompatActivity() {
                     doorCount = if (UnitTypes.hasDoors(key)) 2 else (c?.second ?: 0),
                     drawerCount = if (UnitTypes.hasDrawers(key)) 3 else (c?.third ?: 0),
                     fixedPart = 30.0,
-                    drawerHeight = if (key.startsWith("dressing")) 20.0 else 15.0
+                    drawerHeight = if (key.startsWith("dressing")) 20.0 else 15.0,
+                    ovenHeight = 55.0,
+                    microwaveHeight = 35.0,
+                    ventHeight = 75.0,
+                    flipHeight = 30.0
                 )
             )
         }

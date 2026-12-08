@@ -16,6 +16,11 @@ data class UnitSpec(
     var fixedPart: Double = 0.0,
     var drawerCount: Int = 0,
     var drawerHeight: Double = 0.0,
+    /** ارتفاعات الأجهزة (§١٧) وارتفاع القلاب (§١٨) — افتراضي صفر زي الموقع. */
+    var ovenHeight: Double = 0.0,
+    var microwaveHeight: Double = 0.0,
+    var ventHeight: Double = 0.0,
+    var flipHeight: Double = 0.0,
     var doorType: String = "hinged",
     /**
      * حوض بين المرايات العلوية — بيظهر في الرسم بس، ومش بيدخل في حساب القطع.

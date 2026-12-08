@@ -71,6 +71,22 @@ class UnitFormFragment : BaseFragment() {
                 any = true
                 addView(Ui.field(ctx, "ارتفاع الدرج (سم)", fmt(draft.drawerHeight)) { v -> draft.drawerHeight = v.toDoubleOrNull() ?: 0.0 })
             }
+            if (UnitTypes.hasOven(draft.type)) {
+                any = true
+                addView(Ui.field(ctx, "ارتفاع الفرن (سم)", fmt(draft.ovenHeight)) { v -> draft.ovenHeight = v.toDoubleOrNull() ?: 0.0 })
+            }
+            if (UnitTypes.hasMicrowave(draft.type)) {
+                any = true
+                addView(Ui.field(ctx, "ارتفاع الميكروويف (سم)", fmt(draft.microwaveHeight)) { v -> draft.microwaveHeight = v.toDoubleOrNull() ?: 0.0 })
+            }
+            if (UnitTypes.hasVent(draft.type)) {
+                any = true
+                addView(Ui.field(ctx, "ارتفاع الشفاط (سم)", fmt(draft.ventHeight)) { v -> draft.ventHeight = v.toDoubleOrNull() ?: 0.0 })
+            }
+            if (UnitTypes.hasFlipHeight(draft.type)) {
+                any = true
+                addView(Ui.field(ctx, "ارتفاع القلاب (سم)", fmt(draft.flipHeight)) { v -> draft.flipHeight = v.toDoubleOrNull() ?: 0.0 })
+            }
             if (UnitTypes.hasDoorTypeChoice(draft.type)) {
                 any = true
                 addView(Ui.chips(ctx, "نوع الضلفة", AppSettings.doorTypeOptions(), draft.doorType) { key ->

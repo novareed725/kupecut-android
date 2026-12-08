@@ -36,6 +36,10 @@ object ProjectStore {
                             fixedPart = u.optDouble("fixedPart", 0.0),
                             drawerCount = u.optInt("drawerCount", 0),
                             drawerHeight = u.optDouble("drawerHeight", 0.0),
+                            ovenHeight = u.optDouble("ovenHeight", 0.0),
+                            microwaveHeight = u.optDouble("microwaveHeight", 0.0),
+                            ventHeight = u.optDouble("ventHeight", 0.0),
+                            flipHeight = u.optDouble("flipHeight", 0.0),
                             doorType = u.optString("doorType", "hinged"),
                             hasSink = u.optBoolean("hasSink", false),
                             cutMarks = readMarks(u.optJSONObject("cutMarks"))
@@ -94,6 +98,10 @@ object ProjectStore {
                 uo.put("fixedPart", u.fixedPart)
                 uo.put("drawerCount", u.drawerCount)
                 uo.put("drawerHeight", u.drawerHeight)
+                uo.put("ovenHeight", u.ovenHeight)
+                uo.put("microwaveHeight", u.microwaveHeight)
+                uo.put("ventHeight", u.ventHeight)
+                uo.put("flipHeight", u.flipHeight)
                 uo.put("doorType", u.doorType)
                 uo.put("hasSink", u.hasSink)
                 val marks = JSONObject()

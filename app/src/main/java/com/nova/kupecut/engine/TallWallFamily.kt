@@ -10,6 +10,21 @@ object TallFamily {
     const val TALL_DOOR_GAP = 0.5
     /** قاطوع: D − ٢٫٥. */
     private const val PARTITION_DEPTH = 2.5
+    /** §١٧.٦: رف الميكروويف D − ٢٫٥ والضلفة H − الميكرو − ٥٫٣. */
+    private const val MICROWAVE_SHELF_DEPTH = 2.5
+    private const val MICROWAVE_DOOR_DROP = 5.3
+    /** §١٨: القلاب ناقص ٣٫٥، الضلفة السفلية H − قلاب − ٤، والقاطع الأفقي بعمق D − ٢٫٤، والزجاج H/2 − ٠٫٥. */
+    private const val FLIP_DOOR_DROP = 3.5
+    private const val FLIP_BOTTOM_DROP = 4.0
+    private const val FLIP_GLASS_DROP = 0.5
+    /** §١٧: رف جهاز بعمق D − ٢٫٤، الشفاط ناقص ٠٫٢، والضلفة العلوية H − ٦ − فرن − ميكرو، والسفلية −٤٫٥ − شفاط. */
+    private const val APPLIANCE_SHELF_DEPTH = 2.4
+    private const val APPLIANCE_VENT_DROP = 0.2
+    private const val APPLIANCE_TOP_DROP = 6.0
+    private const val APPLIANCE_BOTTOM_DROP = 4.5
+    private const val APPLIANCE_FACE_DROP = 4.0
+    private const val DRAWER_BOX_LEN_CLEARANCE = 8.4
+    private const val DRAWER_BOX_BOTTOM_W = 6.4
     /** §١٦.٤: رف وسط بعمق D − ٢٫٤، درج بطول W − ٩٫٨ وعمق D − ٨، قاع (W − ٨٫٢) × (D − ١٠)، وضلفة علوية H − ٣٫٨. */
     private const val INTERMEDIATE_SHELF_DEPTH = 2.4
     private const val DRAWER_LEN_CLEARANCE = 9.8
@@ -22,6 +37,9 @@ object TallFamily {
 
     fun parts(u: UnitSpec, c: ExtendedCtx): List<Part> = when (u.type) {
         "tall_drawers_side_doors_top" -> drawersSideDoorsTop(u, c)
+        "tall_doors_appliances" -> appliances(u, c)
+        "tall_drawers_side_appliances_doors" -> appliancesDrawers(u, c, side = true)
+        "tall_drawers_bottom_appliances_doors_top" -> appliancesDrawers(u, c, side = false)
         "tall_simple_doors" -> simpleDoors(u, c)
         "tall_wooden_base" -> woodenBase(u, c)
         else -> emptyList()
@@ -52,6 +70,61 @@ object TallFamily {
         out += c.p("قاع درج", w - DRAWER_BOTTOM_W, d - DRAWER_BOTTOM_D, dc, "", c.thin)
         out += c.p("وش الدرج", w - c.dwd, DRAWER_FACE_H, dc, c.doorCode)
         if (n > 0) out += c.p("ضلفة علوية", w / n - c.dwd, h - TOP_DOOR_DROP, n, c.doorCode)
+        return out
+    }
+
+    /**
+     * دولاب ضلف + أجهزة (§١٧.١): رفوف الأجهزة ٣ دايمًا، والشفاط قطعة بعرضه،
+     * والضلفة السفلية = −٤٫٥ − الشفاط (سالب دايمًا — سلوك الموقع §١٧.٧).
+     */
+    private fun appliances(u: UnitSpec, c: ExtendedCtx): List<Part> {
+        val w = u.width
+        val h = u.height
+        val d = u.depth
+        val n = u.doorCount
+        val out = mutableListOf<Part>()
+        out += c.p("قاعدة", d, w - c.t2, 1, "IIM")
+        out += c.p("سقف", d, w - c.t2, 1, "IIM")
+        out += c.p("جانب أيمن", d, h, 1, "OM")
+        out += c.p("جانب أيسر", d, h, 1, "OM")
+        out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
+        out += c.p("رف", d - c.sdd, w - c.t2, 2, "I")
+        out += c.p("رف جهاز", d - APPLIANCE_SHELF_DEPTH, w - c.t2, 3, "I")
+        out += c.p("شفاط", w - c.dwd, u.ventHeight - APPLIANCE_VENT_DROP, 1, "O")
+        if (n > 0) {
+            out += c.p("ضلفة علوية", w / n - c.dwd, h - APPLIANCE_TOP_DROP - u.ovenHeight - u.microwaveHeight, n, "O")
+            out += c.p("ضلفة سفلية", w / n - c.dwd, -APPLIANCE_BOTTOM_DROP - u.ventHeight, n, "O")
+        }
+        return out
+    }
+
+    /** دولاب ادراج + أجهزة (§١٧.٢ و§١٧.٣): درج م جانبية أو م سفلية. */
+    private fun appliancesDrawers(u: UnitSpec, c: ExtendedCtx, side: Boolean): List<Part> {
+        val w = u.width
+        val h = u.height
+        val d = u.depth
+        val dh = u.drawerHeight
+        val dc = u.drawerCount.coerceAtLeast(1)
+        val n = u.doorCount
+        val len = if (side) DRAWER_LEN_CLEARANCE else DRAWER_BOX_LEN_CLEARANCE
+        val bottomW = if (side) DRAWER_BOTTOM_W else DRAWER_BOX_BOTTOM_W
+        val out = mutableListOf<Part>()
+        out += c.p("قاعدة", d, w - c.t2, 1, "IIM")
+        out += c.p("سقف", d, w - c.t2, 1, "IIM")
+        out += c.p("جانب أيمن", d, h, 1, "OM")
+        out += c.p("جانب أيسر", d, h, 1, "OM")
+        out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
+        out += c.p("رف", d - c.sdd, w - c.t2, 2, "I")
+        out += c.p("رف جهاز", d - APPLIANCE_SHELF_DEPTH, w - c.t2, 3, "I")
+        out += c.p("عرض الدرج", dh, len, 2 * dc, "IM")
+        out += c.p("عمق الدرج", dh, d - DRAWER_DEPTH_CLEARANCE, 2 * dc, "IM")
+        out += c.p("قاع درج", bottomW, d - DRAWER_BOTTOM_D, dc, "", c.thin)
+        // §١٧.٧: وش الدرج سالب دايمًا — −الشفاط ÷ عدد الأدراج − ٤
+        out += c.p("وش الدرج", w - c.dwd, -u.ventHeight / dc - APPLIANCE_FACE_DROP, dc, "O")
+        out += c.p("لوح الشفاط", w - c.dwd, u.ventHeight - APPLIANCE_VENT_DROP, 1, "O")
+        if (n > 0) {
+            out += c.p("ضلفة علوية", w / n - c.dwd, h - APPLIANCE_TOP_DROP - u.ovenHeight - u.microwaveHeight, n, "O")
+        }
         return out
     }
 
@@ -96,6 +169,21 @@ object WallFamily {
 
     /** قاطوع: D − ٢٫٥. */
     private const val PARTITION_DEPTH = 2.5
+    /** §١٧.٦: رف الميكروويف D − ٢٫٥ والضلفة H − الميكرو − ٥٫٣. */
+    private const val MICROWAVE_SHELF_DEPTH = 2.5
+    private const val MICROWAVE_DOOR_DROP = 5.3
+    /** §١٨: القلاب ناقص ٣٫٥، الضلفة السفلية H − قلاب − ٤، والقاطع الأفقي بعمق D − ٢٫٤، والزجاج H/2 − ٠٫٥. */
+    private const val FLIP_DOOR_DROP = 3.5
+    private const val FLIP_BOTTOM_DROP = 4.0
+    private const val FLIP_GLASS_DROP = 0.5
+    /** §١٧: رف جهاز بعمق D − ٢٫٤، الشفاط ناقص ٠٫٢، والضلفة العلوية H − ٦ − فرن − ميكرو، والسفلية −٤٫٥ − شفاط. */
+    private const val APPLIANCE_SHELF_DEPTH = 2.4
+    private const val APPLIANCE_VENT_DROP = 0.2
+    private const val APPLIANCE_TOP_DROP = 6.0
+    private const val APPLIANCE_BOTTOM_DROP = 4.5
+    private const val APPLIANCE_FACE_DROP = 4.0
+    private const val DRAWER_BOX_LEN_CLEARANCE = 8.4
+    private const val DRAWER_BOX_BOTTOM_W = 6.4
     /** §١٦.٤: رف وسط بعمق D − ٢٫٤، درج بطول W − ٩٫٨ وعمق D − ٨، قاع (W − ٨٫٢) × (D − ١٠)، وضلفة علوية H − ٣٫٨. */
     private const val INTERMEDIATE_SHELF_DEPTH = 2.4
     private const val DRAWER_LEN_CLEARANCE = 9.8
@@ -110,6 +198,9 @@ object WallFamily {
 
     fun parts(u: UnitSpec, c: ExtendedCtx): List<Part> = when (u.type) {
         "wall_fixed_blakar" -> fixedBlakar(u, c)
+        "wall_microwave" -> microwave(u, c)
+        "wall_flip_top_doors_bottom" -> flipTopDoorsBottom(u, c)
+        "wall_flip_glass_door" -> flipGlassDoor(u, c)
         "wall_strainer" -> strainer(u, c)
         "wall_three_door_divider" -> threeDoorDivider(u, c)
         "wall_tray" -> tray(u, c)
@@ -136,6 +227,62 @@ object WallFamily {
             out += c.p("ضلفة", c.fixedDoorWidth(w, u.fixedPart, n), h - c.upperHandle - c.udd, n, c.doorCode)
         }
         out += c.p("حشوة", c.mw, h, 2, c.fillerCode)
+        return out
+    }
+
+    /** علوي ميكرويف (§١٧.٦): رف عادي + رف الميكروويف بعمق D − ٢٫٥، والضلفة H − الميكرو − ٥٫٣. */
+    private fun microwave(u: UnitSpec, c: ExtendedCtx): List<Part> {
+        val w = u.width
+        val h = u.height
+        val d = u.depth
+        val n = u.doorCount
+        val out = mutableListOf<Part>()
+        out += c.p("قاعدة", d, w - c.t2, 1, "IIM")
+        out += c.p("سقف", d, w - c.t2, 1, "IIM")
+        out += c.p("جانب أيسر", d, h, 1, "OM")
+        out += c.p("جانب أيمن", d, h, 1, "OM")
+        out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
+        out += c.p("رف", d - c.sdd, w - c.t2, 1, "I")
+        out += c.p("رف الميكروويف", d - MICROWAVE_SHELF_DEPTH, w - c.t2, 1, "I")
+        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - u.microwaveHeight - MICROWAVE_DOOR_DROP, n, "O")
+        return out
+    }
+
+    /** علوي قلاب + ضلف (§١٨.١): القلاب W − ٠٫٥ × قلاب − ٣٫٥، والضلفة السفلية H − قلاب − ٤. */
+    private fun flipTopDoorsBottom(u: UnitSpec, c: ExtendedCtx): List<Part> {
+        val w = u.width
+        val h = u.height
+        val d = u.depth
+        val n = u.doorCount
+        val r = u.shelfCount
+        val out = mutableListOf<Part>()
+        out += c.p("قاعدة", d, w - c.t2, 1, "IIM")
+        out += c.p("سقف", d, w - c.t2, 1, "IIM")
+        out += c.p("جانب أيمن", d, h, 1, "OM")
+        out += c.p("جانب أيسر", d, h, 1, "OM")
+        out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
+        out += c.p("ضلفة قلاب", w - c.dwd, u.flipHeight - FLIP_DOOR_DROP, 1, "O")
+        if (n > 0) out += c.p("ضلفة سفلية", w / n - c.dwd, h - u.flipHeight - FLIP_BOTTOM_DROP, n, "O")
+        if (r > 0) out += c.p("قاطع أفقي", d - c.INTERMEDIATE_DEPTH, w - c.t2, r, "I")
+        out += c.p("قاطع أفقي", d - c.INTERMEDIATE_DEPTH, w - c.t2, 1, "I")
+        return out
+    }
+
+    /** علوي قلاب زجاج + ضلفة (§١٨.٢): القلاب والضلفة بيقاسموا الارتفاع نصين — ارتفاع القلاب مالوش أثر. */
+    private fun flipGlassDoor(u: UnitSpec, c: ExtendedCtx): List<Part> {
+        val w = u.width
+        val h = u.height
+        val d = u.depth
+        val half = h / 2 - FLIP_GLASS_DROP
+        val out = mutableListOf<Part>()
+        out += c.p("قاعدة", d, w - c.t2, 1, "IIM")
+        out += c.p("سقف", d, w - c.t2, 1, "IIM")
+        out += c.p("جانب أيمن", d, h, 1, "OM")
+        out += c.p("جانب أيسر", d, h, 1, "OM")
+        out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
+        out += c.p("ضلفة قلاب زجاج", w - c.dwd, half, 1, "O")
+        out += c.p("ضلفة سفلية", w - c.dwd, half, 1, "O")
+        out += c.p("قاطع أفقي", d - c.INTERMEDIATE_DEPTH, w - c.t2, 2, "I")
         return out
     }
 

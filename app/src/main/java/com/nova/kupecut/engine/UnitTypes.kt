@@ -33,7 +33,12 @@ object UnitTypes {
         // العائلة ١: ارتفاع الدرج (§١٦)
         "ground_drawer_side_doors", "ground_drawer_bottom_doors", "shoe_cabinet_drawer_doors",
         "tall_drawers_side_doors_top", "dressing_wardrobe_shelves_drawers",
-        "dressing_drawer_vanity_doors", "dressing_wardrobe_drawers_inside"
+        "dressing_drawer_vanity_doors", "dressing_wardrobe_drawers_inside",
+        // العائلة ٢ (الأجهزة §١٧) والعائلة ٣ (القلاب §١٨)
+        "tall_doors_appliances", "tall_drawers_side_appliances_doors",
+        "tall_drawers_bottom_appliances_doors_top", "drawer_built_in_oven",
+        "drawer_bottom_rail_built_in_oven", "wall_microwave",
+        "wall_flip_top_doors_bottom", "wall_flip_glass_door"
     )
 
     /**
@@ -44,13 +49,19 @@ object UnitTypes {
         "وحدات أرضية" to listOf(
             GROUND, GROUND_FIXED, SINK, SINK_FIXED, DRAWERS, "drawers_bottom_rail",
             "ground_drawer_side_doors", "ground_drawer_bottom_doors",
+            "drawer_built_in_oven", "drawer_bottom_rail_built_in_oven",
             "ground_three_door_divider", "three_turbo", "one_small_16_two_large_side",
             "one_small_16_two_large_bottom", "two_small_20_one_large_side", "two_small_20_one_large_bottom"
         ),
         "دواليب مطبخ" to listOf(
-            "tall_simple_doors", "tall_wooden_base", "tall_drawers_side_doors_top", "wall_fixed_blakar"
+            "tall_simple_doors", "tall_wooden_base", "tall_drawers_side_doors_top",
+            "tall_doors_appliances", "tall_drawers_side_appliances_doors",
+            "tall_drawers_bottom_appliances_doors_top", "wall_fixed_blakar"
         ),
-        "وحدات علوية" to listOf(WALL, WALL_FIXED, "wall_strainer", "wall_three_door_divider", "wall_tray"),
+        "وحدات علوية" to listOf(
+            WALL, WALL_FIXED, "wall_strainer", "wall_three_door_divider", "wall_tray",
+            "wall_microwave", "wall_flip_top_doors_bottom", "wall_flip_glass_door"
+        ),
         "وحدات خاصة" to listOf(
             "side_flush", "glass_side", "shoe_cabinet_doors", "shoe_cabinet_drawer_doors",
             "tv_screen_doors", "tv_screen_3_drawers"
@@ -71,7 +82,8 @@ object UnitTypes {
 
     /** الأنواع الجديدة اللي بتاخد عدد رفوف من المستخدم. */
     private val extendedShelfTypes = setOf(
-        "tall_simple_doors", "wall_fixed_blakar", "wall_strainer", "wall_tray", "dressing_wardrobe_shelves"
+        "tall_simple_doors", "wall_fixed_blakar", "wall_strainer", "wall_tray", "dressing_wardrobe_shelves",
+        "wall_flip_top_doors_bottom"
     )
 
     /** الأنواع الجديدة اللي بتاخد عدد ضلف من المستخدم. */
@@ -80,22 +92,47 @@ object UnitTypes {
         "glass_side", "shoe_cabinet_doors", "tv_screen_doors", "tv_screen_3_drawers",
         "dressing_wardrobe_shelves", "ground_drawer_side_doors", "ground_drawer_bottom_doors",
         "shoe_cabinet_drawer_doors", "tall_drawers_side_doors_top",
-        "dressing_wardrobe_shelves_drawers", "dressing_drawer_vanity_doors"
+        "dressing_wardrobe_shelves_drawers", "dressing_drawer_vanity_doors",
+        "tall_doors_appliances", "tall_drawers_side_appliances_doors",
+        "tall_drawers_bottom_appliances_doors_top", "wall_microwave", "wall_flip_top_doors_bottom"
     )
 
     /** الأنواع الجديدة اللي بتاخد عدد أدراج من المستخدم (الباقي عدده ثابت في الوثيقة). */
     private val extendedDrawerCountTypes = setOf(
         "dressing_drawers_vanity",
-        // العائلة ١ (§١٦): عدد الأدراج بيتغيّر فيها
-        "ground_drawer_side_doors", "ground_drawer_bottom_doors", "tall_drawers_side_doors_top",
-        "dressing_wardrobe_shelves_drawers", "dressing_wardrobe_drawers_inside"
+        // العائلة ١ (§١٦): عدد الأدراج بيأثر في التلاتة دول بس — في الأرضي مالوش أثر (تأكيد ٧:٤٨)
+        "tall_drawers_side_doors_top", "dressing_wardrobe_shelves_drawers",
+        "dressing_wardrobe_drawers_inside",
+        "tall_drawers_side_appliances_doors", "tall_drawers_bottom_appliances_doors_top"
     )
+
+    /** حقول الأجهزة والقلاب (§١٧ و§١٨): الفرن للفرن المدمج، الميكروويف للعلوي ميكرويف، والشفاط للدواليب. */
+    private val ovenTypes = setOf("drawer_built_in_oven", "drawer_bottom_rail_built_in_oven")
+    private val microwaveTypes = setOf("wall_microwave")
+    private val ventTypes = setOf(
+        "tall_doors_appliances", "tall_drawers_side_appliances_doors",
+        "tall_drawers_bottom_appliances_doors_top"
+    )
+    private val flipHeightTypes = setOf("wall_flip_top_doors_bottom")
+
+    fun hasOven(key: String): Boolean = ovenTypes.contains(key)
+
+    fun hasMicrowave(key: String): Boolean = microwaveTypes.contains(key)
+
+    fun hasVent(key: String): Boolean = ventTypes.contains(key)
+
+    fun hasFlipHeight(key: String): Boolean = flipHeightTypes.contains(key)
 
     /** العائلة ١ (§١٦): معادلاتها بارامترية في ارتفاع الدرج، فالحقل بيظهر لها. */
     private val drawerHeightTypes = setOf(
         "ground_drawer_side_doors", "ground_drawer_bottom_doors", "shoe_cabinet_drawer_doors",
         "tall_drawers_side_doors_top", "dressing_wardrobe_shelves_drawers",
-        "dressing_drawer_vanity_doors", "dressing_wardrobe_drawers_inside"
+        "dressing_drawer_vanity_doors", "dressing_wardrobe_drawers_inside",
+        // العائلة ٢ (الأجهزة §١٧) والعائلة ٣ (القلاب §١٨)
+        "tall_doors_appliances", "tall_drawers_side_appliances_doors",
+        "tall_drawers_bottom_appliances_doors_top", "drawer_built_in_oven",
+        "drawer_bottom_rail_built_in_oven", "wall_microwave",
+        "wall_flip_top_doors_bottom", "wall_flip_glass_door"
     )
 
     /**

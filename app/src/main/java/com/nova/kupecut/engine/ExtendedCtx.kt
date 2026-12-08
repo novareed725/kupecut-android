@@ -21,6 +21,8 @@ class ExtendedCtx(val s: AppSettings) {
     val hph: Double get() = s.handleProfileHeight
     val drop: Double get() = s.chassisHandleDrop
     val thin: Double get() = s.routerThickness
+    /** §١٨: القاطع الأفقي بعمق D − ٢٫٤ (نفس رف الأجهزة). */
+    val INTERMEDIATE_DEPTH: Double get() = 2.4
     val overlap: Double get() = s.edgeOverlap
     val baseFull: Boolean get() = s.assemblyMethod == AppSettings.ASSEMBLY_BASE_FULL
 
@@ -87,16 +89,19 @@ object Extended {
     fun parts(u: com.nova.kupecut.model.UnitSpec, s: AppSettings): List<Part> {
         val c = ExtendedCtx(s)
         return when (u.type) {
+            "drawer_bottom_rail_built_in_oven", "drawer_built_in_oven",
             "drawers_bottom_rail", "ground_drawer_bottom_doors", "ground_drawer_side_doors",
             "ground_three_door_divider", "one_small_16_two_large_bottom",
             "one_small_16_two_large_side",
             "three_turbo", "two_small_20_one_large_bottom", "two_small_20_one_large_side" ->
                 GroundFamily.parts(u, c)
 
-            "tall_drawers_side_doors_top", "tall_simple_doors", "tall_wooden_base" ->
-                TallFamily.parts(u, c)
+            "tall_drawers_bottom_appliances_doors_top", "tall_drawers_side_appliances_doors",
+            "tall_drawers_side_doors_top", "tall_doors_appliances", "tall_simple_doors",
+            "tall_wooden_base" -> TallFamily.parts(u, c)
 
-            "wall_fixed_blakar", "wall_strainer", "wall_three_door_divider", "wall_tray" ->
+            "wall_fixed_blakar", "wall_flip_glass_door", "wall_flip_top_doors_bottom",
+            "wall_microwave", "wall_strainer", "wall_three_door_divider", "wall_tray" ->
                 WallFamily.parts(u, c)
 
             "glass_side", "shoe_cabinet_doors", "shoe_cabinet_drawer_doors", "side_flush", "tv_screen_3_drawers", "tv_screen_doors" ->

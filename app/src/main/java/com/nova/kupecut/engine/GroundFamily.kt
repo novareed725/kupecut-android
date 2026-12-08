@@ -35,6 +35,10 @@ object GroundFamily {
     private const val BOTTOM_BOX = 6.4
     /** عمق قاع الدرج: D − ١٠ = D − ٨ − ظـ. */
     private const val BOTTOM_DEPTH = 10.0
+    /** §١٧.٤: عارضة عمق الدرج ٤٠ وقاعه ٣٨ ووشه H − الفرن − ٦. */
+    private const val OVEN_STRIP_DEPTH = 40.0
+    private const val OVEN_BOTTOM_DEPTH = 38.0
+    private const val OVEN_FACE_DROP = 6.0
     /** §١٦: ارتفاع جانب الدرج = dh − ٥، وارتفاع وشه = dh − ٣٫٧، وضلفته = H − dh − ٤٫٣. */
     private const val DRAWER_SIDE_DROP = 5.0
     private const val DRAWER_FACE_DROP = 3.7
@@ -44,6 +48,8 @@ object GroundFamily {
         "drawers_bottom_rail" -> drawersBottomRail(u, c)
         "ground_drawer_side_doors" -> drawerWithDoors(u, c, side = true)
         "ground_drawer_bottom_doors" -> drawerWithDoors(u, c, side = false)
+        "drawer_built_in_oven" -> builtInOven(u, c, side = true)
+        "drawer_bottom_rail_built_in_oven" -> builtInOven(u, c, side = false)
         "ground_three_door_divider" -> threeDoorDivider(u, c)
         "three_turbo" -> threeTurbo(u, c)
         "one_small_16_two_large_side" -> smallLarge(u, c, side = true, twoLarge = true)
@@ -87,7 +93,6 @@ object GroundFamily {
         val h = u.height
         val d = u.depth
         val dh = u.drawerHeight
-        val dc = u.drawerCount
         val n = u.doorCount
         val len = if (side) w - SIDE_LENGTH_CLEARANCE else w - BOX_LENGTH_CLEARANCE
         val bottomW = if (side) w - BOTTOM_SIDE else w - BOTTOM_BOX
@@ -99,12 +104,36 @@ object GroundFamily {
         out += c.p("جانب أيسر", d, h, 1, c.sidesCode)
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         out += c.p("رف", d - c.sdd, w - c.t2, 2, c.shelfCode)
-        out += c.p("عرض الدرج", dh - DRAWER_SIDE_DROP, len, 2 * dc, c.drawerWidthCode)
-        out += c.p("عمق الدرج", dh - DRAWER_SIDE_DROP, d - DRAWER_DEPTH_CLEARANCE, 2 * dc, c.drawerDepthCode)
+        // عدد الأدراج مالوش أثر في الأرضي: العارضتين ٢ دايمًا مهما كان dc (تأكيد ٧:٤٨)
+        out += c.p("عرض الدرج", dh - DRAWER_SIDE_DROP, len, 2, c.drawerWidthCode)
+        out += c.p("عمق الدرج", dh - DRAWER_SIDE_DROP, d - DRAWER_DEPTH_CLEARANCE, 2, c.drawerDepthCode)
         // §١٦.٨: عدد قاع الدرج ١ دايمًا في النوعين دول مهما زاد عدد الأدراج — سلوك الموقع زي ما هو
         out += c.p("قاع درج", bottomW, d - BOTTOM_DEPTH, 1, "", c.thin)
         out += c.p("وش الدرج", w - c.dwd, dh - DRAWER_FACE_DROP, 1, c.doorCode)
         if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - dh - GROUND_DOOR_DROP, n, c.doorCode)
+        return out
+    }
+
+    /**
+     * وحدة فرن + درج (§١٧.٤ و§١٧.٥): عارضتين جانبية ووش واحد بارتفاع H − الفرن − ٦.
+     * عمق عارضة الدرج ٤٠ وقاعه ٣٨ ثوابت مش من العمق (§١٧.٧).
+     */
+    private fun builtInOven(u: UnitSpec, c: ExtendedCtx, side: Boolean): List<Part> {
+        val w = u.width
+        val h = u.height
+        val d = u.depth
+        val len = if (side) w - SIDE_LENGTH_CLEARANCE else w - BOX_LENGTH_CLEARANCE
+        val bottomW = if (side) w - BOTTOM_SIDE else w - BOTTOM_BOX
+        val out = mutableListOf<Part>()
+        out += c.p("قاعدة", d, w - c.t2, 1, "II")
+        out += c.p("جانب أيسر", d, h, 1, "O")
+        out += c.p("جانب أيمن", d, h, 1, "O")
+        out += c.p("مراية أمامية", c.mw, w - c.t2, 1, "O")
+        out += c.p("مراية خلفية", c.mw, w - c.t2, 1, "", c.thin)
+        out += c.p("عارضة عرض الدرج", 8.0, len, 2, "IM")
+        out += c.p("عارضة عمق الدرج", 8.0, OVEN_STRIP_DEPTH, 2, "IM")
+        out += c.p("قاع درج", bottomW, OVEN_BOTTOM_DEPTH, 1, "", c.thin)
+        out += c.p("وش الدرج", w - c.dwd, h - u.ovenHeight - OVEN_FACE_DROP, 1, "")
         return out
     }
 
