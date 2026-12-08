@@ -111,10 +111,10 @@ object SpecialFamily {
         val n = u.doorCount
         val out = mutableListOf<Part>()
         // §١٤: قاعدة OM · الجنبين IIM · برنيطة OM · قاطوع عمودي I · ظهر وضلفة بدون شريط
-        out += c.p("قاعدة", d - c.bd, w - 2 * c.overlap, 1, "OM")
+        out += c.p("قاعدة", d - c.bd, w - 0.2, 1, "OM")
         out += c.p("جنب ١", d - c.bd, h - c.t2, 1, "IIM")
         out += c.p("جنب ٢", d - c.bd, h - c.t2, 1, "IIM")
-        out += c.p("برنيطة", d, w - 2 * c.overlap, 1, "OM")
+        out += c.p("برنيطة", d, w - 0.2, 1, "OM")
         if (u.shelfCount > 1) out += c.p("قاطوع عمودي", d - c.bd, h - c.t2, u.shelfCount - 1, c.partitionCode)
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         if (n > 0) out += c.p("ضلفة", w / n - 2 * c.overlap, h - TV_DOOR_DROP, n, "")
@@ -129,13 +129,13 @@ object SpecialFamily {
         val n = u.doorCount
         val out = mutableListOf<Part>()
         // §١٤: قاعدة O · جنب II · برنيطة O · عرض/عمق درج IIM · ظهر وقاع درج وضلفة بدون شريط
-        out += c.p("قاعدة", d - c.bd, w - 2 * c.overlap, 1, "O")
+        out += c.p("قاعدة", d - c.bd, w - 0.2, 1, "O")
         out += c.p("جنب", d - c.bd, h - c.t2, 4, "II")
-        out += c.p("برنيطة", d, w - 2 * c.overlap, 1, "O")
-        out += c.p("عرض درج", h - TV_DRAWER_HEIGHT_DROP, w / 3 - TV_DRAWER_WIDTH_DIV, 6, "IIM")
+        out += c.p("برنيطة", d, w - 0.2, 1, "O")
+        out += c.p("عرض درج", h - TV_DRAWER_HEIGHT_DROP, (w - 7.8 - 11 * c.ct) / 3, 6, "IIM")
         out += c.p("عمق درج", h - TV_DRAWER_HEIGHT_DROP, d - TV_DRAWER_DEPTH_DROP, 6, "IIM")
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
-        out += c.p("قاع درج", w / 3 - TV_BOTTOM_WIDTH_DIV, d - TV_BOTTOM_DEPTH_DROP, 3, "", c.thin)
+        out += c.p("قاع درج", (w - 7.8 - 11 * c.ct) / 3 - 2, d - TV_BOTTOM_DEPTH_DROP, 3, "", c.thin)
         if (n > 0) out += c.p("ضلفة", w / n - 2 * c.overlap, h - TV_DOOR_DROP, n, "")
         out += c.p("قاطوع عمودي", d - c.bd, h - c.t2, 2, c.partitionCode)
         return out
