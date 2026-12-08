@@ -33,16 +33,18 @@ jobs:
       - name: Show test results
         if: always()
         run: |
-          for f in app/build/test-results/testDebugUnitTest/*.xml; do
-            [ -f "$f" ] || continue
-            echo "=== $f"
-            grep -oE 'tests="[0-9]+" skipped="[0-9]+" failures="[0-9]+" errors="[0-9]+"' "$f" || true
-          done
-          echo "=== stdout from tests"
-          for f in app/build/reports/tests/testDebugUnitTest/classes/*.html; do
-            [ -f "$f" ] || continue
-          done
-          cat app/build/test-results/testDebugUnitTest/*.xml 2>/dev/null | sed -n 's/.*<system-out><!\[CDATA\[\(.*\)\]\]><\/system-out>.*/\1/p' | head -200 || true
+          python3 - <<'PYEOF'
+          import glob, xml.etree.ElementTree as ET
+          for f in sorted(glob.glob('app/build/test-results/testDebugUnitTest/*.xml')):
+              root = ET.parse(f).getroot()
+              print("=== file:", f, "tests=", root.get('tests'), "failures=", root.get('failures'), "errors=", root.get('errors'))
+              for so in root.iter('system-out'):
+                  print(so.text or '')
+              for tc in root.iter('testcase'):
+                  for fail in list(tc):
+                      if fail.tag in ('failure', 'error'):
+                          print("FAILED:", tc.get('name'), '->', (fail.get('message') or '')[:400])
+          PYEOF
 
       - name: Build debug APK
         run: |
