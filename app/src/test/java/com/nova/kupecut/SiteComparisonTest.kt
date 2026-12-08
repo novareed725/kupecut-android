@@ -44,15 +44,22 @@ class SiteComparisonTest {
         return true
     }
 
-    private fun apply(u: UnitSpec, s: AppSettings, obj: JSONObject?, unmapped: MutableSet<String>) {
+    /** حقول عامة الموقع بيقراها من أعلى الـbody بس؛ لو جت جوه options بيتجاهلها من غير خطأ (الوثيقة §١٥). */
+    private val topLevelOnly = setOf("width_cm", "height_cm", "depth_cm", "width_2_cm", "depth_2_cm", "shelf_count",
+        "door_count", "door_type", "drawer_count", "drawer_height_cm", "hidden_drawer_count", "hidden_drawer_height_cm",
+        "fixed_part_cm", "flip_door_height", "bottom_door_height", "oven_height", "microwave_height", "vent_height", "is_glass_doors")
+    val ignoredInOptions = sortedSetOf<String>()
+
+    private fun apply(u: UnitSpec, s: AppSettings, obj: JSONObject?, unmapped: MutableSet<String>, inOptions: Boolean = false) {
         if (obj == null) return
         for (key in obj.keys()) {
             val v = obj.get(key)
-            if ((key == "options" || key == "settings_override") && v is JSONObject) { apply(u, s, v, unmapped); continue }
+            if ((key == "options" || key == "settings_override") && v is JSONObject) { apply(u, s, v, unmapped, key == "options"); continue }
             if (v == JSONObject.NULL || v is JSONObject || v is JSONArray) continue
             var n = camel(key)
             n = unitAlias[n] ?: n
             if (key in setOf("id", "name", "type", "unit_type")) continue
+            if (inOptions && key in topLevelOnly) { ignoredInOptions += key; continue }
             if (n.isEmpty()) { unmapped += key; continue }
             val ok = try { setField(u, n, v) || setField(s, n, v) } catch (e: Exception) { false }
             if (!ok) unmapped += key
@@ -112,6 +119,7 @@ class SiteComparisonTest {
         }
         out.append("\nمطابق $ok من ${cases.length()} · مش مطابق ${bad.size}\n")
         if (allUnmapped.isNotEmpty()) out.append("مفاتيح ملهاش حقل عندنا (كل حالة فيها = فشل): $allUnmapped\n")
+        if (ignoredInOptions.isNotEmpty()) out.append("حقول جت جوه options والموقع بيتجاهلها (زي الموقع): $ignoredInOptions\n")
         File("compare").mkdirs()
         File("compare/ours.json").writeText(dump.toString())
         File("compare/report.txt").writeText(out.toString())
