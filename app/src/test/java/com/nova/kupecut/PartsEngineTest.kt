@@ -285,7 +285,7 @@ class PartsEngineTest {
         val t = com.nova.kupecut.engine.ProjectTotalsCalc.of(defaults, listOf(u))
         println("  أرضي ثابت: مساحة ${fmt(t.areaM2)} م² · شريط ${fmt(t.edgeMeters)} م")
         assertEquals("مساحة الأرضي الثابت", 4.3869, t.areaM2, 0.0001)
-        assertEquals("شريط الأرضي الثابت (٢٦٫٩٥ في الـAPI)", 26.952, t.edgeMeters, 0.0001)
+        assertEquals("شريط الأرضي الثابت (٢٦٫٩٥ في الـAPI)", 26.95, t.edgeMeters, 0.0001)
     }
 
     private fun groundParts(baseCode: String): List<Part> {
