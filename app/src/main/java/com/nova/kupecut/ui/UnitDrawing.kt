@@ -224,9 +224,14 @@ object UnitDrawing {
         c.restore()
 
         if (ud > 0f) {
-            // العمق: في نص حرف السطح من فوق — بالنص عشان ما يركبش على وش الوحدة
+            // العمق: جوه وش السطح نفسه — فوقه بيتقصّ من حد الرسمة ويركب على الحرف
             val depthText = Paint(text).apply { textAlign = Paint.Align.CENTER }
-            c.drawText("${fmt(u.depth)} سم", front.right + dx / 2f, front.top - dy - text.textSize * 0.55f, depthText)
+            c.drawText(
+                "${fmt(u.depth)} سم",
+                (front.left + front.right) / 2f + dx / 2f,
+                front.top - dy / 2f + text.textSize * 0.36f,
+                depthText
+            )
         }
     }
 
