@@ -132,7 +132,7 @@ object DressingFamily {
         out += c.p("عمق الدرج", dh - VANITY_DRAWER_DROP, d - VANITY_DRAWER_DEPTH, 2, c.drawerDepthCode)
         out += c.p("قاع درج", w - VANITY_BOTTOM_W - 2 * c.dCt, d - VANITY_BOTTOM_D, 1, "", c.thin)
         out += c.p("وش الدرج", w - c.dwd, dh - VANITY_FACE_DROP - c.dGdd, 1, c.doorCode)
-        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - dh - VANITY_DOOR_DROP, n, c.doorCode)
+        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - dh - c.t2 - c.gdd - 8.0, n, c.doorCode)
         return out
     }
 
@@ -154,14 +154,14 @@ object DressingFamily {
         out += c.p("جانب أيمن", d, h - c.t2, 1, "OM")
         out += c.p("جانب أيسر", d, h - c.t2, 1, "OM")
         out += c.p("قاطع رأسي", u.verticalCutDepth, h - c.t2, 3, "I")
-        out += c.p("قاطع أفقي", u.horizontalCutDepth, quarter - 2.25, 4, "I")
-        if (r > 0) out += c.p("رف", d - c.sdd, quarter - 2.25, r, "I")
+        out += c.p("قاطع أفقي", u.horizontalCutDepth, quarter - 1.25 * c.ct, 4, "I")
+        if (r > 0) out += c.p("رف", d - c.sdd, quarter - 1.25 * c.ct, r, "I")
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
-        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - DOOR_GAP, n, "O")
+        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - c.gdd, n, "O")
         if (u.drawerUnitCount > 0) {
-            out += c.p("رف الدرج", d - c.sdd, quarter - 2.25, 1, "I")
-            out += c.p("جانب الدرج", d - TOWER_SIDE_DEPTH, tower, 1, "I")
-            out += c.p("فيلر", fw, tower, 1, c.fillerCode)
+            out += c.p("رف الدرج", d - c.sdd, quarter - 1.25 * c.ct, 1, "I")
+            out += c.p("جانب الدرج", d - TOWER_SIDE_DEPTH, tower, u.drawerUnitCount, "I")
+            out += c.p("فيلر", fw, tower, u.drawerUnitCount, c.fillerCode)
             out += c.p("عرض الدرج", dh - 3, quarter - 8.65 - fw, 2 * dc, "IM")
             out += c.p("عمق الدرج", dh - 3, d - WARDROBE_DRAWER_DEPTH, 2 * dc, "IM")
             out += c.p("قاع درج", d - WARDROBE_BOTTOM_D, quarter - 7.05 - fw, dc, "", c.thin)
@@ -184,10 +184,10 @@ object DressingFamily {
         out += c.p("قاطع أفقي", u.horizontalPartitionDepth, w - c.t2, 1, "I")
         if (u.smallShelfCount > 0) out += c.p("رف صغير", d - c.sdd, u.smallShelfWidth, u.smallShelfCount, "I")
         if (u.largeShelfCount > 0) {
-            out += c.p("رف كبير", d - c.sdd, w - 5.4 - u.smallShelfWidth, u.largeShelfCount, "I")
+            out += c.p("رف كبير", d - c.sdd, (w - 32.5).coerceAtLeast(0.0), u.largeShelfCount, "I")
         }
         out += c.p("ضلفة علوية", w - c.dwd, u.upperDoorHeight, 1, "O")
-        out += c.p("ضلفة سفلية", w / 2 - c.dwd, h - u.upperDoorHeight - DOOR_GAP, 2, "O")
+        out += c.p("ضلفة سفلية", w / u.doorCount.coerceAtLeast(1) - c.dwd, (h - u.upperDoorHeight - c.gdd).coerceAtLeast(0.0), u.doorCount, "O")
         return out
     }
 

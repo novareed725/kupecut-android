@@ -69,8 +69,8 @@ object CornerFamily {
         out += c.p("ظهر ١", w - c.bd, h - c.bd, 1, "", c.thin)
         out += c.p("ظهر ٢", w2 - BACK2_WALL, h - c.bd, 1, "", c.thin)
         out += c.p("مراية تركيب", c.mw, h - c.t2, 1, "IIM")
-        out += c.p("ضلفة ١", w - d - 2.3, h - 3.5 - c.dLow, 1, "O")
-        out += c.p("ضلفة ٢", w2 - d2 - 1.2, h - 3.5 - c.dLow, 1, "O")
+        out += c.p("ضلفة ١", w - d - 2.3, h - c.lowerHandle - c.udd, 1, "O")
+        out += c.p("ضلفة ٢", w2 - d2 - 1.2, h - c.lowerHandle - c.udd, 1, "O")
         if (sc > 0) out += c.p("رف", w - c.ct - c.rr, w2 - c.ct - c.rr, sc, "I")
         return out
     }
@@ -93,8 +93,8 @@ object CornerFamily {
         out += c.p("مراية خلفية ١", DRESSING_MIRROR, h - c.t2, 1, c.backMirrorCode, c.thin)
         out += c.p("مراية خلفية ٢", DRESSING_MIRROR, h - c.t2, 2, c.backMirrorCode, c.thin)
         out += c.p("ضلفة ١", w - d - 1, h - c.gdd, 1, "O")
-        out += c.p("ضلفة ٢", w2 - d - 2.6, h - 0.5, 1, "O")
-        if (sc > 0) out += c.p("رف", w - c.ct - c.rr, w2 - c.ct - c.rr, sc, "I")
+        out += c.p("ضلفة ٢", w2 - d - 2.6, h - c.gdd, 1, "O")
+        if (sc > 0) out += c.p("رف", w - c.ct - c.rr, w2 - c.ct - c.rr, sc, "رف ركنة شكل L")
         return out
     }
 
