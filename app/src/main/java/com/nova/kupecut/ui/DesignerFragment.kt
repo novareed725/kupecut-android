@@ -209,6 +209,99 @@ class DesignerFragment : BaseFragment() {
                         push(); d.contents.removeAll { it.openingId == current.id }; redraw()
                     })
                     addView(Ui.sub(ctx, "المحتوى الحالي: " + mine.joinToString(" · ") { label(it) }))
+
+                    // النموذج نقطة بداية: كل محتوى موجود بيتعدّل من هنا (عدد/ارتفاع/مكان/حذف)
+                    d.contents.forEachIndexed { idx, c ->
+                        if (c.openingId != current.id) return@forEachIndexed
+                        addView(Ui.space(ctx, 6))
+                        addView(Ui.label(ctx, label(c)))
+                        when (c) {
+                            is WardrobeDesigner.Content.Shelves -> {
+                                addView(Ui.field(ctx, "عدد الرفوف", c.count.toString()) { v ->
+                                    v.toIntOrNull()?.let { n ->
+                                        push(); d.contents[idx] = c.copy(count = n.coerceIn(1, 30)); redraw()
+                                    }
+                                })
+                                addView(Ui.field(ctx, "النسب من فوق (بفاصلة)", c.ratios.joinToString(", ")) { v ->
+                                    val rs = v.split(",", " ").mapNotNull { it.trim().toDoubleOrNull() }
+                                        .filter { it > 0.0 && it < 1.0 }
+                                    push()
+                                    d.contents[idx] = c.copy(
+                                        mode = if (rs.isEmpty()) "equal" else "ratio",
+                                        ratios = rs,
+                                        count = if (rs.isEmpty()) c.count else rs.size
+                                    )
+                                    redraw()
+                                })
+                                addView(Ui.button(ctx, "مسح الرفوف", primary = false) {
+                                    push(); d.contents.removeAt(idx); redraw()
+                                })
+                            }
+                            is WardrobeDesigner.Content.Drawers -> {
+                                addView(Ui.field(ctx, "عدد الأدراج", c.count.toString()) { v ->
+                                    v.toIntOrNull()?.let { n ->
+                                        push(); d.contents[idx] = c.copy(count = n.coerceIn(1, 20)); redraw()
+                                    }
+                                })
+                                addView(Ui.field(ctx, "ارتفاع الوش (سم)", fmt(c.drawerHeight)) { v ->
+                                    v.toDoubleOrNull()?.let { h2 ->
+                                        push(); d.contents[idx] = c.copy(drawerHeight = h2); redraw()
+                                    }
+                                })
+                                addView(Ui.chips(ctx, "مكان الأدراج", listOf(
+                                    "top" to "فوق", "center" to "وسط", "bottom" to "تحت"
+                                ), c.position) { pz ->
+                                    push(); d.contents[idx] = c.copy(position = pz); redraw()
+                                })
+                                addView(Ui.button(ctx, "مسح الأدراج", primary = false) {
+                                    push(); d.contents.removeAt(idx); redraw()
+                                })
+                            }
+                            is WardrobeDesigner.Content.Doors -> {
+                                addView(Ui.chips(ctx, "عدد الضلف", listOf("1" to "ضلفة", "2" to "ضلفتين"), c.count.toString()) { n ->
+                                    push(); d.contents[idx] = c.copy(count = n.toIntOrNull() ?: 1); redraw()
+                                })
+                                addView(Ui.button(ctx, "مسح الضلف", primary = false) {
+                                    push(); d.contents.removeAt(idx); redraw()
+                                })
+                            }
+                            else -> {}
+                        }
+                    }
+                }
+
+                // ضلف النموذج (معلومة على النموذج) — عددها يتعدّل هنا
+                if (d.doorCountOf(current.id) > 0) {
+                    addView(Ui.space(ctx, 6))
+                    addView(Ui.field(ctx, "عدد ضلف النموذج على الفتحة", d.doorCountOf(current.id).toString()) { v ->
+                        v.toIntOrNull()?.let { n ->
+                            push(); d.doorCounts[current.id] = n.coerceIn(0, 6); redraw()
+                        }
+                    })
+                }
+
+                // قواطع الفتحة: تحريك المسافة أو مسح القاطع
+                val myDivs = d.dividers.withIndex().filter { it.value.openingId == current.id }
+                if (myDivs.isNotEmpty()) {
+                    addView(Ui.space(ctx, 6))
+                    addView(Ui.label(ctx, "قواطع الفتحة"))
+                    myDivs.forEach { (i, dv) ->
+                        val from = when (dv.origin) {
+                            "right" -> "اليمين"
+                            "left" -> "الشمال"
+                            "top" -> "فوق"
+                            else -> "تحت"
+                        }
+                        val which = if (dv.vertical) "بعد القاطع الرأسي" else "بعد القاطع الأفقي"
+                        addView(Ui.field(ctx, which + " من " + from + " (سم)", fmt(dv.offsetCm)) { v ->
+                            v.toDoubleOrNull()?.let { off ->
+                                push(); d.dividers[i] = dv.copy(offsetCm = off); redraw()
+                            }
+                        })
+                        addView(Ui.button(ctx, "مسح القاطع", primary = false) {
+                            push(); d.dividers.removeAt(i); redraw()
+                        })
+                    }
                 }
             }
         })
