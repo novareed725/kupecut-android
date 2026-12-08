@@ -96,6 +96,12 @@ def scroll_to(needles, cls=None, max_scrolls=10):
     return find_text(needles, cls)
 
 
+def scroll_top():
+    for _ in range(6):
+        adb("shell", "input", "swipe", "540", "600", "540", "1600", "250")
+        time.sleep(0.6)
+
+
 def tap_text(*needles, cls=None, tries=3, wait=1.5):
     for _ in range(tries):
         n = find_text(needles, cls)
@@ -203,7 +209,11 @@ def main():
     scroll()
     screencap("05-unit-parts-scrolled")
 
-    tap_text("تصديرPDFللوحدة")
+    scroll_top()
+    if not tap_text("تصديرPDFللوحدة", tries=2):
+        log("PDF button not found, retry after scroll_top")
+        scroll_top()
+        tap_text("تصدير", tries=2)
     time.sleep(3.5)
     ensure_app("pdf")
     save_nodes("06-pdf-preview", nodes(dump()))
