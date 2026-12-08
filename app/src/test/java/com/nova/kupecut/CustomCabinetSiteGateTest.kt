@@ -1,6 +1,7 @@
 package com.nova.kupecut
 
 import com.nova.kupecut.engine.WardrobeDesigner
+import com.nova.kupecut.model.Part
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -93,7 +94,7 @@ class CustomCabinetSiteGateTest {
         for (i in 0 until mans.length()) {
             val o = mans.getJSONObject(i)
             wd.manualParts.add(
-                WardrobeDesigner.Part(
+                Part(
                     o.optString("name", "قطعة يدوية"),
                     o.optDouble("width_cm", 0.0),
                     o.optDouble("height_cm", 0.0),
