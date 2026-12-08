@@ -16,7 +16,9 @@ data class UnitSpec(
     var fixedPart: Double = 0.0,
     var drawerCount: Int = 0,
     var drawerHeight: Double = 0.0,
-    var doorType: String = "hinged"
+    var doorType: String = "hinged",
+    /** علامة «اتقطعت» لكل جزء في قائمة الأجزاء (مفتاح = ترتيب الجزء). */
+    var cutMarks: MutableMap<Int, Boolean> = mutableMapOf()
 )
 
 /** مشروع: اسم + عميل + وصف + وحداته. */
@@ -26,6 +28,9 @@ data class Project(
     var client: String = "",
     var description: String = "",
     var createdAt: Long = 0L,
+    var updatedAt: Long = 0L,
+    /** حالة المشروع: new جديد · cutting بيتقطّع · cut اتقطع · delivered اتسلم */
+    var status: String = "new",
     var units: MutableList<UnitSpec> = mutableListOf()
 )
 

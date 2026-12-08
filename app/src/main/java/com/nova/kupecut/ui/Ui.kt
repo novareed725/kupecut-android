@@ -31,7 +31,7 @@ object Ui {
 
     fun heading(ctx: Context, text: String): TextView = TextView(ctx).apply {
         this.text = text
-        textSize = 22f
+        textSize = 24f
         setTextColor(ContextCompat.getColor(ctx, R.color.ink))
         typeface = Typeface.DEFAULT_BOLD
         setPadding(0, ctx.dp(6), 0, ctx.dp(4))
@@ -39,21 +39,21 @@ object Ui {
 
     fun sub(ctx: Context, text: String): TextView = TextView(ctx).apply {
         this.text = text
-        textSize = 14f
+        textSize = 18f
         setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
         setPadding(0, 0, 0, ctx.dp(12))
     }
 
     fun label(ctx: Context, text: String): TextView = TextView(ctx).apply {
         this.text = text
-        textSize = 13f
+        textSize = 17f
         setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
         setPadding(0, ctx.dp(8), 0, ctx.dp(4))
     }
 
     fun value(ctx: Context, text: String): TextView = TextView(ctx).apply {
         this.text = text
-        textSize = 18f
+        textSize = 20f
         setTextColor(ContextCompat.getColor(ctx, R.color.ink))
         typeface = Typeface.DEFAULT_BOLD
     }
@@ -85,12 +85,12 @@ object Ui {
         }
         val kt = TextView(ctx).apply {
             text = k
-            textSize = 14f
+            textSize = 18f
             setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
         }
         val vt = TextView(ctx).apply {
             text = v
-            textSize = 15f
+            textSize = 17f
             setTextColor(ContextCompat.getColor(ctx, R.color.ink))
             typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.END
@@ -120,7 +120,7 @@ object Ui {
         val et = TextInputEditText(ctx).apply {
             setText(value)
             inputType = if (numeric) InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL else InputType.TYPE_CLASS_TEXT
-            textSize = 16f
+            textSize = 18f
         }
         et.doAfterTextChanged { onChange(it?.toString() ?: "") }
         til.addView(et)
@@ -157,7 +157,8 @@ object Ui {
     fun button(ctx: Context, text: String, primary: Boolean = true, onClick: () -> Unit): MaterialButton =
         MaterialButton(ctx).apply {
             this.text = text
-            textSize = 15f
+            minHeight = ctx.dp(52)
+            textSize = 17f
             if (!primary) {
                 setBackgroundColor(ContextCompat.getColor(ctx, R.color.brand_soft))
                 setTextColor(ContextCompat.getColor(ctx, R.color.brand_dark))
@@ -178,7 +179,7 @@ object Ui {
         cells.forEachIndexed { i, c ->
             val tv = TextView(ctx).apply {
                 text = c
-                textSize = if (header) 13f else 13.5f
+                textSize = if (header) 14f else 15f
                 setTextColor(ContextCompat.getColor(ctx, if (header) R.color.brand_dark else R.color.ink))
                 if (header) typeface = Typeface.DEFAULT_BOLD
                 gravity = Gravity.CENTER

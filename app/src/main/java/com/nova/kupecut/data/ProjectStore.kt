@@ -36,7 +36,8 @@ object ProjectStore {
                             fixedPart = u.optDouble("fixedPart", 0.0),
                             drawerCount = u.optInt("drawerCount", 0),
                             drawerHeight = u.optDouble("drawerHeight", 0.0),
-                            doorType = u.optString("doorType", "hinged")
+                            doorType = u.optString("doorType", "hinged"),
+                            cutMarks = readMarks(u.optJSONObject("cutMarks"))
                         )
                     )
                 }
@@ -47,6 +48,8 @@ object ProjectStore {
                         client = o.optString("client", ""),
                         description = o.optString("description", ""),
                         createdAt = o.optLong("createdAt", 0L),
+                        updatedAt = o.optLong("updatedAt", 0L),
+                        status = o.optString("status", "new"),
                         units = units
                     )
                 )
@@ -55,6 +58,15 @@ object ProjectStore {
         } catch (e: Exception) {
             mutableListOf()
         }
+    }
+
+    private fun readMarks(o: JSONObject?): MutableMap<Int, Boolean> {
+        val out = mutableMapOf<Int, Boolean>()
+        if (o == null) return out
+        o.keys().forEach { k ->
+            k.toIntOrNull()?.let { if (o.optBoolean(k, false)) out[it] = true }
+        }
+        return out
     }
 
     fun save(ctx: Context, projects: List<Project>) {
@@ -66,6 +78,8 @@ object ProjectStore {
             o.put("client", p.client)
             o.put("description", p.description)
             o.put("createdAt", p.createdAt)
+            o.put("updatedAt", p.updatedAt)
+            o.put("status", p.status)
             val ua = JSONArray()
             p.units.forEach { u ->
                 val uo = JSONObject()
@@ -80,6 +94,9 @@ object ProjectStore {
                 uo.put("drawerCount", u.drawerCount)
                 uo.put("drawerHeight", u.drawerHeight)
                 uo.put("doorType", u.doorType)
+                val marks = JSONObject()
+                u.cutMarks.forEach { (k, v) -> if (v) marks.put(k.toString(), true) }
+                uo.put("cutMarks", marks)
                 ua.put(uo)
             }
             o.put("units", ua)
