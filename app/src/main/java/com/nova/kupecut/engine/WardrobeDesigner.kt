@@ -341,8 +341,12 @@ class WardrobeDesigner(
                     out.add(Part("رف", depth - 5.0, h, qty, "I"))
                 }
                 is Content.Doors -> {
-                    val w = if (c.count == 1) op.w + 2.2 else (op.w + 1.8) / c.count - 0.5
-                    out.add(Part("ضلفة", w, op.h + 2.2, c.count, "O"))
+                    // في وضع «ضلفة واحدة على الواجهة» الموقع بيهمل عدد الضلف جوه المحتوى
+                    // وبيطلع ضلفة واحدة على الفتحة الجذر بس (تحت).
+                    if (doorMode != "whole_facade") {
+                        val w = if (c.count == 1) op.w + 2.2 else (op.w + 1.8) / c.count - 0.5
+                        out.add(Part("ضلفة", w, op.h + 2.2, c.count, "O"))
+                    }
                 }
                 is Content.Drawers -> {
                     val fc = c.fillers

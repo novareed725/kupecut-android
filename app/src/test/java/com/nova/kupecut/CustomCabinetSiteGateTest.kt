@@ -88,6 +88,20 @@ class CustomCabinetSiteGateTest {
             val g = groups.getJSONObject(i)
             wd.doorGroups.add((g.optString("id", "g$i")) to g.optInt("count", 1))
         }
+
+        val mans = d.optJSONArray("manual_parts") ?: JSONArray()
+        for (i in 0 until mans.length()) {
+            val o = mans.getJSONObject(i)
+            wd.manualParts.add(
+                WardrobeDesigner.Part(
+                    o.optString("name", "قطعة يدوية"),
+                    o.optDouble("width_cm", 0.0),
+                    o.optDouble("height_cm", 0.0),
+                    o.optInt("qty", 1),
+                    o.optString("edge_code", "—")
+                )
+            )
+        }
         return wd
     }
 
@@ -120,9 +134,14 @@ class CustomCabinetSiteGateTest {
                 }
 
                 val wd = build(design)
+                val manualNames = mutableSetOf<String>()
+                val mans = design.optJSONArray("manual_parts") ?: JSONArray()
+                for (j in 0 until mans.length()) {
+                    manualNames.add(mans.getJSONObject(j).optString("name", ""))
+                }
                 val actual = mutableListOf<String>()
                 for (p in wd.parts()) {
-                    val name = siteNames[p.name] ?: continue
+                    val name = siteNames[p.name] ?: if (p.name in manualNames) p.name else continue
                     actual.add(row(name, p.width, p.height, p.qty))
                 }
 
