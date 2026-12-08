@@ -303,16 +303,20 @@ def main():
 
     # مشروع فيه 40 وحدة — تصدير PDF للمشروع ولازم يعدّي صفحة
     tap_text("المشاريع")
-    time.sleep(2)
-    big = find_text(["مشروعكبيرللاختبار"])
+    time.sleep(3)
+    scroll_top()
+    time.sleep(1)
+    big = search(["مشروعكبيرللاختبار"], down=4)
     if big:
         opens = [n for n in nodes(dump()) if norm(n["text"]) == "فتحالمشروع"]
         best = min(opens, key=lambda n: abs(n["cy"] - big["cy"])) if opens else None
         if best:
             log("big project card", big["cy"], "open button", best["cx"], best["cy"])
             tap(best["cx"], best["cy"])
-            time.sleep(3)
+            time.sleep(4)
         screencap("16-big-project")
+    else:
+        log("MISS big project card")
         if tap_text("تصديرPDFللمشروع", tries=2):
             time.sleep(4)
             screencap("17-big-pdf-page1")
