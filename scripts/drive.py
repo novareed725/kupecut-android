@@ -220,6 +220,9 @@ def scroll():
     time.sleep(1.2)
 
 
+FAST = os.environ.get("FAST") == "1"
+
+
 def main():
     adb("shell", "pm", "clear", APP)
     time.sleep(1)
@@ -326,7 +329,7 @@ def main():
         log("MISS small unit row")
 
     # نوعين الحوض: وحدة حوض وحوض ثابت — الصفحة والقطع والرسمة (§١٢)
-    for tag, label in (("21-sink-unit", "وحدةحوض"), ("22-sink-fixed-unit", "حوضثابت")):
+    for tag, label in (() if FAST else (("21-sink-unit", "وحدةحوض"), ("22-sink-fixed-unit", "حوضثابت"))):
         scroll_top()
         sink_card = search([label], down=5)
         if sink_card:
@@ -358,7 +361,7 @@ def main():
     scroll_top()
     time.sleep(1)
     save_nodes("16-projects", nodes(dump()))
-    big = search(["مشروعكبيرللاختبار"], down=4) or search(["712.976"], down=4)
+    big = None if FAST else (search(["مشروعكبيرللاختبار"], down=4) or search(["712.976"], down=4))
     if big:
         # كارت المشروع بقى هو الزرار — مفيش زرار «افتح المشروع» خلاص
         log("big project card", big["cy"], big["cx"])
@@ -421,7 +424,7 @@ def main():
     scroll_top()
     tap_text("المشاريع")
     time.sleep(2.5)
-    allp = search(["كلالأنواع"], down=5)
+    allp = None if FAST else search(["كلالأنواع"], down=5)
     if allp:
         tap(allp["cx"], allp["cy"])
         time.sleep(3)
@@ -503,4 +506,5 @@ def main():
         f.write(adb("logcat", "-d", "-b", "crash", "-b", "main", "-t", "3000"))
 
 
-main()
+if __name__ == "__main__":
+    main()
