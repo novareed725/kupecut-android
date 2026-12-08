@@ -84,7 +84,7 @@ class UnitFragment : BaseFragment() {
                 listOf(
                     "المقاس: ${fmt(u.width)} × ${fmt(u.height)} × ${fmt(u.depth)} سم",
                     "عدد القطع: ${parts.sumOf { it.qty }}",
-                    "إجمالي الشريط: ${fmt(EdgeMeters.total(parts, waste))} م"
+                    "إجمالي الشريط: ${fmtM(EdgeMeters.total(parts, waste))} م"
                 ),
                 listOf(
                     PdfExport.Column("م", 0.5f),
@@ -120,7 +120,7 @@ class UnitFragment : BaseFragment() {
             addView(Ui.divider(ctx))
             addView(Ui.kv(ctx, "عدد سطور الأجزاء", parts.size.toString()))
             addView(Ui.kv(ctx, "إجمالي القطع", parts.sumOf { it.qty }.toString()))
-            addView(Ui.kv(ctx, "اتقطعت", "$cutCount من ${parts.size}"))
+            addView(Ui.kv(ctx, "اتقطعت", "$cutCount من ${parts.size} سطور"))
         })
 
         content.addView(Ui.card(ctx) {
@@ -131,10 +131,10 @@ class UnitFragment : BaseFragment() {
                 addView(Ui.sub(ctx, "مفيش أجزاء عليها شريط."))
             } else {
                 byCode.toList().sortedByDescending { it.second }.forEach { (code, m) ->
-                    addView(Ui.kv(ctx, "${EdgeMeters.describe(code)} (م)", fmt(m)))
+                    addView(Ui.kv(ctx, "${EdgeMeters.describe(code)} (م)", fmtM(m)))
                 }
                 addView(Ui.divider(ctx))
-                addView(Ui.kv(ctx, "إجمالي الشريط (م)", fmt(EdgeMeters.total(parts, waste))))
+                addView(Ui.kv(ctx, "إجمالي الشريط (م)", fmtM(EdgeMeters.total(parts, waste))))
                 addView(Ui.kv(ctx, "عدد الأجناب المشرّطة", EdgeMeters.totalSides(parts).toString()))
             }
         })
@@ -218,7 +218,7 @@ class UnitFragment : BaseFragment() {
         row.addView(cell(ctx, edgeText, 1.5f, false, 13.5f))
 
         val details = TextView(ctx).apply {
-            text = "المقاس ${width} × ${height} سم · الكمية ${qty} · الشريط ${part.edge.ifBlank { "مفيش" }} · أمتار الشريط للقطعة ${fmt(EdgeMeters.meters(part, waste))} م"
+            text = "المقاس ${width} × ${height} سم · الكمية ${qty} · الشريط ${part.edge.ifBlank { "مفيش" }} · أمتار الشريط للقطعة ${fmtM(EdgeMeters.meters(part, waste))} م"
             textSize = 13.5f
             setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
             setPadding(ctx.dp(46), ctx.dp(2), ctx.dp(4), ctx.dp(6))

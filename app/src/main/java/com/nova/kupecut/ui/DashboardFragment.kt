@@ -45,7 +45,7 @@ class DashboardFragment : BaseFragment() {
                 addView(Ui.divider(ctx))
                 addView(Ui.kv(ctx, "عدد القطع", (totals?.pieces ?: 0).toString()))
                 addView(Ui.kv(ctx, "مساحة الخام (م²)", fmt(totals?.areaM2 ?: 0.0)))
-                addView(Ui.kv(ctx, "أمتار الشريط (م)", fmt(totals?.edgeMeters ?: 0.0)))
+                addView(Ui.kv(ctx, "أمتار الشريط (م)", fmtM(totals?.edgeMeters ?: 0.0)))
                 addView(Ui.button(ctx, "افتح المشروع", primary = true) {
                     (activity as? MainActivity)?.push(ProjectFragment.newInstance(last.id))
                 })

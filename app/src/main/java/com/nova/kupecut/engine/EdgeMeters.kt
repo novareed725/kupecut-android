@@ -19,13 +19,13 @@ object EdgeMeters {
         val short = minOf(w, h)
         return when (code.trim().uppercase()) {
             "I", "IM" -> listOf(long)                      // شريط طول (مفحار عكس = نفس الأمتار)
-            "II", "IIM" -> listOf(long, long)              // شريط ٢ طول
+            "II", "IIM" -> listOf(long, long)              // شريط 2 طول
             "O", "OM", "-" -> listOf(long, short, long, short)  // داير
-            "U", "UM" -> listOf(long, long, short)         // ٢ طول + عرض
-            "C", "CM" -> listOf(long, short, short)        // طول + ٢ عرض
+            "U", "UM" -> listOf(long, long, short)         // 2 طول + عرض
+            "C", "CM" -> listOf(long, short, short)        // طول + 2 عرض
             "L", "LM", "LS", "LSM" -> listOf(long, short)  // طول + عرض
             "\\" -> listOf(short)                          // شريط عرض
-            "\\\\" -> listOf(short, short)                 // شريط ٢ عرض
+            "\\\\" -> listOf(short, short)                 // شريط 2 عرض
             else -> emptyList()                            // LL · DR · فاضي = مفيش شريط
         }
     }
@@ -79,22 +79,22 @@ object EdgeMeters {
     fun describe(code: String): String = when (code.trim().uppercase()) {
         "I" -> "طول"
         "IM" -> "طول + مفحار عكس"
-        "II" -> "٢ طول"
-        "IIM" -> "٢ طول + مفحار"
+        "II" -> "2 طول"
+        "IIM" -> "2 طول + مفحار"
         "O" -> "داير"
         "OM" -> "داير + مفحار"
-        "U" -> "٢ طول + عرض"
-        "UM" -> "٢ طول + عرض + مفحار"
-        "C" -> "طول + ٢ عرض"
-        "CM" -> "طول + ٢ عرض + مفحار"
+        "U" -> "2 طول + عرض"
+        "UM" -> "2 طول + عرض + مفحار"
+        "C" -> "طول + 2 عرض"
+        "CM" -> "طول + 2 عرض + مفحار"
         "L" -> "طول + عرض"
         "LM" -> "طول + عرض + مفحار"
         "LS" -> "طول + عرض"
         "LSM" -> "طول + عرض + مفحار"
         "\\" -> "عرض"
-        "\\\\" -> "٢ عرض"
+        "\\\\" -> "2 عرض"
         "\\M" -> "عرض + مفحار"
-        "\\\\M" -> "٢ عرض + مفحار"
+        "\\\\M" -> "2 عرض + مفحار"
         "-" -> "داير (من غير قص)"
         "LL" -> "مفيش شريط"
         "DR" -> "طول + مفحار درج"

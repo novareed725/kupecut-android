@@ -58,9 +58,9 @@ class ProjectFragment : BaseFragment() {
             if (totals.edgeByCode.isNotEmpty()) {
                 addView(Ui.divider(ctx))
                 totals.edgeByCode.toList().sortedByDescending { it.second }.forEach { (code, m) ->
-                    addView(Ui.kv(ctx, "${EdgeMeters.describe(code)} (م)", fmt(m)))
+                    addView(Ui.kv(ctx, "${EdgeMeters.describe(code)} (م)", fmtM(m)))
                 }
-                addView(Ui.kv(ctx, "إجمالي أمتار الشريط (م)", fmt(totals.edgeMeters)))
+                addView(Ui.kv(ctx, "إجمالي أمتار الشريط (م)", fmtM(totals.edgeMeters)))
             }
         })
 
@@ -72,7 +72,7 @@ class ProjectFragment : BaseFragment() {
                     UnitTypes.labelOf(one.type),
                     "${fmt(one.width)} × ${fmt(one.height)} × ${fmt(one.depth)}",
                     t.pieces.toString(),
-                    fmt(t.edgeMeters)
+                    fmtM(t.edgeMeters)
                 )
             }
             val file = PdfExport.build(
@@ -82,7 +82,7 @@ class ProjectFragment : BaseFragment() {
                     "عدد الوحدات: ${p.units.size}",
                     "عدد القطع: ${totals.pieces}",
                     "مساحة الخام: ${fmt(totals.areaM2)} م²",
-                    "إجمالي الشريط: ${fmt(totals.edgeMeters)} م"
+                    "إجمالي الشريط: ${fmtM(totals.edgeMeters)} م"
                 ),
                 listOf(
                     PdfExport.Column("م", 0.5f),

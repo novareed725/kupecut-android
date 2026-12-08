@@ -23,6 +23,16 @@ class MainActivity : AppCompatActivity() {
         window.decorView.layoutDirection = View.LAYOUT_DIRECTION_RTL
         setContentView(R.layout.activity_main)
         nav = findViewById(R.id.nav)
+        nav.itemActiveIndicatorColor = android.content.res.ColorStateList.valueOf(
+            androidx.core.content.ContextCompat.getColor(this, R.color.accent_soft)
+        )
+        val states = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
+        val colors = intArrayOf(
+            androidx.core.content.ContextCompat.getColor(this, R.color.brand),
+            androidx.core.content.ContextCompat.getColor(this, R.color.ink_soft)
+        )
+        nav.itemIconTintList = android.content.res.ColorStateList(states, colors)
+        nav.itemTextColor = android.content.res.ColorStateList(states, colors)
         nav.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_dashboard -> showRoot(DashboardFragment())

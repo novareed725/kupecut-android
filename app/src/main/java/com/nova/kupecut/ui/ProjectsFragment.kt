@@ -84,7 +84,7 @@ class ProjectsFragment : BaseFragment() {
                 addView(Ui.pill(ctx, ProjectStatus.label(p.status)))
                 addView(Ui.kv(ctx, "الوحدات", p.units.size.toString()))
                 addView(Ui.kv(ctx, "القطع", totals.pieces.toString()))
-                addView(Ui.kv(ctx, "أمتار الشريط (م)", fmt(totals.edgeMeters)))
+                addView(Ui.kv(ctx, "أمتار الشريط (م)", fmtM(totals.edgeMeters)))
                 addView(Ui.button(ctx, "فتح المشروع", primary = false) {
                     (activity as? MainActivity)?.push(ProjectFragment.newInstance(p.id))
                 })
