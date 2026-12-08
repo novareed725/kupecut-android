@@ -62,6 +62,38 @@ class UnitFragment : BaseFragment() {
             if (u.copies > 1) addView(Ui.kv(ctx, "عدد الوحدات", u.copies.toString()))
         })
 
+        content.addView(Ui.button(ctx, "تصدير PDF للوحدة", primary = false) {
+            val rows = parts.mapIndexed { i, part ->
+                listOf(
+                    (i + 1).toString(),
+                    part.name,
+                    fmt(part.width),
+                    fmt(part.height),
+                    part.qty.toString(),
+                    EdgeMeters.describe(part.edge)
+                )
+            }
+            val file = PdfExport.build(
+                ctx,
+                "أجزاء الوحدة — " + UnitTypes.labelOf(u.type),
+                listOf(
+                    "المقاس: ${fmt(u.width)} × ${fmt(u.height)} × ${fmt(u.depth)} سم",
+                    "عدد القطع: ${parts.sumOf { it.qty }}",
+                    "إجمالي الشريط: ${fmt(EdgeMeters.total(parts, waste))} م"
+                ),
+                listOf(
+                    PdfExport.Column("م", 0.5f),
+                    PdfExport.Column("القطعة", 2.0f),
+                    PdfExport.Column("العرض", 0.9f),
+                    PdfExport.Column("الارتفاع", 0.9f),
+                    PdfExport.Column("الكمية", 0.8f),
+                    PdfExport.Column("شريط الحافة", 2.0f)
+                ),
+                rows,
+                "أجزاء-الوحدة.pdf"
+            )
+            (activity as? MainActivity)?.push(PdfPreviewFragment.newInstance(file.absolutePath, "أجزاء الوحدة"))
+        })
         val settings = SettingsStore.load(ctx)
         val parts = PartsEngine(settings).parts(u)
         val waste = settings.edgeBandingWastePerSize
@@ -107,38 +139,6 @@ class UnitFragment : BaseFragment() {
             }
         })
 
-        content.addView(Ui.button(ctx, "تصدير PDF للوحدة", primary = false) {
-            val rows = parts.mapIndexed { i, part ->
-                listOf(
-                    (i + 1).toString(),
-                    part.name,
-                    fmt(part.width),
-                    fmt(part.height),
-                    part.qty.toString(),
-                    EdgeMeters.describe(part.edge)
-                )
-            }
-            val file = PdfExport.build(
-                ctx,
-                "أجزاء الوحدة — " + UnitTypes.labelOf(u.type),
-                listOf(
-                    "المقاس: ${fmt(u.width)} × ${fmt(u.height)} × ${fmt(u.depth)} سم",
-                    "عدد القطع: ${parts.sumOf { it.qty }}",
-                    "إجمالي الشريط: ${fmt(EdgeMeters.total(parts, waste))} م"
-                ),
-                listOf(
-                    PdfExport.Column("م", 0.5f),
-                    PdfExport.Column("القطعة", 2.0f),
-                    PdfExport.Column("العرض", 0.9f),
-                    PdfExport.Column("الارتفاع", 0.9f),
-                    PdfExport.Column("الكمية", 0.8f),
-                    PdfExport.Column("شريط الحافة", 2.0f)
-                ),
-                rows,
-                "أجزاء-الوحدة.pdf"
-            )
-            (activity as? MainActivity)?.push(PdfPreviewFragment.newInstance(file.absolutePath, "أجزاء الوحدة"))
-        })
         content.addView(Ui.button(ctx, "نسخ الوحدة", primary = false) {
             Data.duplicateUnit(ctx, projectId, unitIndex)
             (activity as? MainActivity)?.back()

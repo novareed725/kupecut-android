@@ -25,7 +25,9 @@ fun Context.dp(v: Int): Int = (v * resources.displayMetrics.density).toInt()
 fun fmt(v: Double): String {
     if (v.isNaN() || v.isInfinite()) return "-"
     val r = Math.round(v * 100.0) / 100.0
-    return if (r == Math.floor(r)) r.toLong().toString() else String.format(Locale.US, "%.2f", r)
+    if (r == Math.floor(r)) return r.toLong().toString()
+    val two = String.format(Locale.US, "%.2f", r)
+    return if (two.endsWith("0")) two.dropLast(1) else two
 }
 
 private val ARABIC = Regex("[\\u0600-\\u06FF]")
