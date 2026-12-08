@@ -103,7 +103,7 @@ def scroll_top():
 
 
 def tap_text(*needles, cls=None, tries=3, wait=1.5):
-    for _ in range(tries):
+    for attempt in range(tries):
         n = find_text(needles, cls)
         if n:
             if not (120 < n["cy"] < 1420):
@@ -111,8 +111,13 @@ def tap_text(*needles, cls=None, tries=3, wait=1.5):
             log("tap", needles, "->", n["text"][:30], n["cy"])
             tap(n["cx"], n["cy"])
             return True
-        time.sleep(wait)
+        # مش لاقيه: ارجع لأول الشاشة الأول (يمكن بقى فوق حدود الشاشة) وبعدين جرب تاني
+        if attempt < tries - 1:
+            scroll_top()
+            time.sleep(wait)
     log("MISS", needles)
+    adb("shell", "input", "keyevent", "4")
+    time.sleep(0.8)
     return False
 
 
@@ -210,6 +215,7 @@ def main():
     scroll()
     screencap("03b-project-units")
 
+    scroll_top()
     tap_text("قائمةالأجزاء")
     time.sleep(2.5)
     ensure_app("unit-parts")
@@ -261,6 +267,7 @@ def main():
     else:
         log("MISS small unit row")
 
+    scroll_top()
     tap_text("إعداداتالتقطيع")
     time.sleep(2)
     ensure_app("settings")
@@ -269,12 +276,14 @@ def main():
     scroll()
     screencap("08-settings-scrolled")
 
+    scroll_top()
     tap_text("المشاريع")
     time.sleep(2)
     ensure_app("projects")
     save_nodes("09-projects", nodes(dump()))
     screencap("09-projects")
 
+    scroll_top()
     tap_text("لوحةالتحكم")
     time.sleep(2)
     ensure_app("dashboard2")
