@@ -325,6 +325,33 @@ def main():
     else:
         log("MISS small unit row")
 
+    # نوعين الحوض: وحدة حوض وحوض ثابت — الصفحة والقطع والرسمة (§١٢)
+    for tag, label in (("21-sink-unit", "وحدةحوض"), ("22-sink-fixed-unit", "حوضثابت")):
+        scroll_top()
+        sink_card = search([label], down=5)
+        if sink_card:
+            log("sink card", tag, sink_card["cx"], sink_card["cy"], sink_card["text"][:24])
+            tap(sink_card["cx"], sink_card["cy"], wait=2.8)
+            time.sleep(1.5)
+            ensure_app(tag)
+            save_nodes(tag, nodes(dump()))
+            screencap(tag)
+            scroll()
+            screencap(tag + "-parts")
+            scroll_top()
+            if tap_text("تصديرPDFللوحدة", tries=2):
+                time.sleep(3.5)
+                screencap(tag + "-pdf")
+                if tap_text("حفظفيالتنزيلات", tries=2):
+                    time.sleep(2.5)
+                    pull_downloads()
+                adb("shell", "input", "keyevent", "4")
+                time.sleep(1.5)
+            adb("shell", "input", "keyevent", "4")
+            time.sleep(1.5)
+        else:
+            log("MISS sink card", tag)
+
     # مشروع فيه 40 وحدة — تصدير PDF للمشروع ولازم يعدّي صفحة
     tap_text("المشاريع")
     time.sleep(3)
@@ -333,12 +360,10 @@ def main():
     save_nodes("16-projects", nodes(dump()))
     big = search(["مشروعكبيرللاختبار"], down=4) or search(["712.976"], down=4)
     if big:
-        opens = [n for n in nodes(dump()) if norm(n["text"]) == "فتحالمشروع"]
-        best = min(opens, key=lambda n: abs(n["cy"] - big["cy"])) if opens else None
-        if best:
-            log("big project card", big["cy"], "open button", best["cx"], best["cy"])
-            tap(best["cx"], best["cy"])
-            time.sleep(4)
+        # كارت المشروع بقى هو الزرار — مفيش زرار «افتح المشروع» خلاص
+        log("big project card", big["cy"], big["cx"])
+        tap(big["cx"], big["cy"])
+        time.sleep(4)
         screencap("16-big-project")
         if tap_text("تصديرPDFللمشروع", tries=2):
             time.sleep(4)

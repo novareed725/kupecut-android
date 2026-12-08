@@ -59,9 +59,18 @@ class UnitFragment : BaseFragment() {
         content.addView(headerCard(ctx, u))
         content.addView(Ui.statRow(
             ctx,
-            Ui.stat(ctx, "إجمالي القطع", parts.sumOf { it.qty }.toString()),
-            Ui.stat(ctx, "إجمالي المساحة", fmt(totals.areaM2)),
-            Ui.stat(ctx, "متر الشريط", fmtM(totals.edgeMeters))
+            Ui.stat(
+                ctx, "إجمالي القطع", parts.sumOf { it.qty }.toString(),
+                tint = R.color.stat_teal_ink, bgTint = R.color.stat_teal_bg
+            ),
+            Ui.stat(
+                ctx, "إجمالي المساحة", fmt(totals.areaM2),
+                tint = R.color.stat_navy_ink, bgTint = R.color.stat_navy_bg
+            ),
+            Ui.stat(
+                ctx, "متر الشريط", fmtM(totals.edgeMeters),
+                tint = R.color.stat_amber_ink, bgTint = R.color.stat_amber_bg
+            )
         ))
 
         content.addView(Ui.card(ctx) {

@@ -85,6 +85,9 @@ class SettingsFragment : BaseFragment() {
             addView(Ui.field(ctx, "رف", s.edgeMapShelf, numeric = false) { s.edgeMapShelf = it; persist() })
             addView(Ui.field(ctx, "عرض الدرج", s.edgeMapDrawerWidth, numeric = false) { s.edgeMapDrawerWidth = it; persist() })
             addView(Ui.field(ctx, "عمق الدرج", s.edgeMapDrawerDepth, numeric = false) { s.edgeMapDrawerDepth = it; persist() })
+            addView(Ui.field(ctx, "مراية تركيب", s.edgeMapInstallationMirror, numeric = false) { s.edgeMapInstallationMirror = it; persist() })
+            addView(Ui.field(ctx, "جزء ثابت", s.edgeMapFixedPart, numeric = false) { s.edgeMapFixedPart = it; persist() })
+            addView(Ui.field(ctx, "حشوة (فيلر)", s.edgeMapFiller, numeric = false) { s.edgeMapFiller = it; persist() })
         })
 
         content.addView(Ui.button(ctx, "استعادة القيم الافتراضية", primary = false) {

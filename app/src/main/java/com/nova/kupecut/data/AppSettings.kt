@@ -38,7 +38,13 @@ data class AppSettings(
     var edgeMapDummySide: String = "O",
     var edgeMapShelf: String = "I",
     var edgeMapDrawerWidth: String = "IM",
-    var edgeMapDrawerDepth: String = "IM"
+    var edgeMapDrawerDepth: String = "IM",
+    /** كود شريط «الجزء الثابت» — الـAPI بيرجّعه O. */
+    var edgeMapFixedPart: String = "O",
+    /** كود شريط «الحشوة/الفيلر» — الـAPI بيرجّعه O. */
+    var edgeMapFiller: String = "O",
+    /** كود شريط «مراية التركيب» — الـAPI بيرجّعه II. */
+    var edgeMapInstallationMirror: String = "II"
 ) {
 
     fun copyWith(): AppSettings = this.copy()

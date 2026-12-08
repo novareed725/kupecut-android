@@ -15,12 +15,17 @@ object UnitTypes {
 
     const val GROUND = "ground"
     const val GROUND_FIXED = "ground_fixed"
+    const val SINK = "sink"
+    const val SINK_FIXED = "sink_fixed"
     const val WALL = "wall"
     const val WALL_FIXED = "wall_fixed"
     const val DRAWERS = "drawers"
 
-    /** الأنواع المحسوبة فعليًا في النسخة الأولى. */
-    val supported: Set<String> = setOf(GROUND, GROUND_FIXED, WALL, WALL_FIXED, DRAWERS)
+    /** الأنواع المحسوبة فعليًا: الخمسة الأولى + نوعين الحوض (§١٢). */
+    val supported: Set<String> = setOf(GROUND, GROUND_FIXED, SINK, SINK_FIXED, WALL, WALL_FIXED, DRAWERS)
+
+    /** وحدة حوض / حوض ثابت: أرضي من غير ظهر ولا مرايا خلفية، بمرايا أمامية ٣ (§١٢.٣). */
+    fun isSink(key: String): Boolean = key == SINK || key == SINK_FIXED
 
     val all: List<UnitType> = listOf(
         UnitType("ground", "خزانة سفلية", "وحدات أرضية"),

@@ -1,38 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- هوية KupeCut: تركواز على كحلي. الأسماء القديمة محفوظة زي ما هي، والقيم بقت هوية التصميم. -->
+    <!-- بالِت Muse الفاتح (٨ ديسمبر ٢٠٢٦، ٤:٣٦ م). كل ألوان التطبيق هنا وبس. -->
+    <!-- خلفية الشاشة · جسم الكارت · حدود الكارت -->
+    <color name="bg">#F2F7F7</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="line">#D9E6E4</color>
+    <!-- اللون الأساسي -->
     <color name="brand">#3EB4AA</color>
-    <color name="brand_dark">#0B111B</color>
-    <color name="brand_soft">#1E2A3D</color>
-    <color name="brand_light">#48C7BD</color>
+    <color name="brand_light">#17877D</color>
+    <color name="brand_dark">#0F2A44</color>
+    <color name="brand_soft">#E9F3F2</color>
     <color name="accent">#3EB4AA</color>
-    <color name="accent_soft">#1E2A3D</color>
-    <color name="ink">#FFFFFF</color>
-    <color name="ink_soft">#7F8EA3</color>
-    <color name="surface">#161F2E</color>
-    <color name="surface_alt">#1E2A3D</color>
-    <color name="bg">#0B111B</color>
-    <color name="line">#243247</color>
+    <color name="accent_soft">#E9F3F2</color>
+    <color name="on_brand">#0F2A44</color>
+    <!-- خلفية داخلية هادية جوه الكروت -->
+    <color name="surface_alt">#E9F3F2</color>
+    <!-- النص الأساسي والثانوي -->
+    <color name="ink">#132A3A</color>
+    <color name="ink_soft">#5F7480</color>
+    <!-- أرقام المقاسات -->
+    <color name="numbers">#0F2A44</color>
     <color name="white">#FFFFFF</color>
-    <color name="light">#EEF2F7</color>
-    <color name="warn">#F59E0B</color>
-    <color name="danger">#EF4444</color>
-    <color name="danger_soft">#2A171C</color>
-    <color name="success">#22C55E</color>
-    <color name="on_brand">#0B111B</color>
-    <!-- ألوان الرسمة 2D/3D: غامق للشاشة وفاتح للورق. مكان واحد لكل ألوان التطبيق. -->
-    <color name="drawing_bg">#161F2E</color>
-    <color name="drawing_front">#1E2A3D</color>
-    <color name="drawing_top">#26344A</color>
-    <color name="drawing_side">#18222F</color>
-    <color name="drawing_edge">#48C7BD</color>
-    <color name="drawing_inner">#3EB4AA</color>
-    <color name="drawing_text">#7F8EA3</color>
+    <color name="light">#F2F7F7</color>
+    <!-- تحذير · حذف -->
+    <color name="warn">#E9A13B</color>
+    <color name="danger">#D95D5D</color>
+    <color name="danger_soft">#FBECEC</color>
+    <color name="success">#2E9E6B</color>
+    <!-- مربعات الإحصائية: تركواز · كحلي · عنبري فاتح (لمسة لكل مربع) -->
+    <color name="stat_teal_bg">#E4F5F2</color>
+    <color name="stat_teal_ink">#17786F</color>
+    <color name="stat_navy_bg">#E8EEF5</color>
+    <color name="stat_navy_ink">#0F2A44</color>
+    <color name="stat_amber_bg">#FCF2E2</color>
+    <color name="stat_amber_ink">#A2681A</color>
+    <!-- لون هادي لكل نوع وحدة: شريط رفيع في كارت الوحدة -->
+    <color name="type_ground">#3EB4AA</color>
+    <color name="type_ground_fixed">#2F8FA6</color>
+    <color name="type_sink">#4E93B8</color>
+    <color name="type_sink_fixed">#3E7C99</color>
+    <color name="type_wall">#7C93B8</color>
+    <color name="type_wall_fixed">#8E84B8</color>
+    <color name="type_drawers">#C39A5E</color>
+    <!-- ألوان الرسمة: فاتحة على الشاشة -->
+    <color name="drawing_bg">#FFFFFF</color>
+    <color name="drawing_front">#EAF5F3</color>
+    <color name="drawing_top">#DCEBE9</color>
+    <color name="drawing_side">#E2EFED</color>
+    <color name="drawing_edge">#0F2A44</color>
+    <color name="drawing_inner">#5F7480</color>
+    <color name="drawing_text">#5F7480</color>
+    <!-- ونفسها للورق -->
     <color name="drawing_bg_light">#FFFFFF</color>
     <color name="drawing_front_light">#DFF3EE</color>
     <color name="drawing_top_light">#EEF2F7</color>
     <color name="drawing_side_light">#CFE3DF</color>
-    <color name="drawing_edge_light">#0E4C55</color>
-    <color name="drawing_inner_light">#0E4C55</color>
+    <color name="drawing_edge_light">#0F2A44</color>
+    <color name="drawing_inner_light">#5F7480</color>
     <color name="drawing_text_light">#6B7C82</color>
 </resources>

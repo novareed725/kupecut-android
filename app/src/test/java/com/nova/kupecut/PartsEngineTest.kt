@@ -233,6 +233,61 @@ class PartsEngineTest {
         assertPart(p2, "قاع درج", 90.8, 49.0, 3)
     }
 
+    // ===== §١٢: وحدة حوض وحوض ثابت — متحققة من الـAPI ٨ ديسمبر =====
+    @Test
+    fun case16_sink_100_80_60() {
+        val u = UnitSpec(type = "sink", width = 100.0, height = 80.0, depth = 60.0, shelfCount = 2, doorCount = 2)
+        val parts = PartsEngine(defaults).parts(u)
+        dump("١٦) وحدة حوض ١٠٠×٨٠×٦٠ — رفان، ضلفتين", parts)
+        assertEquals("عدد سطور القطع", 6, parts.size)
+        assertPart(parts, "قاعدة", 60.0, 96.4, 1)
+        assertPart(parts, "مراية أمامية", 8.0, 96.4, 3)
+        assertPart(parts, "جانب أيمن", 60.0, 80.0, 1)
+        assertPart(parts, "جانب أيسر", 60.0, 80.0, 1)
+        assertPart(parts, "رف", 55.0, 96.4, 2)
+        assertPart(parts, "ضلفة", 49.5, 76.0, 2)
+        assertTrue("مفيش مراية خلفية في الحوض", parts.none { it.name == "مراية خلفية" })
+        assertTrue("مفيش ظهر في الحوض", parts.none { it.name == "ظهر" })
+        assertEquals("كود شريط القاعدة", "II", find(parts, "قاعدة").edge)
+        assertEquals("كود شريط الجانب", "O", find(parts, "جانب أيمن").edge)
+        val t = com.nova.kupecut.engine.ProjectTotalsCalc.of(defaults, listOf(u))
+        println("  مساحة ${fmt(t.areaM2)} م² · شريط ${fmt(t.edgeMeters)} م")
+        assertEquals("عدد القطع", 10, t.pieces)
+        assertEquals("مساحة الحوض", 3.58256, t.areaM2, 0.00001)
+        assertEquals("شريط الحوض", 21.82, t.edgeMeters, 0.0001)
+    }
+
+    @Test
+    fun case17_sink_fixed_100_80_60() {
+        val u = UnitSpec(
+            type = "sink_fixed", width = 100.0, height = 80.0, depth = 60.0,
+            shelfCount = 2, doorCount = 2, fixedPart = 0.0
+        )
+        val parts = PartsEngine(defaults).parts(u)
+        dump("١٧) حوض ثابت ١٠٠×٨٠×٦٠ — رفان، ضلفتين", parts)
+        assertPart(parts, "قاعدة", 60.0, 96.4, 1)
+        assertPart(parts, "مراية أمامية", 8.0, 96.4, 3)
+        assertPart(parts, "مراية تركيب", 8.0, 76.4, 1)
+        assertPart(parts, "الجزء الثابت", -4.5, 80.0, 1)
+        assertPart(parts, "حشوة", 8.0, 76.5, 2)
+        assertPart(parts, "ضلفة", 47.5, 76.0, 2)
+        assertTrue("مفيش ظهر", parts.none { it.name == "ظهر" })
+        assertEquals("شريط الجزء الثابت", 1.75, EdgeMeters.meters(find(parts, "الجزء الثابت"), 6.0), 0.0001)
+        val t = com.nova.kupecut.engine.ProjectTotalsCalc.of(defaults, listOf(u))
+        println("  مساحة ${fmt(t.areaM2)} م² · شريط ${fmt(t.edgeMeters)} م")
+        assertEquals("مساحة الحوض الثابت", 3.69968, t.areaM2, 0.00001)
+        assertEquals("شريط الحوض الثابت", 28.998, t.edgeMeters, 0.0001)
+    }
+
+    @Test
+    fun case18_ground_fixed_edge_matches_api() {
+        val u = UnitSpec(type = "ground_fixed", width = 100.0, height = 80.0, depth = 60.0, shelfCount = 2, doorCount = 2)
+        val t = com.nova.kupecut.engine.ProjectTotalsCalc.of(defaults, listOf(u))
+        println("  أرضي ثابت: مساحة ${fmt(t.areaM2)} م² · شريط ${fmt(t.edgeMeters)} م")
+        assertEquals("مساحة الأرضي الثابت", 4.3869, t.areaM2, 0.0001)
+        assertEquals("شريط الأرضي الثابت (٢٦٫٩٥ في الـAPI)", 26.952, t.edgeMeters, 0.0001)
+    }
+
     private fun groundParts(baseCode: String): List<Part> {
         val s = defaults.copyWith()
         s.edgeMapGroundBase = baseCode

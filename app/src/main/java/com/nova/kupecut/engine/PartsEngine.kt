@@ -58,14 +58,20 @@ class PartsEngine(private val s: AppSettings) {
     fun parts(u: UnitSpec): List<Part> = when (u.type) {
         UnitTypes.GROUND -> ground(u, fixed = false)
         UnitTypes.GROUND_FIXED -> ground(u, fixed = true)
+        UnitTypes.SINK -> ground(u, fixed = false, sink = true)
+        UnitTypes.SINK_FIXED -> ground(u, fixed = true, sink = true)
         UnitTypes.WALL -> wall(u, fixed = false)
         UnitTypes.WALL_FIXED -> wall(u, fixed = true)
         UnitTypes.DRAWERS -> drawers(u)
         else -> emptyList()
     }
 
-    // ===== خزانة سفلية / أرضي ثابت =====
-    private fun ground(u: UnitSpec, fixed: Boolean): List<Part> {
+    // ===== خزانة سفلية / أرضي ثابت / وحدة حوض / حوض ثابت =====
+    /**
+     * [sink] = نوع الحوض (§١٢): من غير ظهر ولا مراية خلفية، المرايا الأمامية ٣،
+     * ومن غير مفحار (M) على القاعدة والجوانب. باقي القطع زي الأرضي بالحرف.
+     */
+    private fun ground(u: UnitSpec, fixed: Boolean, sink: Boolean = false): List<Part> {
         val w = u.width
         val h = u.height
         val d = u.depth
@@ -78,19 +84,25 @@ class PartsEngine(private val s: AppSettings) {
         val sideH = if (baseFull) h - ct else h          // ارتفاع الجنب
         val doorH = h - lowerHandle - gdd                // ارتفاع ضلفة الأرضي
 
-        out += Part("قاعدة", d, baseW, 1, s.edgeMapGroundBase)
-        out += Part("مراية أمامية", mw, inner, 1, s.edgeMapFrontMirror)
-        out += Part("مراية خلفية", mw, inner, 1, s.edgeMapBackMirror, thinPanel)
-        out += Part("جانب أيمن", d, sideH, 1, s.edgeMapGroundSides)
-        out += Part("جانب أيسر", d, sideH, 1, s.edgeMapGroundSides)
+        val baseCode = if (sink) EdgeMeters.withoutChamfer(s.edgeMapGroundBase) else s.edgeMapGroundBase
+        val sideCode = if (sink) EdgeMeters.withoutChamfer(s.edgeMapGroundSides) else s.edgeMapGroundSides
+
+        out += Part("قاعدة", d, baseW, 1, baseCode)
+        out += Part("مراية أمامية", mw, inner, if (sink) SINK_FRONT_MIRRORS else 1, s.edgeMapFrontMirror)
+        // الحوض مفتوح من الخلف: مفيش مراية خلفية ولا ظهر خالص (§١٢.٣)
+        if (!sink) out += Part("مراية خلفية", mw, inner, 1, s.edgeMapBackMirror, thinPanel)
+        out += Part("جانب أيمن", d, sideH, 1, sideCode)
+        out += Part("جانب أيسر", d, sideH, 1, sideCode)
         if (r > 0) out += Part("رف", d - sdd, inner, r, s.edgeMapShelf)
-        out += Part("ظهر", w - bd, h - bd, 1, "", backThickness)
+        if (!sink) out += Part("ظهر", w - bd, h - bd, 1, "", backThickness)
 
         if (fixed) {
-            out += Part("مراية تركيب", mw, h - t2, 1, "")
-            out += Part("الجزء الثابت", u.fixedPart + FIXED_PART_OFFSET - mw, h, 1, "")
+            out += Part("مراية تركيب", mw, h - t2, 1, s.edgeMapInstallationMirror)
+            // الجزء الثابت: الأرضي الثابت (ث + ٣٫٥ − مـ) · الحوض الثابت (ث − ٤٫٥) زي §١٢.٤
+            val fixedW = if (sink) u.fixedPart - SINK_FIXED_PART_OFFSET else u.fixedPart + FIXED_PART_OFFSET - mw
+            out += Part("الجزء الثابت", fixedW, h, 1, s.edgeMapFixedPart)
             // الحشوة = mw x (H - hph(e)) من غير خصم ارتفاع ضلفة الأرضي (جدول التحقق 8.7ب: 8x76.5)
-            out += Part("حشوة", mw, h - lowerHandle, 2, "")
+            out += Part("حشوة", mw, h - lowerHandle, 2, s.edgeMapFiller)
         }
 
         if (n > 0) {
@@ -172,6 +184,12 @@ class PartsEngine(private val s: AppSettings) {
     companion object {
         /** تصحيح ١: الثابت ٤ في معادلة ضلفة الوحدة الثابتة. */
         const val FIXED_DOOR_INNER = 4.0
+        /** §١٢: مرايا الوحدة الأمامية في الحوض ٣ قطع ثابتة في النوع. */
+        const val SINK_FRONT_MIRRORS = 3
+
+        /** §١٢.٤: عرض الجزء الثابت في الحوض الثابت = الجزء الثابت المدخل − ٤٫٥. */
+        const val SINK_FIXED_PART_OFFSET = 4.5
+
         /** §٨.٥: الثابت ٠٫٥ في ارتفاع وجه الدرج (مش خصم ارتفاع الضلفة). */
         const val DRAWER_FACE_DEDUCTION = 0.5
 

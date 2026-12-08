@@ -187,7 +187,7 @@ object UnitDrawing {
         }
 
         // الحوض: بيتزبط بين المرايات العلوية — رسم بس، ومش بيدخل في حساب القطع
-        if (u.hasSink) {
+        if (UnitTypes.isSink(u.type) || u.hasSink) {
             val sw = dw * 0.72f
             val sh = (dh * 0.20f).coerceAtMost(dh * 0.35f)
             val sink = RectF(

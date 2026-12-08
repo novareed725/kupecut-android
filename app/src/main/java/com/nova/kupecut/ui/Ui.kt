@@ -20,6 +20,7 @@ import com.google.android.material.card.MaterialCardView
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.nova.kupecut.R
+import com.nova.kupecut.engine.UnitTypes
 import java.util.Locale
 
 fun Context.dp(v: Int): Int = (v * resources.displayMetrics.density).toInt()
@@ -224,12 +225,18 @@ object Ui {
         return row
     }
 
-    /** مربع إحصائية: رقم كبير فوقه عنوان. */
-    fun stat(ctx: Context, title: String, value: String, tint: Int = R.color.brand_light): LinearLayout {
+    /** مربع إحصائية: رقم كبير فوقه عنوان، وكل مربع بلمسة لون مختلفة (تركواز · كحلي · عنبري). */
+    fun stat(
+        ctx: Context,
+        title: String,
+        value: String,
+        tint: Int = R.color.stat_teal_ink,
+        bgTint: Int = R.color.stat_teal_bg
+    ): LinearLayout {
         val col = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(ctx.dp(12), ctx.dp(14), ctx.dp(12), ctx.dp(12))
-            background = rounded(ctx, ContextCompat.getColor(ctx, R.color.surface_alt), 14)
+            background = rounded(ctx, ContextCompat.getColor(ctx, bgTint), 14)
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         }
         col.addView(TextView(ctx).apply {
@@ -247,6 +254,18 @@ object Ui {
             setPadding(0, ctx.dp(3), 0, 0)
         })
         return col
+    }
+
+    /** لون هادي لكل نوع وحدة — بيتعرض كشريط رفيع في كارت الوحدة. */
+    fun typeAccent(key: String): Int = when (key) {
+        UnitTypes.GROUND -> R.color.type_ground
+        UnitTypes.GROUND_FIXED -> R.color.type_ground_fixed
+        UnitTypes.SINK -> R.color.type_sink
+        UnitTypes.SINK_FIXED -> R.color.type_sink_fixed
+        UnitTypes.WALL -> R.color.type_wall
+        UnitTypes.WALL_FIXED -> R.color.type_wall_fixed
+        UnitTypes.DRAWERS -> R.color.type_drawers
+        else -> R.color.brand
     }
 
     fun statRow(ctx: Context, vararg cells: View): LinearLayout {

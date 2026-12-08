@@ -61,6 +61,8 @@ class MainActivity : AppCompatActivity() {
         p.units.add(UnitSpec(type = UnitTypes.WALL_FIXED, width = 70.0, height = 70.0, depth = 35.0, shelfCount = 1, doorCount = 2, fixedPart = 30.0))
         p.units.add(UnitSpec(type = UnitTypes.DRAWERS, width = 100.0, height = 80.0, depth = 60.0, drawerCount = 3, drawerHeight = 20.0))
         p.units.add(UnitSpec(type = UnitTypes.GROUND, width = 1.0, height = 80.0, depth = 60.0, shelfCount = 2, doorCount = 2))
+        p.units.add(UnitSpec(type = UnitTypes.SINK, width = 100.0, height = 80.0, depth = 60.0, shelfCount = 2, doorCount = 2))
+        p.units.add(UnitSpec(type = UnitTypes.SINK_FIXED, width = 100.0, height = 80.0, depth = 60.0, shelfCount = 2, doorCount = 2, fixedPart = 0.0))
         val big = Data.newProject("مشروع كبير للاختبار", "اختبار", "اختبار تصدير PDF على أكتر من صفحة")
         for (i in 1..40) {
             big.units.add(UnitSpec(type = UnitTypes.GROUND, width = 60.0 + i, height = 80.0, depth = 60.0, shelfCount = 2, doorCount = 2))

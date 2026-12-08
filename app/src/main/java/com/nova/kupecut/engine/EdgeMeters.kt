@@ -30,6 +30,9 @@ object EdgeMeters {
         }
     }
 
+    /** كود الشريط من غير حرف المفحار (M) — الحوض بيسقطه من القاعدة والجوانب (§١٢.٤). */
+    fun withoutChamfer(code: String): String = code.replace("M", "")
+
     /** عدد الأجناب المشرّطة في قطعة واحدة. */
     fun sidesCount(code: String): Int = sidesOf(code, 10.0, 20.0).size
 

@@ -208,7 +208,7 @@ class ProjectFragment : BaseFragment() {
         sizeRow.addView(TextView(ctx).apply {
             text = "${fmt(u.width)} × ${fmt(u.height)} × ${fmt(u.depth)}"
             textSize = 16f
-            setTextColor(ContextCompat.getColor(ctx, R.color.brand_light))
+            setTextColor(ContextCompat.getColor(ctx, R.color.numbers))
             typeface = Ui.semi(ctx)
             fontFeatureSettings = "tnum"
             textDirection = View.TEXT_DIRECTION_LTR
@@ -238,6 +238,11 @@ class ProjectFragment : BaseFragment() {
             setPadding(0, ctx.dp(5), 0, 0)
         })
 
+        // شريط رفيع بلون النوع — لمسة هادية، مش خلفية كاملة للكارت
+        row.addView(View(ctx).apply {
+            background = Ui.rounded(ctx, ContextCompat.getColor(ctx, Ui.typeAccent(u.type)), 2)
+            layoutParams = LinearLayout.LayoutParams(ctx.dp(4), ctx.dp(34)).apply { marginEnd = ctx.dp(10) }
+        })
         row.addView(texts)
         row.addView(Ui.iconButton(
             ctx, R.drawable.ic_edit, R.color.brand_light, R.color.surface_alt, R.color.brand,
