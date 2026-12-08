@@ -107,7 +107,8 @@ object UnitDrawing {
         val areaLeft = sideGap
         val areaRight = w * 0.97f
         val areaTop = h * 0.06f
-        val areaBottom = h - labelGap
+        // نسيب مساحة تحت لحرف العرض ونصه — من غيرها النص بيتقص في الـPDF
+        val areaBottom = h - labelGap - text.textSize * 1.1f
 
         // عمق المنظور: نسبة من العمق الحقيقي، محدودة عشان الرسمة ما تتشوهش
         val depthRatio = if (uw > 0f) (ud / uw).coerceIn(0.35f, 1.1f) else 0.5f
