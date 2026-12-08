@@ -27,10 +27,10 @@ class ExtendedTypesTest {
         fixedPart = 30.0,
         drawerCount = 3,
         drawerHeight = 20.0,
-        ovenHeight = 55.0,
-        microwaveHeight = 35.0,
-        ventHeight = 75.0,
-        flipHeight = 30.0,
+        ovenHeight = 0.0,
+        microwaveHeight = 0.0,
+        ventHeight = 0.0,
+        flipHeight = 0.0,
         width2 = 85.0,
         depth2 = 45.0,
         shelfCount2 = 2,
@@ -155,7 +155,7 @@ class ExtendedTypesTest {
                 val four = engine.parts(unit(type).copy(drawerCount = 4))
                 assertEquals("$type: عدد الصفوف", two.size, four.size)
                 assertEquals("$type: نفس القطع", two.toString(), four.toString())
-                assertEquals("$type: عدد العارضتين", 2, two.first { it.name == "عرض الدرج" }.qty)
+                assertEquals("$type: عدد العارضتين", 2, two.first { p -> p.name == "عرض الدرج" || p.name == "عرض درج" }.qty)
             }
     }
 

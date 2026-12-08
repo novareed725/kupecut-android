@@ -113,8 +113,9 @@ object Extended {
 
             "dressing_drawer_vanity_doors", "dressing_drawers_vanity", "dressing_horizontal_drawer",
             "dressing_horizontal_2_drawers", "dressing_wardrobe_drawers_inside",
-            "dressing_wardrobe_shelves", "dressing_wardrobe_shelves_drawers",
-            "dressing_wooden_plinth" -> DressingFamily.parts(u, c)
+            "dressing_wardrobe_four_equal_sections", "dressing_wardrobe_shelves",
+            "dressing_wardrobe_shelves_drawers", "dressing_wardrobe_shelves_drawers_pants",
+            "dressing_wardrobe_side_shelves", "dressing_wooden_plinth" -> DressingFamily.parts(u, c)
 
             else -> emptyList()
         }
