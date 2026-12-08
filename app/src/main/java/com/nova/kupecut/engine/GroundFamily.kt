@@ -191,7 +191,7 @@ object GroundFamily {
         out += c.p("جانب أيمن", d, h, 1, c.sidesCode)
         out += c.p("جانب أيسر", d, h, 1, c.sidesCode)
         faces.forEachIndexed { i, fh ->
-            out += c.p("عرض درج ${i + 1}", fh - CUSTOM_SIDE_DROP, w, 2, c.drawerWidthCode)
+            out += c.p("عرض درج ${i + 1}", fh - CUSTOM_SIDE_DROP, w - swd, 2, c.drawerWidthCode)
         }
         faces.forEachIndexed { i, fh ->
             out += c.p("عمق درج ${i + 1}", fh - CUSTOM_SIDE_DROP, u.slideLength, 2, c.drawerDepthCode)

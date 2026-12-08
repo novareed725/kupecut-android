@@ -137,7 +137,7 @@ object SpecialFamily {
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         out += c.p("قاع درج", (w - 7.8 - 11 * c.ct) / 3 - 2, d - TV_BOTTOM_DEPTH_DROP, 3, "", c.thin)
         if (n > 0) out += c.p("ضلفة", w / n - 2 * c.overlap, h - TV_DOOR_DROP, n, "")
-        out += c.p("قاطوع عمودي", d - c.bd, h - c.t2, 2, c.partitionCode)
+        if (n > 1) out += c.p("قاطوع عمودي", d - c.bd, h - c.t2, n - 1, c.partitionCode)
         return out
     }
 }

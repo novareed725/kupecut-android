@@ -16,7 +16,7 @@ object CornerFamily {
     private const val BACK2_DRESSING = 3.2
     private const val BACK2_WALL = 7.4
     /** عرض المرايا: ٨ في المطبخ و١٠ في الدريسنج. */
-    private const val KITCHEN_MIRROR = 8.0
+    private const val c.mw = 8.0
     private const val DRESSING_MIRROR = 10.0
 
     fun parts(u: UnitSpec, c: ExtendedCtx): List<Part> = when (u.type) {
@@ -42,14 +42,14 @@ object CornerFamily {
         out += c.p("جانب أيسر", d2, h, 1, "OM")
         out += c.p("ظهر ١", w - c.bd, h - c.bd, 1, "", c.thin)
         out += c.p("ظهر ٢", w2 - BACK2_GROUND, h - c.bd, 1, "", c.thin)
-        out += c.p("مراية خلفية", KITCHEN_MIRROR, h - c.t2, 1, c.backMirrorCode, c.thin)
-        out += c.p("مراية خلفية عارضة ١", KITCHEN_MIRROR, w - c.ct, 1, c.backMirrorCode)
-        out += c.p("مراية خلفية عارضة ٢", KITCHEN_MIRROR, w2 - c.ct, 1, c.backMirrorCode)
-        out += c.p("مراية أمامية ١", KITCHEN_MIRROR, w - c.ct - c.rr, 1, c.frontMirrorCode)
-        out += c.p("مراية أمامية ٢", KITCHEN_MIRROR, w2 - c.ct - d2, 1, c.frontMirrorCode)
+        out += c.p("مراية خلفية", c.mw, h - c.t2, 1, c.backMirrorCode, c.thin)
+        out += c.p("مراية خلفية عارضة ١", c.mw, w - c.ct, 1, c.backMirrorCode)
+        out += c.p("مراية خلفية عارضة ٢", c.mw, w2 - c.ct, 1, c.backMirrorCode)
+        out += c.p("مراية أمامية ١", c.mw, w - c.ct - c.rr, 1, c.frontMirrorCode)
+        out += c.p("مراية أمامية ٢", c.mw, w2 - c.ct - d2, 1, c.frontMirrorCode)
         out += c.p("ضلفة ركنة ١", w - d - 2.3, h - 4 - c.dLow - c.dGdd, 1, "O")
         out += c.p("ضلفة ركنة ٢", w2 - d2 - 1, h - 4 - c.dLow - c.dGdd, 1, "O")
-        if (sc > 0) out += c.p("رف", w - c.ct - c.rr, w2 - c.ct - c.rr, sc, "رف ركنة شكل L")
+        if (sc > 0) out += c.p("رف", w - c.ct - c.rr, w2 - c.ct - c.rr, sc, "I")
         return out
     }
 
@@ -68,10 +68,10 @@ object CornerFamily {
         out += c.p("جانب ٢", d2, h, 1, "OM")
         out += c.p("ظهر ١", w - c.bd, h - c.bd, 1, "", c.thin)
         out += c.p("ظهر ٢", w2 - BACK2_WALL, h - c.bd, 1, "", c.thin)
-        out += c.p("مراية تركيب", KITCHEN_MIRROR, h - c.t2, 1, "IIM")
+        out += c.p("مراية تركيب", c.mw, h - c.t2, 1, "IIM")
         out += c.p("ضلفة ١", w - d - 2.3, h - 3.5 - c.dLow, 1, "O")
         out += c.p("ضلفة ٢", w2 - d2 - 1.2, h - 3.5 - c.dLow, 1, "O")
-        if (sc > 0) out += c.p("رف", w - c.ct - c.rr, w2 - c.ct - c.rr, sc, "رف ركنة شكل L")
+        if (sc > 0) out += c.p("رف", w - c.ct - c.rr, w2 - c.ct - c.rr, sc, "I")
         return out
     }
 
@@ -92,9 +92,9 @@ object CornerFamily {
         out += c.p("ظهر ٢", w2 - BACK2_DRESSING, h - c.bd, 1, "", c.thin)
         out += c.p("مراية خلفية ١", DRESSING_MIRROR, h - c.t2, 1, c.backMirrorCode, c.thin)
         out += c.p("مراية خلفية ٢", DRESSING_MIRROR, h - c.t2, 2, c.backMirrorCode, c.thin)
-        out += c.p("ضلفة ١", w - d - 1, h - 0.5, 1, "O")
+        out += c.p("ضلفة ١", w - d - 1, h - c.gdd, 1, "O")
         out += c.p("ضلفة ٢", w2 - d - 2.6, h - 0.5, 1, "O")
-        if (sc > 0) out += c.p("رف", w - c.ct - c.rr, w2 - c.ct - c.rr, sc, "رف ركنة شكل L")
+        if (sc > 0) out += c.p("رف", w - c.ct - c.rr, w2 - c.ct - c.rr, sc, "I")
         return out
     }
 
@@ -116,8 +116,8 @@ object CornerFamily {
         out += c.p("ظهر ٢", w2 - BACK2_DRESSING, h - c.bd, 1, "", c.thin)
         out += c.p("مراية خلفية ١", DRESSING_MIRROR, h - c.t2, 1, c.backMirrorCode, c.thin)
         out += c.p("مراية خلفية ٢", DRESSING_MIRROR, h - c.t2, 2, c.backMirrorCode, c.thin)
-        out += c.p("ضلفة ١", w - d - 1, h - 0.5, 1, "O")
-        out += c.p("ضلفة ٢", w2 - d2 - 2.6, h - 0.5, 1, "O")
+        out += c.p("ضلفة ١", w - d - 1, h - c.gdd, 1, "O")
+        out += c.p("ضلفة ٢", w2 - d2 - 2.6, h - c.gdd, 1, "O")
         if (sc > 0) out += c.p("رف ١", d - c.sdd, w - c.ct - c.rr, sc, "I")
         if (s2 > 0) out += c.p("رف ٢", d2 - c.sdd, w2 - c.ct - c.rr, s2, "I")
         return out
@@ -141,10 +141,10 @@ object CornerFamily {
         out += c.p("ظهر ٢", w2 - BACK2_DRESSING, h - c.bd, 1, "", c.thin)
         out += c.p("مراية خلفية ١", DRESSING_MIRROR, h - c.t2, 1, c.backMirrorCode, c.thin)
         out += c.p("مراية خلفية ٢", DRESSING_MIRROR, h - c.t2, 2, c.backMirrorCode, c.thin)
-        out += c.p("ضلفة ١", w - d - 1, h - 0.5, 1, "O")
-        out += c.p("ضلفة ٢", w2 - d2 - 2.6, h - 0.5, 1, "O")
+        out += c.p("ضلفة ١", w - d - 1, h - c.gdd, 1, "O")
+        out += c.p("ضلفة ٢", w2 - d2 - 2.6, h - c.gdd, 1, "O")
         out += c.p("رف", d - c.sdd, w - c.ct - c.rr, 1, "I")
-        if (sc > 0) out += c.p("رف صغير", d2, w2 - d2 - c.ct, sc, "رف ركنة شكل L")
+        if (sc > 0) out += c.p("رف صغير", d2, w2 - d2 - c.ct, sc, "I")
         return out
     }
 }
