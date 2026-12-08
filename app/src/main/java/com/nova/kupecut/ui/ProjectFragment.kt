@@ -109,7 +109,7 @@ class ProjectFragment : BaseFragment() {
                             }
                             .setNegativeButton("إلغاء", null)
                             .show()
-                    }
+                    })
                 })
             }
         }
