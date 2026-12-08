@@ -48,7 +48,7 @@ class SiteComparisonTest {
         if (obj == null) return
         for (key in obj.keys()) {
             val v = obj.get(key)
-            if (key == "options" && v is JSONObject) { apply(u, s, v, unmapped); continue }
+            if ((key == "options" || key == "settings_override") && v is JSONObject) { apply(u, s, v, unmapped); continue }
             if (v == JSONObject.NULL || v is JSONObject || v is JSONArray) continue
             var n = camel(key)
             n = unitAlias[n] ?: n
@@ -96,7 +96,7 @@ class SiteComparisonTest {
                 if (abs(p.width - sw) > tol) diffs += "$tag العرض: عندنا ${f(p.width)} / الموقع ${f(sw)} / فرق ${f(p.width - sw)}"
                 if (abs(p.height - sh) > tol) diffs += "$tag الارتفاع: عندنا ${f(p.height)} / الموقع ${f(sh)} / فرق ${f(p.height - sh)}"
                 if (p.qty != r.getInt("qty")) diffs += "$tag الكمية: عندنا ${p.qty} / الموقع ${r.getInt("qty")}"
-                val se = r.optString("edge_code", "")
+                val se = if (r.isNull("edge_code")) "" else r.getString("edge_code")
                 if (p.edge != se) diffs += "$tag كود الشريط: عندنا «${p.edge}» / الموقع «$se»"
             }
             unmapped.forEach { diffs += "الحالة $id: حقل `$it` مش مدعوم عندنا (لازم يتضاف أو نقرر إنه مش مستخدم)" }
