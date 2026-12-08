@@ -135,6 +135,7 @@ class UnitFragment : BaseFragment() {
                 }
                 addView(Ui.divider(ctx))
                 addView(Ui.kv(ctx, "إجمالي الشريط (م)", fmtM(EdgeMeters.total(parts, waste))))
+                addView(Ui.sub(ctx, "العرض هو الطول في الورقة، والارتفاع هو العرض."))
                 addView(Ui.kv(ctx, "عدد الأجناب المشرّطة", EdgeMeters.totalSides(parts).toString()))
             }
         })

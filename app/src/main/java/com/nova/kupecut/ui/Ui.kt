@@ -279,6 +279,10 @@ object Ui {
         val group = ChipGroup(ctx).apply {
             isSingleSelection = true
             isSelectionRequired = false
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
         }
         options.forEach { (key, text) ->
             val chip = Chip(ctx).apply {
