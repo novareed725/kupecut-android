@@ -260,7 +260,8 @@ object DressingFamily {
         out += c.p("جانب أيسر", d - c.bd, h - c.ct, 1, c.sideLeftCode)
         out += c.p("قاعدة / برنيطة علوية", d, w, 1, c.baseCode)
         out += c.p("جالة", 8.0, w - c.t2, 1, c.vanityRailCode)
-        out += c.p("عرض الدرج", sideH, d - c.sdd, 2 * n, c.drawerWidthCode)
+        // §٢٤.١٩ (متحقق على ٤٠ حالة في الحزمة): عرض الدرج = H/n − ٤٫٥ − خصم أرضي − (ct+٨)/n
+        out += c.p("عرض الدرج", h / n - 4.5 - c.dGdd - (c.ct + 8.0) / n, w - 9.8 - 4 * c.dCt, 2 * n, c.drawerWidthCode)
         out += c.p("عمق الدرج", sideH, d - c.sdd, 2 * n, c.drawerDepthCode)
         out += c.p("قاع درج", w - VANITY_BOTTOM_W, d - VANITY_BOTTOM_D, n, "", c.thin)
         out += c.p("وش الدرج", w - 2 * c.overlap, stack / n - VANITY_FACE_GAP, n, c.doorCode)

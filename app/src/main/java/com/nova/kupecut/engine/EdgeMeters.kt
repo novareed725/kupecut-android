@@ -61,10 +61,8 @@ object EdgeMeters {
     fun partDims(part: Part): Pair<Double, Double> {
         var w = part.width
         var h = part.height
-        val code = part.edge.trim().uppercase()
-        if (part.name == "قاعدة" && code in SHORTEN_BASE_CODES) {
-            if (w >= h) w -= EDGE_THICKNESS_CM else h -= EDGE_THICKNESS_CM
-        }
+        // §٢٤.٢٢: مفيش قص ٠٫٢ للقاعدة في حساب الشريط — الأبعاد زي ما هي.
+        
         return w to h
     }
 
