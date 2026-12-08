@@ -159,8 +159,8 @@ object DressingFamily {
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - c.gdd, n, "O")
         if (dc > 0) {
-            out += c.p("رف الدرج", d - c.sdd, quarter - 1.25 * c.ct, 1, "I")
             if (u.drawerUnitCount > 0) {
+                out += c.p("رف الدرج", d - c.sdd, quarter - 1.25 * c.ct, 1, "I")
                 out += c.p("جانب الدرج", d - TOWER_SIDE_DEPTH, tower, u.drawerUnitCount, "I")
                 out += c.p("فيلر", fw, tower, u.drawerUnitCount, c.fillerCode)
             }
@@ -276,7 +276,7 @@ object DressingFamily {
         val out = mutableListOf<Part>()
         val half = if (two) w / 2 else w
         // §١٤: في الأدراج الافقية القاعدة السفلية والعلوية OM
-        out += c.p("قاعدة سفلية", d, w - 0.2, 1, "OM")
+        out += c.p("قاعدة سفلية", if (two) d else d - c.bd, w - 0.2, 1, "OM")
         // جوانب الأدراج الافقية (متحقق ٧:١٣): (D − ٢) × (H − ٣٫٦)
         out += c.p("جانب أيمن", d - c.bd, h - c.t2, 1, c.sideRightCode)
         out += c.p("جانب أيسر", d - c.bd, h - c.t2, 1, c.sideLeftCode)
@@ -288,7 +288,7 @@ object DressingFamily {
             if (two) 4 else 2, c.drawerWidthCode)
         out += c.p("عمق الدرج", h - HORIZONTAL_SIDE, d - c.sdd, if (two) 4 else 2, c.drawerDepthCode)
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
-        out += c.p("قاع درج", half - if (two) HORIZONTAL_BOTTOM_HALF else VANITY_BOTTOM_W,
+        out += c.p("قاع درج", half - if (two) HORIZONTAL_BOTTOM_HALF else VANITY_BOTTOM_W + 2 * c.dCt,
             d - VANITY_BOTTOM_D, if (two) 2 else 1, "", c.thin)
         out += c.p("وش الدرج", half - c.dwd, h - HORIZONTAL_FACE_DROP - c.dGdd, if (two) 2 else 1, c.doorCode)
         return out

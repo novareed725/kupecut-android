@@ -30,7 +30,7 @@ object PartLabels {
     /** النوعين دول الموقع بيسمي الوش فيهم «وجه الدرج» زي باقي الأنواع. */
     private val faceTall = listOf(
         "tall_drawers_bottom_appliances_doors_top", "tall_drawers_side_doors_top",
-    ).associateWith { mapOf("وش الدرج" to "وجه الدرج") }
+    ).associateWith { mapOf("وش الدرج" to "وجه الدرج", "وش درج" to "وجه الدرج") }
 
     /** البرنيطة بدل السقف في الدولاب الطويل والقلاب، وجوانب بأسماء الموقع. */
     private val tallish = listOf(
@@ -51,7 +51,7 @@ object PartLabels {
             "جانب أيمن" to "الجنب 1", "جانب أيسر" to "الجنب 2", "شفاط" to "هوايه",
             "ضلفة علوية" to "ضلفة علوية مفصلي")
         set("tall_drawers_bottom_appliances_doors_top", "لوح الشفاط" to "هوايه",
-            "ضلفة علوية" to "ضلفة علوية مفصلي", "رف وسط" to "رف اضافي", "رف جهاز" to "رف اضافي")
+            "رف وسط" to "رف اضافي", "رف جهاز" to "رف اضافي")
         set("tall_drawers_side_appliances_doors", "رف جهاز" to "رف اضافي", "لوح الشفاط" to "هوايه", "ضلفة علوية" to "ضلفة علوية مفصلي")
         set("tall_drawers_bottom_rail_top_doors", "رف جهاز" to "رف اضافي", "رف وسط" to "رف اضافي", "ضلفة علوية" to "ضلفة علوية مفصلي")
         set("tall_drawers_side_doors_top", "رف جهاز" to "رف اضافي", "رف وسط" to "رف اضافي", "ضلفة علوية" to "ضلفة علوية مفصلي")
