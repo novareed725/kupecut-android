@@ -16,7 +16,7 @@ object CornerFamily {
     private const val BACK2_DRESSING = 3.2
     private const val BACK2_WALL = 7.4
     /** عرض المرايا: ٨ في المطبخ و١٠ في الدريسنج. */
-    private const val c.mw = 8.0
+    private const val KITCHEN_MIRROR = 8.0
     private const val DRESSING_MIRROR = 10.0
 
     fun parts(u: UnitSpec, c: ExtendedCtx): List<Part> = when (u.type) {
