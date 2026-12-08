@@ -133,7 +133,8 @@ class PartsEngine(private val s: AppSettings) {
         val dh = u.drawerHeight
         val out = mutableListOf<Part>()
 
-        val inner = if (baseFull) w else w - t2
+        val baseW = if (baseFull) w else w - t2
+        val inner = w - t2
         val sideH = if (baseFull) h - ct else h
 
         out += Part("قاعدة", d, baseW, 1, s.edgeMapGroundBase)
