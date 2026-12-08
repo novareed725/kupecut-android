@@ -25,7 +25,7 @@ object PartLabels {
     private val rawFace = listOf(
         "drawer_built_in_oven", "drawer_bottom_rail_built_in_oven", "tall_drawers_bottom_appliances_doors_top",
         "tall_drawers_bottom_rail_top_doors", "tall_drawers_side_appliances_doors", "tall_drawers_side_doors_top",
-    ).associateWith { mapOf("وش الدرج" to "وجه الدرج") }
+    ).associateWith { mapOf("وش الدرج" to "وش درج") }
 
     /** البرنيطة بدل السقف في الدولاب الطويل والقلاب، وجوانب بأسماء الموقع. */
     private val tallish = listOf(
