@@ -22,11 +22,10 @@ class PartsEngine(private val s: AppSettings) {
     private val mw: Double get() = s.mirrorWidth
 
     /**
-     * سمك الظهر: الـAPI بيرجّع router_thickness، وبيبقى counter_thickness لو خامة الظهر
-     * basic/add_1/add_2. الوحدات بتاعتنا بتستخدم قيمة الموقع الافتراضية «default»،
-     * والسمك اللي بترجعه مش متأكدين منه، فمش بنعرض سمك للظهر لحد ما نتأكد — مفيش رقم مخترع.
+     * سمك الظهر: قيمة الموقع الافتراضية «default» = ظهر مفحور، وسمكه router_thickness (٠٫٦).
+     * لو الوحدة خامة ظهرها basic/add_1/add_2 بيبقى counter_thickness — الحقل ده لسه مش موجود عندنا.
      */
-    private val backThickness: Double? get() = null
+    private val backThickness: Double? get() = s.routerThickness
     /** سمك المرايا الخلفية وقيعان الأدراج زي ما الـAPI بيرجّعه. */
     private val thinPanel: Double get() = s.routerThickness
     private val bd: Double get() = s.backDeduction
