@@ -38,6 +38,10 @@ class ExtendedCtx(val s: AppSettings) {
             else -> 0.0
         }
 
+    /** §٢٢.١: هـ في ضلف الدولاب = ٣٫٥ لو المقبض بيلت إن أو C/L، و٠ لو عادي. */
+    val doorHandleDrop: Double
+        get() = if (s.handleType == AppSettings.HANDLE_REGULAR) 0.0 else hph
+
     val ceilingDrop: Double
         get() = if (s.handleType == AppSettings.HANDLE_HIDDEN_CHASSIS) drop else 0.0
 
