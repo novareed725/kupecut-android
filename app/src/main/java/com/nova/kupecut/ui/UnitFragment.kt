@@ -59,21 +59,44 @@ class UnitFragment : BaseFragment() {
         val totals = ProjectTotalsCalc.of(settings, listOf(u))
 
         content.addView(headerCard(ctx, u))
-        content.addView(Ui.statRow(
-            ctx,
-            Ui.stat(
-                ctx, "إجمالي القطع", parts.sumOf { it.qty }.toString(),
-                tint = R.color.stat_teal_ink, bgTint = R.color.stat_teal_bg
-            ),
-            Ui.stat(
-                ctx, "إجمالي المساحة", fmt(totals.areaM2),
-                tint = R.color.stat_navy_ink, bgTint = R.color.stat_navy_bg
-            ),
-            Ui.stat(
-                ctx, "متر الشريط", fmtM(totals.edgeMeters),
-                tint = R.color.stat_amber_ink, bgTint = R.color.stat_amber_bg
-            )
-        ))
+        // أربع خانات صغيرة زي الموقع: العرض · الارتفاع · العمق · عدد الأدراج
+        val rowA = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL }
+        val rowB = LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(0, ctx.dp(8), 0, ctx.dp(12))
+        }
+        fun cell(label: String, value: String): View {
+            val box = LinearLayout(ctx).apply {
+                orientation = LinearLayout.VERTICAL
+                background = Ui.rounded(ctx, ContextCompat.getColor(ctx, R.color.surface_alt), 12)
+                setPadding(ctx.dp(10), ctx.dp(8), ctx.dp(10), ctx.dp(8))
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+            }
+            box.addView(TextView(ctx).apply {
+                text = label
+                textSize = 11f
+                setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
+                typeface = Ui.regular(ctx)
+            })
+            box.addView(TextView(ctx).apply {
+                text = value
+                textSize = 15f
+                setTextColor(ContextCompat.getColor(ctx, R.color.ink))
+                typeface = Ui.bold(ctx)
+                fontFeatureSettings = "tnum"
+                setPadding(0, ctx.dp(2), 0, 0)
+            })
+            return box
+        }
+        val drawers = if (UnitTypes.hasDrawers(u.type)) u.drawerCount.toString() else "—"
+        rowA.addView(cell("العرض", fmt(u.width) + " سم"))
+        rowA.addView(View(ctx).apply { layoutParams = LinearLayout.LayoutParams(ctx.dp(8), 1) })
+        rowA.addView(cell("الارتفاع", fmt(u.height) + " سم"))
+        rowB.addView(cell("العمق", fmt(u.depth) + " سم"))
+        rowB.addView(View(ctx).apply { layoutParams = LinearLayout.LayoutParams(ctx.dp(8), 1) })
+        rowB.addView(cell("عدد الأدراج", drawers))
+        content.addView(rowA)
+        content.addView(rowB)
 
         content.addView(Ui.card(ctx) {
             addView(Ui.cardTitle(ctx, "رسمة الوحدة — أمامي"))
@@ -255,19 +278,10 @@ class UnitFragment : BaseFragment() {
         })
         texts.addView(TextView(ctx).apply {
             text = UnitTypes.labelOf(u.type)
-            textSize = 20f
+            textSize = 18f
             setTextColor(ContextCompat.getColor(ctx, R.color.ink))
             typeface = Ui.bold(ctx)
             setPadding(0, ctx.dp(2), 0, 0)
-        })
-        texts.addView(TextView(ctx).apply {
-            text = "${fmt(u.width)} × ${fmt(u.height)} × ${fmt(u.depth)} سم"
-            textSize = 24f
-            setTextColor(ContextCompat.getColor(ctx, R.color.brand_light))
-            typeface = Ui.bold(ctx)
-            fontFeatureSettings = "tnum"
-            textDirection = View.TEXT_DIRECTION_LTR
-            setPadding(0, ctx.dp(4), 0, 0)
         })
         unitDetails(u)?.let { d ->
             texts.addView(TextView(ctx).apply {
@@ -280,7 +294,8 @@ class UnitFragment : BaseFragment() {
         }
         row.addView(texts)
         row.addView(Ui.iconButton(
-            ctx, R.drawable.ic_edit, R.color.brand_light, R.color.surface_alt, R.color.brand
+            ctx, R.drawable.ic_edit, R.color.brand_light, R.color.surface_alt, R.color.brand,
+            sizeDp = 34, iconDp = 16
         ) {
             (activity as? MainActivity)?.push(UnitFormFragment.newInstance(projectId, unitIndex))
         })
@@ -322,7 +337,7 @@ class UnitFragment : BaseFragment() {
         }
         top.addView(TextView(ctx).apply {
             text = part.name
-            textSize = 16f
+            textSize = 15f
             setTextColor(ContextCompat.getColor(ctx, R.color.ink))
             typeface = Ui.bold(ctx)
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
@@ -330,7 +345,7 @@ class UnitFragment : BaseFragment() {
         top.addView(TextView(ctx).apply {
             text = "×${part.qty}"
             textDirection = View.TEXT_DIRECTION_LTR
-            textSize = 16f
+            textSize = 13f
             setTextColor(ContextCompat.getColor(ctx, R.color.brand_light))
             typeface = Ui.bold(ctx)
             fontFeatureSettings = "tnum"
@@ -338,15 +353,14 @@ class UnitFragment : BaseFragment() {
         })
         inner.addView(top)
 
-        // المقاس هو أهم رقم في الكارت
+        // المقاس بالاسم مش رقمين جنب بعض
         inner.addView(TextView(ctx).apply {
-            text = "${numText(fmt(part.width))} × ${numText(fmt(part.height))} سم"
-            textSize = 21f
-            setTextColor(ContextCompat.getColor(ctx, R.color.brand_light))
-            typeface = Ui.bold(ctx)
+            text = "الطول " + fmt(part.width) + " سم · العرض " + fmt(part.height) + " سم"
+            textSize = 13f
+            setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
+            typeface = Ui.regular(ctx)
             fontFeatureSettings = "tnum"
-            textDirection = View.TEXT_DIRECTION_LTR
-            setPadding(0, ctx.dp(6), 0, 0)
+            setPadding(0, ctx.dp(3), 0, 0)
         })
 
         val details = mutableListOf<String>()

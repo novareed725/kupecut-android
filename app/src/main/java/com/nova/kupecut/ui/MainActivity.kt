@@ -6,7 +6,6 @@ import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
-import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.nova.kupecut.R
 import com.nova.kupecut.data.Data
 import com.nova.kupecut.data.Prefs
@@ -16,36 +15,28 @@ import com.nova.kupecut.model.UnitSpec
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var nav: BottomNavigationView
+    private lateinit var drawer: androidx.drawerlayout.widget.DrawerLayout
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.decorView.layoutDirection = View.LAYOUT_DIRECTION_RTL
         setContentView(R.layout.activity_main)
-        nav = findViewById(R.id.nav)
-        nav.itemActiveIndicatorColor = android.content.res.ColorStateList.valueOf(
-            androidx.core.content.ContextCompat.getColor(this, R.color.accent_soft)
-        )
-        val states = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
-        val colors = intArrayOf(
-            androidx.core.content.ContextCompat.getColor(this, R.color.brand),
-            androidx.core.content.ContextCompat.getColor(this, R.color.ink_soft)
-        )
-        nav.itemIconTintList = android.content.res.ColorStateList(states, colors)
-        nav.itemTextColor = android.content.res.ColorStateList(states, colors)
-        nav.setOnItemSelectedListener { item ->
-            when (item.itemId) {
-                R.id.nav_dashboard -> showRoot(DashboardFragment())
-                R.id.nav_projects -> showRoot(ProjectsFragment())
-                R.id.nav_quick -> showRoot(SoonFragment.newInstance("تقطيع سريع"))
-                R.id.nav_designer -> showRoot(DesignerFragment())
-                R.id.nav_settings -> showRoot(SettingsFragment())
+        drawer = findViewById(R.id.drawer)
+
+        fun row(id: Int, f: () -> Unit) {
+            findViewById<View>(id).setOnClickListener {
+                drawer.closeDrawers()
+                f()
             }
-            true
         }
+        row(R.id.rowProjects) { showRoot(ProjectsFragment()) }
+        row(R.id.rowCutting) { showRoot(SoonFragment.newInstance("التقطيع")) }
+        row(R.id.rowDesigner) { showRoot(DesignerFragment()) }
+        row(R.id.rowSettings) { showRoot(SettingsFragment()) }
+
         if (savedInstanceState == null) {
             if (intent.getBooleanExtra("seed", false)) seedDemo()
-            nav.selectedItemId = R.id.nav_dashboard
+            showRoot(DashboardFragment())
         }
     }
 
@@ -99,8 +90,12 @@ class MainActivity : AppCompatActivity() {
         supportFragmentManager.beginTransaction().replace(R.id.container, f).commit()
     }
 
-    fun selectTab(itemId: Int) {
-        nav.selectedItemId = itemId
+    fun openDrawer() {
+        drawer.openDrawer(androidx.core.view.GravityCompat.END)
+    }
+
+    fun closeDrawer() {
+        drawer.closeDrawers()
     }
 
     fun push(f: Fragment) {

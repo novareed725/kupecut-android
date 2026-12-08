@@ -1,101 +1,132 @@
 package com.nova.kupecut.ui
 
 import android.content.Context
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.core.content.ContextCompat
+import com.google.android.material.card.MaterialCardView
 import com.nova.kupecut.R
 import com.nova.kupecut.data.Data
-import com.nova.kupecut.data.Prefs
-import com.nova.kupecut.data.ProjectStatus
-import com.nova.kupecut.data.SettingsStore
-import com.nova.kupecut.engine.ProjectTotalsCalc
 
-/** لوحة التحكم: آخر مشروع، إجماليات سريعة، واختصارات الشغل. */
+/**
+ * الرئيسية: اللوجو وأيقونة القائمة فوق، ومستطيل «مشروع جديد»، وبعده كل المشاريع ككروت.
+ * مفيش عنوان ولا مربعات إجماليات ولا اختصارات — الشاشة كلها مشاريع.
+ */
 class DashboardFragment : BaseFragment() {
 
     override fun build() {
         val ctx: Context = requireContext()
         Data.ensure(ctx)
-        val settings = SettingsStore.load(ctx)
 
-        content.addView(Ui.hero(ctx, "تقطيع المطابخ", "أجزاء الوحدة من المقاسات وإعدادات التقطيع — شغال من غير نت."))
+        content.addView(header(ctx))
+        content.addView(newProject(ctx))
 
-        val last = Data.project(Prefs.lastProjectId(ctx)) ?: Data.projects.firstOrNull()
-        val totals = if (last != null) ProjectTotalsCalc.of(settings, last.units) else null
-
-        // المربعات كلها بنفس النطاق: كل الوحدات في كل المشاريع — مش مربع للمشاريع ومربع لوحدة واحدة.
-        val allUnits = Data.projects.flatMap { it.units }
-        val unitCount = allUnits.sumOf { if (it.copies > 0) it.copies else 1 }
-        val allTotals = ProjectTotalsCalc.of(settings, allUnits)
-        content.addView(Ui.statRow(ctx,
-            Ui.stat(ctx, Ui.units(unitCount), unitCount.toString()),
-            Ui.stat(ctx, Ui.pieces(allTotals.pieces), allTotals.pieces.toString()),
-            Ui.stat(ctx, "متر الشريط", fmtM(allTotals.edgeMeters), R.color.stat_amber_ink, R.color.stat_amber_bg)
-        ))
-
-        if (last == null) {
-            content.addView(Ui.card(ctx) {
-                addView(Ui.value(ctx, "ابدأ أول مشروع"))
-                addView(Ui.sub(ctx, "اعمل مشروع، ضيف وحدات بالمقاسات، وشوف قايمة الأجزاء وأمتار الشريط."))
-                addView(Ui.button(ctx, "مشروع جديد", primary = true) {
-                    (activity as? MainActivity)?.push(ProjectFormFragment.newInstance())
-                })
-            })
+        val projects = Data.projects.sortedByDescending { it.updatedAt }
+        content.addView(Ui.sub(ctx, "المشاريع: " + projects.size))
+        if (projects.isEmpty()) {
+            content.addView(Ui.sub(ctx, "لسه مفيش مشاريع. اضغط «مشروع جديد» وابدأ."))
         } else {
-            content.addView(Ui.section(ctx, "آخر مشروع فتحته"))
-            // كارت المشروع: الدوس عليه بيفتحه — مفيش زراير جواه
-            // اسم المشروع كبير + العميل صغير تحته + عدد الوحدات على نفس السطر الناحية التانية
-            val lastCard = Ui.card(ctx) {
-                addView(Ui.projectLine(
-                    ctx,
-                    last.name.ifBlank { "من غير اسم" },
-                    last.client,
-                    "${last.units.size} ${Ui.units(last.units.size)}"
-                ))
-            }
-            lastCard.isClickable = true
-            lastCard.setOnClickListener {
-                (activity as? MainActivity)?.push(ProjectFragment.newInstance(last.id))
-            }
-            content.addView(lastCard)
+            projects.forEach { p -> content.addView(projectCard(ctx, p)) }
         }
+    }
 
-        content.addView(Ui.button(ctx, "كل المشاريع", primary = false) {
-            (activity as? MainActivity)?.selectTab(R.id.nav_projects)
-        })
-
-        // للتصوير والاختبار بس: بيظهر لما التطبيق يتفتح بفلاج seed، ومش بيبان للمستخدم العادي.
-        val seedUi = activity?.intent?.getBooleanExtra("seed", false) == true
-        if (seedUi) {
-            content.addView(Ui.button(ctx, "معاينة PDF طويل (اختبار)", primary = false) {
-                val rows = (1..60).map { i ->
-                    listOf(i.toString(), "قطعة اختبار $i", "96.4", "60", "1", "2 طول + مفحار")
-                }
-                val file = PdfExport.buildBlocks(
-                    ctx,
-                    "اختبار تعدد الصفحات",
-                    listOf("عدد السطور: 60", "الغرض: التأكد إن عناوين الجدول بتتكرر في كل صفحة"),
-                    listOf(
-                        PdfExport.Column("م", 0.5f),
-                        PdfExport.Column("القطعة", 2.0f),
-                        PdfExport.Column("العرض", 0.9f),
-                        PdfExport.Column("الارتفاع", 0.9f),
-                        PdfExport.Column("الكمية", 0.8f),
-                        PdfExport.Column("شريط الحافة", 2.0f)
-                    ),
-                    listOf(
-                        PdfExport.Block(
-                            "وحدة اختبار طويلة",
-                            "100 × 80 × 60 سم",
-                            listOf("60 سطر · الغرض: تكرار العناوين في كل صفحة"),
-                            rows
-                        )
-                    ),
-                    "اختبار-صفحتين.pdf"
-                )
-                (activity as? MainActivity)?.push(PdfPreviewFragment.newInstance(file.absolutePath, "اختبار تعدد الصفحات"))
-            })
+    /** اللوجو + اسم التطبيق، وأيقونة القائمة على الطرف التاني. */
+    private fun header(ctx: Context): View {
+        val bar = LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, ctx.dp(6), 0, ctx.dp(14))
         }
-        content.addView(Ui.button(ctx, "إعدادات التقطيع", primary = false) {
-            (activity as? MainActivity)?.selectTab(R.id.nav_settings)
+        bar.addView(ImageView(ctx).apply {
+            setImageResource(R.drawable.ic_logo)
+            layoutParams = LinearLayout.LayoutParams(ctx.dp(40), ctx.dp(40))
         })
+        bar.addView(TextView(ctx).apply {
+            text = ctx.getString(R.string.app_name)
+            textSize = 17f
+            setTextColor(ContextCompat.getColor(ctx, R.color.ink))
+            typeface = Ui.bold(ctx)
+            setPadding(ctx.dp(10), 0, 0, 0)
+        })
+        bar.addView(View(ctx).apply {
+            layoutParams = LinearLayout.LayoutParams(0, 1, 1f)
+        })
+        bar.addView(
+            Ui.iconButton(
+                ctx, R.drawable.ic_menu, R.color.ink, R.color.surface_alt, R.color.line,
+                sizeDp = 40, iconDp = 20
+            ) {
+                (activity as? MainActivity)?.openDrawer()
+            }
+        )
+        return bar
+    }
+
+    /** مستطيل صغير: «مشروع جديد» بعلامة +. */
+    private fun newProject(ctx: Context): View = TextView(ctx).apply {
+        text = "+  مشروع جديد"
+        textSize = 15f
+        setTextColor(ContextCompat.getColor(ctx, R.color.brand))
+        typeface = Ui.bold(ctx)
+        gravity = Gravity.CENTER
+        background = Ui.outline(
+            ctx, ContextCompat.getColor(ctx, R.color.surface_alt), 12, 1,
+            ContextCompat.getColor(ctx, R.color.brand)
+        )
+        layoutParams = LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ctx.dp(46)
+        ).apply { bottomMargin = ctx.dp(14) }
+        isClickable = true
+        setOnClickListener {
+            (activity as? MainActivity)?.push(ProjectFormFragment.newInstance())
+        }
+    }
+
+    /** كارت المشروع: الاسم، وتحته العميل وعدد الوحدات. الدوس بيفتح المشروع. */
+    private fun projectCard(ctx: Context, p: com.nova.kupecut.model.Project): View {
+        val card = MaterialCardView(ctx).apply {
+            radius = ctx.dp(16).toFloat()
+            setCardBackgroundColor(ContextCompat.getColor(ctx, R.color.surface))
+            strokeWidth = ctx.dp(1)
+            strokeColor = ContextCompat.getColor(ctx, R.color.line)
+            cardElevation = 0f
+            isClickable = true
+            isFocusable = true
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = ctx.dp(10) }
+            setOnClickListener {
+                (activity as? MainActivity)?.push(ProjectFragment.newInstance(p.id))
+            }
+        }
+        val inner = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(ctx.dp(16), ctx.dp(14), ctx.dp(16), ctx.dp(14))
+        }
+        inner.addView(TextView(ctx).apply {
+            text = p.name.ifBlank { "من غير اسم" }
+            textSize = 18f
+            setTextColor(ContextCompat.getColor(ctx, R.color.ink))
+            typeface = Ui.bold(ctx)
+            maxLines = 1
+            ellipsize = android.text.TextUtils.TruncateAt.END
+        })
+        val sub = mutableListOf<String>()
+        if (p.client.isNotBlank()) sub.add(p.client)
+        sub.add("${p.units.size} ${Ui.units(p.units.size)}")
+        inner.addView(TextView(ctx).apply {
+            text = sub.joinToString(" · ")
+            textSize = 13f
+            setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
+            typeface = Ui.regular(ctx)
+            setPadding(0, ctx.dp(4), 0, 0)
+        })
+        card.addView(inner)
+        return card
     }
 }
