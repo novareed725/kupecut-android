@@ -276,12 +276,12 @@ object DressingFamily {
         val out = mutableListOf<Part>()
         val half = if (two) w / 2 else w
         // §١٤: في الأدراج الافقية القاعدة السفلية والعلوية OM
-        out += c.p("قاعدة سفلية", d - c.bd, w - 2 * c.overlap, 1, "OM")
+        out += c.p("قاعدة سفلية", d, w - 0.2, 1, "OM")
         // جوانب الأدراج الافقية (متحقق ٧:١٣): (D − ٢) × (H − ٣٫٦)
         out += c.p("جانب أيمن", d - c.bd, h - c.t2, 1, c.sideRightCode)
         out += c.p("جانب أيسر", d - c.bd, h - c.t2, 1, c.sideLeftCode)
         if (two) out += c.p("فاصل", d - c.bd, h - c.t2, 1, c.dividerCode)
-        out += c.p("قاعدة / برنيطة علوية", d, w - 2 * c.overlap, 1, "OM")
+        out += c.p("قاعدة / برنيطة علوية", d, w - 0.2, 1, "OM")
         out += c.p("عرض الدرج", h - HORIZONTAL_SIDE,
             if (two) w / 2 - HORIZONTAL_HALF_LEN else w - HORIZONTAL_SIDE_LEN,
             if (two) 4 else 2, c.drawerWidthCode)
