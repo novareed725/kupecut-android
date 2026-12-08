@@ -355,6 +355,21 @@ def main():
     save_nodes("10-dashboard-filled", nodes(dump()))
     screencap("10-dashboard-filled")
 
+    # اختبار تعدد الصفحات: PDF صناعي 60 سطر — لازم العناوين تتكرر في الصفحة التانية
+    if tap_text("معاينةPDFطويل", tries=2):
+        time.sleep(3.5)
+        screencap("19-long-pdf-page1")
+        for _ in range(2):
+            scroll()
+        screencap("20-long-pdf-page2")
+        scroll_top()
+        time.sleep(0.8)
+        if tap_text("حفظفيالتنزيلات", tries=2):
+            time.sleep(2.5)
+            pull_downloads()
+        adb("shell", "input", "keyevent", "4")
+        time.sleep(1.5)
+
     with open(os.path.join(OUT, "logcat.txt"), "w") as f:
         f.write(adb("logcat", "-d", "-b", "crash", "-b", "main", "-t", "3000"))
 

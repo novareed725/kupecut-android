@@ -218,13 +218,13 @@ class UnitFragment : BaseFragment() {
         }
         row.addView(cb)
         row.addView(cell(ctx, name, 1.7f, true))
-        row.addView(cell(ctx, width, 0.9f))
-        row.addView(cell(ctx, height, 0.9f))
+        row.addView(cell(ctx, numText(width), 0.9f))
+        row.addView(cell(ctx, numText(height), 0.9f))
         row.addView(cell(ctx, qty, 0.7f))
         row.addView(cell(ctx, edgeText, 1.5f, false, 13.5f))
 
         val details = TextView(ctx).apply {
-            text = "المقاس ${width} × ${height} سم · الكمية ${qty} · الشريط ${part.edge.ifBlank { "مفيش" }} · أمتار الشريط للقطعة ${fmtM(EdgeMeters.meters(part, waste))} م"
+            text = "المقاس ${numText(width)} × ${numText(height)} سم · الكمية ${qty} · الشريط ${part.edge.ifBlank { "مفيش" }} · أمتار الشريط للقطعة ${fmtM(EdgeMeters.meters(part, waste))} م"
             textSize = 13.5f
             setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
             setPadding(ctx.dp(46), ctx.dp(2), ctx.dp(4), ctx.dp(6))

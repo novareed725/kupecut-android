@@ -36,6 +36,12 @@ private val ARABIC = Regex("[\\u0600-\\u06FF]")
 fun hasArabic(text: String): Boolean = ARABIC.containsMatchIn(text)
 
 /** أمتار الشريط: ٣ منازل عشرية — ٢ منزلة بتضيع مليمترات على المشروع كله. */
+/**
+ * رقم للعرض على الشاشة بس: بيلفّه في عزل LTR لو سالب، عشان الإشارة تفضل قبل الرقم
+ * في واجهة عربية بدل ما تطلع «2.6-». الـPDF بيستخدم fmt عادي.
+ */
+fun numText(s: String): String = if (s.startsWith("-")) "\u2066" + s + "\u2069" else s
+
 fun fmtM(v: Double): String {
     if (v.isNaN() || v.isInfinite()) return "-"
     return String.format(Locale.US, "%.3f", v)

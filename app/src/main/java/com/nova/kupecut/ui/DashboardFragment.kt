@@ -58,6 +58,32 @@ class DashboardFragment : BaseFragment() {
         content.addView(Ui.button(ctx, "كل المشاريع", primary = false) {
             (activity as? MainActivity)?.selectTab(R.id.nav_projects)
         })
+
+        // للتصوير والاختبار بس: بيظهر لما التطبيق يتفتح بفلاج seed، ومش بيبان للمستخدم العادي.
+        val seedUi = activity?.intent?.getBooleanExtra("seed", false) == true
+        if (seedUi) {
+            content.addView(Ui.button(ctx, "معاينة PDF طويل (اختبار)", primary = false) {
+                val rows = (1..60).map { i ->
+                    listOf(i.toString(), "قطعة اختبار $i", "96.4", "60", "1", "2 طول + مفحار")
+                }
+                val file = PdfExport.build(
+                    ctx,
+                    "اختبار تعدد الصفحات",
+                    listOf("عدد السطور: 60", "الغرض: التأكد إن عناوين الجدول بتتكرر في كل صفحة"),
+                    listOf(
+                        PdfExport.Column("م", 0.5f),
+                        PdfExport.Column("القطعة", 2.0f),
+                        PdfExport.Column("العرض", 0.9f),
+                        PdfExport.Column("الارتفاع", 0.9f),
+                        PdfExport.Column("الكمية", 0.8f),
+                        PdfExport.Column("شريط الحافة", 2.0f)
+                    ),
+                    rows,
+                    "اختبار-صفحتين.pdf"
+                )
+                (activity as? MainActivity)?.push(PdfPreviewFragment.newInstance(file.absolutePath, "اختبار تعدد الصفحات"))
+            })
+        }
         content.addView(Ui.button(ctx, "إعدادات التقطيع", primary = false) {
             (activity as? MainActivity)?.selectTab(R.id.nav_settings)
         })
