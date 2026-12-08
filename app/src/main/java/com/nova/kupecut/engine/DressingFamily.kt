@@ -163,11 +163,12 @@ object DressingFamily {
             out += c.p("جانب الدرج", d - TOWER_SIDE_DEPTH, tower, u.drawerUnitCount, "I")
             out += c.p("فيلر", fw, tower, u.drawerUnitCount, c.fillerCode)
             // §٢٤.١٢: القطع الوحيدة اللي بتتقصّ عند الصفر في النوع ده.
-            val drawerW = (quarter - 8.65 - fw).coerceAtLeast(0.0)
+            // §٢٤.١٢ v2.32: الصيغ بالقصّ عند الصفر.
+            val drawerW = (quarter - 3.25 * c.ct - 2.8 - fw).coerceAtLeast(0.0)
             out += c.p("عرض الدرج", dh - 3, drawerW, 2 * dc, "IM")
             out += c.p("عمق الدرج", dh - 3, d - WARDROBE_DRAWER_DEPTH, 2 * dc, "IM")
-            out += c.p("قاع درج", d - WARDROBE_BOTTOM_D, drawerW + 1.6, dc, "", c.thin)
-            out += c.p("وش الدرج", (quarter - 2.85 - fw).coerceAtLeast(0.0), dh, dc, "O")
+            out += c.p("قاع درج", d - WARDROBE_BOTTOM_D, drawerW + 8.0 - 2 * c.ct, dc, "", c.thin)
+            out += c.p("وش الدرج", (quarter - 1.25 * c.ct - 0.6 - fw).coerceAtLeast(0.0), dh, dc, "O")
         }
         return out
     }
@@ -186,7 +187,7 @@ object DressingFamily {
         out += c.p("قاطع أفقي", u.horizontalPartitionDepth, w - c.t2, 1, "I")
         if (u.smallShelfCount > 0) out += c.p("رف صغير", d - c.sdd, u.smallShelfWidth, u.smallShelfCount, "I")
         if (u.largeShelfCount > 0) {
-            out += c.p("رف كبير", d - c.sdd, (w - 32.5).coerceAtLeast(0.0), u.largeShelfCount, "I")
+            out += c.p("رف كبير", d - c.sdd, (w - 3 * c.ct - 25).coerceAtLeast(0.0), u.largeShelfCount, "I")
         }
         out += c.p("ضلفة علوية", w - c.dwd, u.upperDoorHeight, 1, "O")
         out += c.p("ضلفة سفلية", w / u.doorCount.coerceAtLeast(1) - c.dwd, (h - u.upperDoorHeight - c.gdd).coerceAtLeast(0.0), u.doorCount, "O")
