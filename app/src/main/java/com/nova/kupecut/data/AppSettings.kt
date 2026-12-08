@@ -25,6 +25,10 @@ data class AppSettings(
     var routerDistance: Double = 1.8,
     var routerDepth: Double = 1.0,
     var boardThicknessDefault: Double = 1.6,
+    /** قسم التقطيع: سماكة السلاح بالمليمتر، وأقل متبقي مفيد بالسنتيمتر، والتشذيب من كل لوح. */
+    var kerfMm: Double = 4.0,
+    var minRemnantCm: Double = 15.0,
+    var trimCm: Double = 0.0,
     var sheetSizeM2: Double = 2.4,
     var rabwaEnabled: Boolean = false,
     var codeBasic: String = "Basic",

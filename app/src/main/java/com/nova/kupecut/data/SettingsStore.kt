@@ -30,6 +30,9 @@ object SettingsStore {
             routerDistance = p.getFloat("routerDistance", d.routerDistance.toFloat()).toDouble(),
             routerDepth = p.getFloat("routerDepth", d.routerDepth.toFloat()).toDouble(),
             boardThicknessDefault = p.getFloat("boardThicknessDefault", d.boardThicknessDefault.toFloat()).toDouble(),
+            kerfMm = p.getFloat("kerfMm", d.kerfMm.toFloat()).toDouble(),
+            minRemnantCm = p.getFloat("minRemnantCm", d.minRemnantCm.toFloat()).toDouble(),
+            trimCm = p.getFloat("trimCm", d.trimCm.toFloat()).toDouble(),
             sheetSizeM2 = p.getFloat("sheetSizeM2", d.sheetSizeM2.toFloat()).toDouble(),
             rabwaEnabled = p.getBoolean("rabwaEnabled", d.rabwaEnabled),
             codeBasic = p.getString("codeBasic", d.codeBasic)!!,
@@ -69,6 +72,9 @@ object SettingsStore {
             putFloat("routerDistance", s.routerDistance.toFloat())
             putFloat("routerDepth", s.routerDepth.toFloat())
             putFloat("boardThicknessDefault", s.boardThicknessDefault.toFloat())
+            putFloat("kerfMm", s.kerfMm.toFloat())
+            putFloat("minRemnantCm", s.minRemnantCm.toFloat())
+            putFloat("trimCm", s.trimCm.toFloat())
             putFloat("sheetSizeM2", s.sheetSizeM2.toFloat())
             putBoolean("rabwaEnabled", s.rabwaEnabled)
             putString("codeBasic", s.codeBasic)

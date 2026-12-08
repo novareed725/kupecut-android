@@ -61,6 +61,9 @@ object ProjectStore {
                             slideLength = u.optDouble("slideLength", 50.0),
                             slideWidthDeduction = u.optDouble("slideWidthDeduction", 0.0),
                             doorType = u.optString("doorType", "hinged"),
+                            chassisBoardType = u.optString("chassisBoardType", "basic"),
+                            doorBoardType = u.optString("doorBoardType", "basic"),
+                            backBoardType = u.optString("backBoardType", "basic"),
                             hasSink = u.optBoolean("hasSink", false),
                             cutMarks = readMarks(u.optJSONObject("cutMarks"))
                         )
@@ -143,6 +146,9 @@ object ProjectStore {
                 uo.put("slideLength", u.slideLength)
                 uo.put("slideWidthDeduction", u.slideWidthDeduction)
                 uo.put("doorType", u.doorType)
+                uo.put("chassisBoardType", u.chassisBoardType)
+                uo.put("doorBoardType", u.doorBoardType)
+                uo.put("backBoardType", u.backBoardType)
                 uo.put("hasSink", u.hasSink)
                 val marks = JSONObject()
                 u.cutMarks.forEach { (k, v) -> if (v) marks.put(k.toString(), true) }

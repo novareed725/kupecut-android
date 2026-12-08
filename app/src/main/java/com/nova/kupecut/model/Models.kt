@@ -45,6 +45,10 @@ data class UnitSpec(
     var slideLength: Double = 50.0,
     var slideWidthDeduction: Double = 0.0,
     var doorType: String = "hinged",
+    /** أنواع الألواح (§٣.٣): شاسيه · ضلف · ضهر. الفاضي = «أساسي» أوتوماتيك. */
+    var chassisBoardType: String = "basic",
+    var doorBoardType: String = "basic",
+    var backBoardType: String = "basic",
     /**
      * حوض بين المرايات العلوية — بيظهر في الرسم بس، ومش بيدخل في حساب القطع.
      * أرضية لنوعي «وحدة حوض» و«وحدة حوض ثابت» لما معادلاتهم توصل.
