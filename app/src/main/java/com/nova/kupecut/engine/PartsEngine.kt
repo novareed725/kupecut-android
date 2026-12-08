@@ -20,6 +20,15 @@ class PartsEngine(private val s: AppSettings) {
     private val ct: Double get() = s.counterThickness
     private val t2: Double get() = 2.0 * s.counterThickness
     private val mw: Double get() = s.mirrorWidth
+
+    /**
+     * سمك الظهر: الـAPI بيرجّع router_thickness، وبيبقى counter_thickness لو خامة الظهر
+     * basic/add_1/add_2. الوحدات بتاعتنا بتستخدم قيمة الموقع الافتراضية «default»،
+     * والسمك اللي بترجعه مش متأكدين منه، فمش بنعرض سمك للظهر لحد ما نتأكد — مفيش رقم مخترع.
+     */
+    private val backThickness: Double? get() = null
+    /** سمك المرايا الخلفية وقيعان الأدراج زي ما الـAPI بيرجّعه. */
+    private val thinPanel: Double get() = s.routerThickness
     private val bd: Double get() = s.backDeduction
     private val sdd: Double get() = s.shelfDepthDeduction
     private val dwd: Double get() = s.doorWidthDeduction
@@ -72,11 +81,11 @@ class PartsEngine(private val s: AppSettings) {
 
         out += Part("قاعدة", d, baseW, 1, s.edgeMapGroundBase)
         out += Part("مراية أمامية", mw, inner, 1, s.edgeMapFrontMirror)
-        out += Part("مراية خلفية", mw, inner, 1, s.edgeMapBackMirror)
+        out += Part("مراية خلفية", mw, inner, 1, s.edgeMapBackMirror, thinPanel)
         out += Part("جانب أيمن", d, sideH, 1, s.edgeMapGroundSides)
         out += Part("جانب أيسر", d, sideH, 1, s.edgeMapGroundSides)
         if (r > 0) out += Part("رف", d - sdd, inner, r, s.edgeMapShelf)
-        out += Part("ظهر", w - bd, h - bd, 1, "")
+        out += Part("ظهر", w - bd, h - bd, 1, "", backThickness)
 
         if (fixed) {
             out += Part("مراية تركيب", mw, h - t2, 1, "")
@@ -110,7 +119,7 @@ class PartsEngine(private val s: AppSettings) {
         out += Part("جانب أيمن", d, h, 1, s.edgeMapWallSides)
         out += Part("جانب أيسر", d, h, 1, s.edgeMapWallSides)
         if (r > 0) out += Part("رف", d - sdd, inner, r, s.edgeMapShelf)
-        out += Part("ظهر", w - bd, h - bd, 1, "")
+        out += Part("ظهر", w - bd, h - bd, 1, "", backThickness)
 
         if (fixed) {
             out += Part("مراية تركيب", mw, h - t2, 1, "")
@@ -140,15 +149,15 @@ class PartsEngine(private val s: AppSettings) {
 
         out += Part("قاعدة", d, baseW, 1, s.edgeMapGroundBase)
         out += Part("مراية أمامية", mw, inner, 1, s.edgeMapFrontMirror)
-        out += Part("مراية خلفية", mw, inner, 1, s.edgeMapBackMirror)
+        out += Part("مراية خلفية", mw, inner, 1, s.edgeMapBackMirror, thinPanel)
         out += Part("جانب أيمن", d, sideH, 1, s.edgeMapGroundSides)
         out += Part("جانب أيسر", d, sideH, 1, s.edgeMapGroundSides)
-        out += Part("ظهر", w - bd, h - bd, 1, "")
+        out += Part("ظهر", w - bd, h - bd, 1, "", backThickness)
 
         if (n > 0) {
             out += Part("عرض الدرج", dh, w - DRAWER_WIDTH_CT_FACTOR * ct - DRAWER_WIDTH_CLEARANCE, 2 * n, s.edgeMapDrawerWidth)
             out += Part("عمق الدرج", dh, d - DRAWER_DEPTH_CLEARANCE, 2 * n, s.edgeMapDrawerDepth)
-            out += Part("قاع درج", w - t2 - DRAWER_BOTTOM_CLEARANCE - bd, d - DRAWER_DEPTH_CLEARANCE - bd, n, "")
+            out += Part("قاع درج", w - t2 - DRAWER_BOTTOM_CLEARANCE - bd, d - DRAWER_DEPTH_CLEARANCE - bd, n, "", thinPanel)
             out += Part("وش الدرج", w - dwd, h / n - DRAWER_FACE_DEDUCTION - lowerHandle, n, s.edgeMapDoor)
         }
         return out

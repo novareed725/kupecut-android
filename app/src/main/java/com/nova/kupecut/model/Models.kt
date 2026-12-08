@@ -43,5 +43,7 @@ data class Part(
     val width: Double,
     val height: Double,
     val qty: Int,
-    val edge: String = ""
+    val edge: String = "",
+    /** سمك القطعة لو الحساب رجّعه (ظهر / مراية خلفية / قاع درج). null = مفيش سمك معروف، ومش بنخترع واحد. */
+    val thickness: Double? = null
 )
