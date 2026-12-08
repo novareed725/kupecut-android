@@ -19,6 +19,8 @@ import com.nova.kupecut.data.Prefs
 import com.nova.kupecut.data.ProjectStatus
 import com.nova.kupecut.data.SettingsStore
 import com.nova.kupecut.engine.EdgeMeters
+import com.nova.kupecut.engine.PartWarnings
+import com.nova.kupecut.engine.PartsEngine
 import com.nova.kupecut.engine.ProjectTotalsCalc
 import com.nova.kupecut.engine.UnitTypes
 import com.nova.kupecut.model.UnitSpec
@@ -81,17 +83,29 @@ class ProjectFragment : BaseFragment() {
         })
 
         content.addView(Ui.button(ctx, "تصدير PDF للمشروع", primary = false) {
-            val rows = p.units.mapIndexed { i, one ->
+            val engine = PartsEngine(settings)
+            val blocks = p.units.mapIndexed { i, one ->
                 val t = ProjectTotalsCalc.of(settings, listOf(one))
-                listOf(
-                    (i + 1).toString(),
-                    UnitTypes.labelOf(one.type),
-                    "${fmt(one.width)} × ${fmt(one.height)} × ${fmt(one.depth)}",
-                    t.pieces.toString(),
-                    fmtM(t.edgeMeters)
+                val parts = engine.parts(one)
+                val warn = PartWarnings.byIndex(one, parts, settings.chassisHandleDrop)
+                PdfExport.Block(
+                    "${i + 1}) ${UnitTypes.labelOf(one.type)} — ${fmt(one.width)} × ${fmt(one.height)} × ${fmt(one.depth)} سم",
+                    listOf(
+                        "${t.lines} سطر · ${t.pieces} قطعة · ${fmt(t.areaM2)} م² · شريط ${fmtM(t.edgeMeters)} م"
+                    ),
+                    parts.mapIndexed { k, part ->
+                        listOf(
+                            (k + 1).toString(),
+                            if (warn[k] == null) part.name else part.name + " " + PartWarnings.MARK,
+                            fmt(part.width),
+                            fmt(part.height),
+                            part.qty.toString(),
+                            if (part.edge.isBlank()) "مفيش شريط" else EdgeMeters.describe(part.edge)
+                        )
+                    }
                 )
             }
-            val file = PdfExport.build(
+            val file = PdfExport.buildBlocks(
                 ctx,
                 "خامات المشروع — " + p.name.ifBlank { "من غير اسم" },
                 listOf(
@@ -102,12 +116,13 @@ class ProjectFragment : BaseFragment() {
                 ),
                 listOf(
                     PdfExport.Column("م", 0.5f),
-                    PdfExport.Column("الوحدة", 2.0f),
-                    PdfExport.Column("المقاس", 1.6f),
-                    PdfExport.Column("القطع", 0.9f),
-                    PdfExport.Column("الشريط (م)", 1.2f)
+                    PdfExport.Column("القطعة", 2.0f),
+                    PdfExport.Column("العرض", 0.9f),
+                    PdfExport.Column("الارتفاع", 0.9f),
+                    PdfExport.Column("الكمية", 0.8f),
+                    PdfExport.Column("شريط الحافة", 2.0f)
                 ),
-                rows,
+                blocks,
                 "خامات-المشروع.pdf"
             )
             (activity as? MainActivity)?.push(PdfPreviewFragment.newInstance(file.absolutePath, "خامات المشروع"))

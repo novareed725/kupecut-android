@@ -237,6 +237,21 @@ def main():
     scroll()
     screencap("03b-project-units")
 
+    # PDF المشروع: بلوك لكل وحدة بتفاصيلها
+    scroll_top()
+    if tap_text("تصديرPDFللمشروع", tries=2):
+        time.sleep(4)
+        screencap("03c-project-pdf")
+        scroll()
+        screencap("03d-project-pdf-scrolled")
+        scroll_top()
+        time.sleep(0.8)
+        if tap_text("حفظفيالتنزيلات", tries=2):
+            time.sleep(2.5)
+            pull_downloads()
+        adb("shell", "input", "keyevent", "4")
+        time.sleep(1.5)
+
     tap_text("قائمةالأجزاء")
     time.sleep(2.5)
     ensure_app("unit-parts")
