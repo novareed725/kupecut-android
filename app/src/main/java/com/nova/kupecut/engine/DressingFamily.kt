@@ -18,6 +18,33 @@ object DressingFamily {
     /** قاع درج التسريحة: (W − ٨٫٢) × (D − ٧). */
     private const val VANITY_BOTTOM_W = 8.2
     private const val VANITY_BOTTOM_D = 7.0
+    /** §١٦.٥: فاصل برج الأدراج = ٠٫٥، وجانبه D − ٧، والفيلر عرضه ٤. */
+    private const val TOWER_GAP = 0.5
+    private const val TOWER_SIDE_DEPTH = 7.0
+    private const val TOWER_FILLER_W = 4.0
+    private const val WARDROBE_DRAWER_DROP = 4.0
+    private const val WARDROBE_DRAWER_LEN = 21.4
+    private const val WARDROBE_DRAWER_DEPTH = 9.0
+    private const val WARDROBE_BOTTOM_W = 19.8
+    private const val WARDROBE_BOTTOM_D = 11.0
+    private const val WARDROBE_FACE_W = 10.4
+    /** §١٦.٦: جانبي التسريحة H − ١٫٨، وظهرها H − ١٠، ودرجها dh − ٤ بطول W − ٩٫٨، وضلفتها H − dh − ١٢٫١. */
+    private const val VANITY_SIDE_DROP = 1.8
+    private const val VANITY_BACK_DROP = 10.0
+    private const val VANITY_DRAWER_DROP = 4.0
+    private const val VANITY_DRAWER_LEN = 9.8
+    private const val VANITY_DRAWER_DEPTH = 5.0
+    private const val VANITY_FACE_DROP = 0.5
+    private const val VANITY_DOOR_DROP = 12.1
+    /** §١٦.٧: درج داخلي بطول W − ٦٫٢ وعمق D − ٤، وقاع (D − ٦) × (W − ٤٫٦)، ووش (H − ١٫٨) ÷ dc − ٠٫٥. */
+    private const val INSIDE_DRAWER_LEN = 6.2
+    private const val INSIDE_DRAWER_DEPTH = 4.0
+    private const val INSIDE_BOTTOM_W = 6.0
+    private const val INSIDE_BOTTOM_LEN = 4.6
+    private const val INSIDE_FACE_W = 0.6
+    private const val INSIDE_STACK_DROP = 1.8
+    private const val INSIDE_FACE_GAP = 0.5
+
     /** الأدراج الأفقية: جانب الدرج = H − ٦، وطول جانبه = W − ٩٫٨ (أو نصف العرض − ٥٫٨). */
     private const val HORIZONTAL_SIDE = 6.0
     private const val HORIZONTAL_SIDE_LEN = 9.8
@@ -27,11 +54,83 @@ object DressingFamily {
 
     fun parts(u: UnitSpec, c: ExtendedCtx): List<Part> = when (u.type) {
         "dressing_wardrobe_shelves" -> wardrobeShelves(u, c)
+        "dressing_wardrobe_shelves_drawers" -> wardrobeShelvesDrawers(u, c)
+        "dressing_wardrobe_drawers_inside" -> wardrobeDrawersInside(u, c)
+        "dressing_drawer_vanity_doors" -> drawerVanityDoors(u, c)
         "dressing_drawers_vanity" -> drawersVanity(u, c)
         "dressing_horizontal_drawer" -> horizontal(u, c, two = false)
         "dressing_horizontal_2_drawers" -> horizontal(u, c, two = true)
         "dressing_wooden_plinth" -> woodenPlinth(u, c)
         else -> emptyList()
+    }
+
+    /**
+     * دولاب ارفف + ادراج (§١٦.٥): برج أدراج فوقه رفوف.
+     * ⚠ جانب الدرج والفيلر طولهم = ارتفاع البرج كله dc × (dh + ٠٫٥) وعددهم ٢ بس (§١٦.٨) — زي الموقع.
+     */
+    private fun wardrobeShelvesDrawers(u: UnitSpec, c: ExtendedCtx): List<Part> {
+        val w = u.width
+        val h = u.height
+        val d = u.depth
+        val dh = u.drawerHeight
+        val dc = u.drawerCount.coerceAtLeast(1)
+        val n = u.doorCount
+        val tower = dc * (dh + TOWER_GAP)
+        val out = mutableListOf<Part>()
+        out += c.p("قاعدة", d, w - c.t2, 1, c.baseCode)
+        out += c.p("سقف", d, w - c.t2, 1, c.baseCode)
+        out += c.p("جانب أيمن", d, h, 1, c.sidesCode)
+        out += c.p("جانب أيسر", d, h, 1, c.sidesCode)
+        out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
+        out += c.p("رف", d - c.sdd, w - c.t2, 2, c.shelfCode)
+        out += c.p("رف الدرج", d - c.sdd, w - c.t2, 1, c.shelfCode)
+        out += c.p("جانب الدرج", d - TOWER_SIDE_DEPTH, tower, 2, c.drawerDepthCode)
+        out += c.p("فيلر", TOWER_FILLER_W, tower, 2, c.fillerCode)
+        out += c.p("عرض الدرج", dh - WARDROBE_DRAWER_DROP, w - WARDROBE_DRAWER_LEN, 2 * dc, c.drawerWidthCode)
+        out += c.p("عمق الدرج", dh - WARDROBE_DRAWER_DROP, d - WARDROBE_DRAWER_DEPTH, 2 * dc, c.drawerDepthCode)
+        out += c.p("قاع درج", w - WARDROBE_BOTTOM_W, d - WARDROBE_BOTTOM_D, dc, "", c.thin)
+        out += c.p("وش الدرج", w - WARDROBE_FACE_W, dh, dc, c.doorCode)
+        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - DOOR_GAP, n, c.doorCode)
+        return out
+    }
+
+    /** أدراج داخل دولاب (§١٦.٧): سقف + برج أدراج بوشوش مقسومة على عددها. */
+    private fun wardrobeDrawersInside(u: UnitSpec, c: ExtendedCtx): List<Part> {
+        val w = u.width
+        val h = u.height
+        val d = u.depth
+        val dh = u.drawerHeight
+        val dc = u.drawerCount.coerceAtLeast(1)
+        val out = mutableListOf<Part>()
+        out += c.p("سقف", d, w, 1, c.baseCode)
+        out += c.p("عرض الدرج", dh, w - INSIDE_DRAWER_LEN, 2 * dc, c.drawerWidthCode)
+        out += c.p("عمق الدرج", dh, d - INSIDE_DRAWER_DEPTH, 2 * dc, c.drawerDepthCode)
+        out += c.p("قاع درج", d - INSIDE_BOTTOM_W, w - INSIDE_BOTTOM_LEN, dc, "", c.thin)
+        out += c.p("وش الدرج", w - INSIDE_FACE_W, (h - INSIDE_STACK_DROP) / dc - INSIDE_FACE_GAP, dc, c.doorCode)
+        return out
+    }
+
+    /** درج + تسريحة/كمود ضلف (§١٦.٦): درج واحد تحت التسريحة والضلفة فوقه. */
+    private fun drawerVanityDoors(u: UnitSpec, c: ExtendedCtx): List<Part> {
+        val w = u.width
+        val h = u.height
+        val d = u.depth
+        val dh = u.drawerHeight
+        val n = u.doorCount
+        val out = mutableListOf<Part>()
+        out += c.p("قاعدة سفلية", d, w - c.t2, 1, c.baseCode)
+        out += c.p("قاعدة علوية", d, w, 1, c.baseCode)
+        out += c.p("جانب أيمن", d - c.bd, h - VANITY_SIDE_DROP, 1, c.sideRightCode)
+        out += c.p("جانب أيسر", d - c.bd, h - VANITY_SIDE_DROP, 1, c.sideLeftCode)
+        out += c.p("جالة", c.mw, w - c.t2, 1, c.vanityRailCode)
+        out += c.p("رف", d - c.sdd, w - c.t2, 2, c.shelfCode)
+        out += c.p("ظهر", w - c.bd, h - VANITY_BACK_DROP, 1, "", c.thin)
+        out += c.p("عرض الدرج", dh - VANITY_DRAWER_DROP, w - VANITY_DRAWER_LEN, 2, c.drawerWidthCode)
+        out += c.p("عمق الدرج", dh - VANITY_DRAWER_DROP, d - VANITY_DRAWER_DEPTH, 2, c.drawerDepthCode)
+        out += c.p("قاع درج", w - VANITY_BOTTOM_W, d - VANITY_BOTTOM_D, 1, "", c.thin)
+        out += c.p("وش الدرج", w - c.dwd, dh - VANITY_FACE_DROP, 1, c.doorCode)
+        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - dh - VANITY_DOOR_DROP, n, c.doorCode)
+        return out
     }
 
     /** دولاب ارفف: قاعدة وسقف وجانبين ورفوف وظهر وضلفتين. */

@@ -87,21 +87,25 @@ object Extended {
     fun parts(u: com.nova.kupecut.model.UnitSpec, s: AppSettings): List<Part> {
         val c = ExtendedCtx(s)
         return when (u.type) {
-            "drawers_bottom_rail", "ground_three_door_divider", "one_small_16_two_large_bottom",
+            "drawers_bottom_rail", "ground_drawer_bottom_doors", "ground_drawer_side_doors",
+            "ground_three_door_divider", "one_small_16_two_large_bottom",
             "one_small_16_two_large_side",
             "three_turbo", "two_small_20_one_large_bottom", "two_small_20_one_large_side" ->
                 GroundFamily.parts(u, c)
 
-            "tall_simple_doors", "tall_wooden_base" -> TallFamily.parts(u, c)
+            "tall_drawers_side_doors_top", "tall_simple_doors", "tall_wooden_base" ->
+                TallFamily.parts(u, c)
 
             "wall_fixed_blakar", "wall_strainer", "wall_three_door_divider", "wall_tray" ->
                 WallFamily.parts(u, c)
 
-            "glass_side", "shoe_cabinet_doors", "side_flush", "tv_screen_3_drawers", "tv_screen_doors" ->
+            "glass_side", "shoe_cabinet_doors", "shoe_cabinet_drawer_doors", "side_flush", "tv_screen_3_drawers", "tv_screen_doors" ->
                 SpecialFamily.parts(u, c)
 
-            "dressing_drawers_vanity", "dressing_horizontal_drawer", "dressing_horizontal_2_drawers",
-            "dressing_wardrobe_shelves", "dressing_wooden_plinth" -> DressingFamily.parts(u, c)
+            "dressing_drawer_vanity_doors", "dressing_drawers_vanity", "dressing_horizontal_drawer",
+            "dressing_horizontal_2_drawers", "dressing_wardrobe_drawers_inside",
+            "dressing_wardrobe_shelves", "dressing_wardrobe_shelves_drawers",
+            "dressing_wooden_plinth" -> DressingFamily.parts(u, c)
 
             else -> emptyList()
         }

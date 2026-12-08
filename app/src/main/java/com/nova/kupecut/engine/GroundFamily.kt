@@ -35,9 +35,15 @@ object GroundFamily {
     private const val BOTTOM_BOX = 6.4
     /** عمق قاع الدرج: D − ١٠ = D − ٨ − ظـ. */
     private const val BOTTOM_DEPTH = 10.0
+    /** §١٦: ارتفاع جانب الدرج = dh − ٥، وارتفاع وشه = dh − ٣٫٧، وضلفته = H − dh − ٤٫٣. */
+    private const val DRAWER_SIDE_DROP = 5.0
+    private const val DRAWER_FACE_DROP = 3.7
+    private const val GROUND_DOOR_DROP = 4.3
 
     fun parts(u: UnitSpec, c: ExtendedCtx): List<Part> = when (u.type) {
         "drawers_bottom_rail" -> drawersBottomRail(u, c)
+        "ground_drawer_side_doors" -> drawerWithDoors(u, c, side = true)
+        "ground_drawer_bottom_doors" -> drawerWithDoors(u, c, side = false)
         "ground_three_door_divider" -> threeDoorDivider(u, c)
         "three_turbo" -> threeTurbo(u, c)
         "one_small_16_two_large_side" -> smallLarge(u, c, side = true, twoLarge = true)
@@ -68,6 +74,37 @@ object GroundFamily {
             out += c.p("قاع درج", w - 4.4, d - DRAWER_DEPTH_CLEARANCE - c.bd, n, "", c.thin)
             out += c.p("وش الدرج", w - c.dwd, h / n - c.lowerHandle - 0.5, n, c.doorCode)
         }
+        return out
+    }
+
+    /**
+     * وحدة درج + ضلف (§١٦.١ و§١٦.٢): درج واحد تحت وضلفة فوق.
+     * [side] = الدرج م جانبية (طول الدرج W − ٩٫٨، القاع W − ٨٫٢)،
+     * وإلا م سفلية (الطول W − ٨٫٤، القاع W − ٦٫٤). الباقي حرف بحرف في الاتنين.
+     */
+    private fun drawerWithDoors(u: UnitSpec, c: ExtendedCtx, side: Boolean): List<Part> {
+        val w = u.width
+        val h = u.height
+        val d = u.depth
+        val dh = u.drawerHeight
+        val dc = u.drawerCount
+        val n = u.doorCount
+        val len = if (side) w - SIDE_LENGTH_CLEARANCE else w - BOX_LENGTH_CLEARANCE
+        val bottomW = if (side) w - BOTTOM_SIDE else w - BOTTOM_BOX
+        val out = mutableListOf<Part>()
+        out += c.p("قاعدة", d, w - c.t2, 1, c.baseCode)
+        out += c.p("مراية أمامية", c.mw, w - c.t2, 2, c.frontMirrorCode)
+        out += c.p("مراية خلفية", c.mw, w - c.t2, 1, c.backMirrorCode, c.thin)
+        out += c.p("جانب أيمن", d, h, 1, c.sidesCode)
+        out += c.p("جانب أيسر", d, h, 1, c.sidesCode)
+        out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
+        out += c.p("رف", d - c.sdd, w - c.t2, 2, c.shelfCode)
+        out += c.p("عرض الدرج", dh - DRAWER_SIDE_DROP, len, 2 * dc, c.drawerWidthCode)
+        out += c.p("عمق الدرج", dh - DRAWER_SIDE_DROP, d - DRAWER_DEPTH_CLEARANCE, 2 * dc, c.drawerDepthCode)
+        // §١٦.٨: عدد قاع الدرج ١ دايمًا في النوعين دول مهما زاد عدد الأدراج — سلوك الموقع زي ما هو
+        out += c.p("قاع درج", bottomW, d - BOTTOM_DEPTH, 1, "", c.thin)
+        out += c.p("وش الدرج", w - c.dwd, dh - DRAWER_FACE_DROP, 1, c.doorCode)
+        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - dh - GROUND_DOOR_DROP, n, c.doorCode)
         return out
     }
 

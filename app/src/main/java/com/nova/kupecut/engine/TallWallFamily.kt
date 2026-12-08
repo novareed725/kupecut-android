@@ -10,11 +10,49 @@ object TallFamily {
     const val TALL_DOOR_GAP = 0.5
     /** قاطوع: D − ٢٫٥. */
     private const val PARTITION_DEPTH = 2.5
+    /** §١٦.٤: رف وسط بعمق D − ٢٫٤، درج بطول W − ٩٫٨ وعمق D − ٨، قاع (W − ٨٫٢) × (D − ١٠)، وضلفة علوية H − ٣٫٨. */
+    private const val INTERMEDIATE_SHELF_DEPTH = 2.4
+    private const val DRAWER_LEN_CLEARANCE = 9.8
+    private const val DRAWER_DEPTH_CLEARANCE = 8.0
+    private const val DRAWER_BOTTOM_W = 8.2
+    private const val DRAWER_BOTTOM_D = 10.0
+    /** مخرج الموقع: طول وش الدرج سالب ٤ دايمًا (§١٦.٨). */
+    private const val DRAWER_FACE_H = -4.0
+    private const val TOP_DOOR_DROP = 3.8
 
     fun parts(u: UnitSpec, c: ExtendedCtx): List<Part> = when (u.type) {
+        "tall_drawers_side_doors_top" -> drawersSideDoorsTop(u, c)
         "tall_simple_doors" -> simpleDoors(u, c)
         "tall_wooden_base" -> woodenBase(u, c)
         else -> emptyList()
+    }
+
+    /**
+     * دولاب ادراج م جانبية + ضلف علوية (§١٦.٤).
+     * ⚠ الموقع بيرجّع وش الدرج بطول −٤ ثابت مهما كان ارتفاع الدرج — مسجّل زي ما هو
+     * وبيطلع عليه تحذير المقاس غير المنطقي (عرض بس، مفيش أي تغيير في الحساب).
+     */
+    private fun drawersSideDoorsTop(u: UnitSpec, c: ExtendedCtx): List<Part> {
+        val w = u.width
+        val h = u.height
+        val d = u.depth
+        val dh = u.drawerHeight
+        val dc = u.drawerCount.coerceAtLeast(1)
+        val n = u.doorCount
+        val out = mutableListOf<Part>()
+        out += c.p("قاعدة", d, w - c.t2, 1, c.baseCode)
+        out += c.p("سقف", d, w - c.t2, 1, c.baseCode)
+        out += c.p("جانب أيمن", d, h, 1, c.sidesCode)
+        out += c.p("جانب أيسر", d, h, 1, c.sidesCode)
+        out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
+        out += c.p("رف", d - c.sdd, w - c.t2, 2, c.shelfCode)
+        out += c.p("رف وسط", d - INTERMEDIATE_SHELF_DEPTH, w - c.t2, 1, c.shelfCode)
+        out += c.p("عرض الدرج", dh, w - DRAWER_LEN_CLEARANCE, 2 * dc, c.drawerWidthCode)
+        out += c.p("عمق الدرج", dh, d - DRAWER_DEPTH_CLEARANCE, 2 * dc, c.drawerDepthCode)
+        out += c.p("قاع درج", w - DRAWER_BOTTOM_W, d - DRAWER_BOTTOM_D, dc, "", c.thin)
+        out += c.p("وش الدرج", w - c.dwd, DRAWER_FACE_H, dc, c.doorCode)
+        if (n > 0) out += c.p("ضلفة علوية", w / n - c.dwd, h - TOP_DOOR_DROP, n, c.doorCode)
+        return out
     }
 
     /** دولاب ضلف طويلة: قاعدة وبرنيطة وجانبين ورفوف وظهر وضلفتين. */
@@ -58,6 +96,15 @@ object WallFamily {
 
     /** قاطوع: D − ٢٫٥. */
     private const val PARTITION_DEPTH = 2.5
+    /** §١٦.٤: رف وسط بعمق D − ٢٫٤، درج بطول W − ٩٫٨ وعمق D − ٨، قاع (W − ٨٫٢) × (D − ١٠)، وضلفة علوية H − ٣٫٨. */
+    private const val INTERMEDIATE_SHELF_DEPTH = 2.4
+    private const val DRAWER_LEN_CLEARANCE = 9.8
+    private const val DRAWER_DEPTH_CLEARANCE = 8.0
+    private const val DRAWER_BOTTOM_W = 8.2
+    private const val DRAWER_BOTTOM_D = 10.0
+    /** مخرج الموقع: طول وش الدرج سالب ٤ دايمًا (§١٦.٨). */
+    private const val DRAWER_FACE_H = -4.0
+    private const val TOP_DOOR_DROP = 3.8
     /** برنيطة علوي القاطع: D − ١ (ثابت مقاس في §٩). */
     private const val DIVIDER_TOP_DEPTH = 1.0
 

@@ -41,8 +41,16 @@ class ExtendedTypesTest {
         "tv_screen_3_drawers" to 9, "tv_screen_doors" to 7,
         "dressing_drawers_vanity" to 10, "dressing_horizontal_2_drawers" to 10,
         "dressing_horizontal_drawer" to 9, "dressing_wardrobe_shelves" to 7,
-        "dressing_wooden_plinth" to 3
+        "dressing_wooden_plinth" to 3,
+        // العائلة ١: ارتفاع الدرج (§١٦)
+        "ground_drawer_side_doors" to 12, "ground_drawer_bottom_doors" to 12,
+        "shoe_cabinet_drawer_doors" to 12, "tall_drawers_side_doors_top" to 12,
+        "dressing_wardrobe_shelves_drawers" to 14, "dressing_drawer_vanity_doors" to 12,
+        "dressing_wardrobe_drawers_inside" to 5
     )
+
+    /** مخرجات الموقع نفسها غير المنطقية والمسجّلة في §١٦.٨ — بتفضل زي ما هي بالتحذير بس. */
+    private val siteQuirks = setOf("tall_drawers_side_doors_top" to "وش الدرج")
 
     @Test
     fun supportedTypesAreExactlyTheReadyOnes() {
@@ -63,10 +71,39 @@ class ExtendedTypesTest {
         UnitTypes.supported.forEach { type ->
             engine.parts(unit(type)).forEach { p ->
                 assertTrue("$type / ${p.name}: العرض", p.width > 0)
-                assertTrue("$type / ${p.name}: الارتفاع", p.height > 0)
+                if ((type to p.name) !in siteQuirks) assertTrue("$type / ${p.name}: الارتفاع", p.height > 0)
                 assertTrue("$type / ${p.name}: الكمية", p.qty > 0)
             }
         }
+    }
+
+    /** §١٦.٩: نقطة التحقق المستقلة — W=110 · H=90 · D=65 · dh=18 · dc=4 · ٣ ضلف. */
+    @Test
+    fun familyOneCheckpointMatchesTheSite() {
+        val u = UnitSpec(
+            type = "ground_drawer_side_doors", copies = 1,
+            width = 110.0, height = 90.0, depth = 65.0,
+            shelfCount = 2, doorCount = 3, fixedPart = 0.0,
+            drawerCount = 4, drawerHeight = 18.0
+        )
+        val parts = engine.parts(u).groupBy { it.name }
+        fun check(name: String, w: Double, h: Double, qty: Int? = null) {
+            val p = parts[name]?.firstOrNull() ?: throw AssertionError("مفيش قطعة اسمها $name")
+            assertEquals("$name العرض", w, p.width, 0.01)
+            assertEquals("$name الطول", h, p.height, 0.01)
+            if (qty != null) assertEquals("$name العدد", qty, p.qty)
+        }
+        check("قاعدة", 65.0, 106.4, 1)
+        check("مراية أمامية", 8.0, 106.4, 2)
+        check("مراية خلفية", 8.0, 106.4, 1)
+        check("جانب أيمن", 65.0, 90.0, 1)
+        check("ظهر", 108.0, 88.0, 1)
+        check("رف", 60.0, 106.4, 2)
+        check("عرض الدرج", 13.0, 100.2)
+        check("عمق الدرج", 13.0, 57.0)
+        check("قاع درج", 101.8, 55.0, 1)
+        check("وش الدرج", 109.5, 14.3, 1)
+        check("ضلفة", 36.167, 67.7, 3)
     }
 
     @Test

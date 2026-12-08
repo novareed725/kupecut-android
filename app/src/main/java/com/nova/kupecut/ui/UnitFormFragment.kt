@@ -66,10 +66,10 @@ class UnitFormFragment : BaseFragment() {
             if (UnitTypes.hasDrawers(draft.type)) {
                 any = true
                 addView(Ui.field(ctx, "عدد الأدراج", draft.drawerCount.toString()) { v -> draft.drawerCount = v.toIntOrNull() ?: 0 })
-                // ارتفاع الدرج إعداد للأنواع القديمة بس؛ الجديدة ارتفاعها ثابت في §٩
-                if (UnitTypes.usesDrawerHeight(draft.type)) {
-                    addView(Ui.field(ctx, "ارتفاع الدرج (سم)", fmt(draft.drawerHeight)) { v -> draft.drawerHeight = v.toDoubleOrNull() ?: 0.0 })
-                }
+            }
+            if (UnitTypes.usesDrawerHeight(draft.type)) {
+                any = true
+                addView(Ui.field(ctx, "ارتفاع الدرج (سم)", fmt(draft.drawerHeight)) { v -> draft.drawerHeight = v.toDoubleOrNull() ?: 0.0 })
             }
             if (UnitTypes.hasDoorTypeChoice(draft.type)) {
                 any = true

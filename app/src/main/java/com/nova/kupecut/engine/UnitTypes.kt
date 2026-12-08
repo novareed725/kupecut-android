@@ -29,7 +29,11 @@ object UnitTypes {
         "wall_fixed_blakar", "wall_strainer", "wall_three_door_divider", "wall_tray",
         "side_flush", "glass_side", "shoe_cabinet_doors", "tv_screen_doors", "tv_screen_3_drawers",
         "dressing_wardrobe_shelves", "dressing_drawers_vanity", "dressing_horizontal_drawer",
-        "dressing_horizontal_2_drawers", "dressing_wooden_plinth"
+        "dressing_horizontal_2_drawers", "dressing_wooden_plinth",
+        // العائلة ١: ارتفاع الدرج (§١٦)
+        "ground_drawer_side_doors", "ground_drawer_bottom_doors", "shoe_cabinet_drawer_doors",
+        "tall_drawers_side_doors_top", "dressing_wardrobe_shelves_drawers",
+        "dressing_drawer_vanity_doors", "dressing_wardrobe_drawers_inside"
     )
 
     /**
@@ -39,19 +43,24 @@ object UnitTypes {
     val pickerSections: List<Pair<String, List<String>>> = listOf(
         "وحدات أرضية" to listOf(
             GROUND, GROUND_FIXED, SINK, SINK_FIXED, DRAWERS, "drawers_bottom_rail",
+            "ground_drawer_side_doors", "ground_drawer_bottom_doors",
             "ground_three_door_divider", "three_turbo", "one_small_16_two_large_side",
             "one_small_16_two_large_bottom", "two_small_20_one_large_side", "two_small_20_one_large_bottom"
         ),
-        "دواليب مطبخ" to listOf("tall_simple_doors", "tall_wooden_base", "wall_fixed_blakar"),
+        "دواليب مطبخ" to listOf(
+            "tall_simple_doors", "tall_wooden_base", "tall_drawers_side_doors_top", "wall_fixed_blakar"
+        ),
         "وحدات علوية" to listOf(WALL, WALL_FIXED, "wall_strainer", "wall_three_door_divider", "wall_tray"),
         "وحدات خاصة" to listOf(
-            "side_flush", "glass_side", "shoe_cabinet_doors", "tv_screen_doors", "tv_screen_3_drawers"
+            "side_flush", "glass_side", "shoe_cabinet_doors", "shoe_cabinet_drawer_doors",
+            "tv_screen_doors", "tv_screen_3_drawers"
         ),
         "وحدات الدريسينج" to listOf(
-            "dressing_wardrobe_shelves", "dressing_drawers_vanity", "dressing_horizontal_drawer",
+            "dressing_wardrobe_shelves", "dressing_wardrobe_shelves_drawers",
+            "dressing_drawer_vanity_doors", "dressing_drawers_vanity", "dressing_horizontal_drawer",
             "dressing_horizontal_2_drawers", "dressing_wooden_plinth"
         ),
-        "دواليب ملابس" to emptyList()
+        "دواليب ملابس" to listOf("dressing_wardrobe_drawers_inside")
     ).filter { it.second.isNotEmpty() }
 
     /** الأنواع المحسوبة فعليًا — من القايمة نفسها عشان مفيش نوع يظهر من غير حساب. */
@@ -69,14 +78,33 @@ object UnitTypes {
     private val extendedDoorTypes = setOf(
         "tall_simple_doors", "tall_wooden_base", "wall_fixed_blakar", "wall_strainer", "wall_tray",
         "glass_side", "shoe_cabinet_doors", "tv_screen_doors", "tv_screen_3_drawers",
-        "dressing_wardrobe_shelves"
+        "dressing_wardrobe_shelves", "ground_drawer_side_doors", "ground_drawer_bottom_doors",
+        "shoe_cabinet_drawer_doors", "tall_drawers_side_doors_top",
+        "dressing_wardrobe_shelves_drawers", "dressing_drawer_vanity_doors"
     )
 
     /** الأنواع الجديدة اللي بتاخد عدد أدراج من المستخدم (الباقي عدده ثابت في الوثيقة). */
-    private val extendedDrawerCountTypes = setOf("dressing_drawers_vanity")
+    private val extendedDrawerCountTypes = setOf(
+        "dressing_drawers_vanity",
+        // العائلة ١ (§١٦): عدد الأدراج بيتغيّر فيها
+        "ground_drawer_side_doors", "ground_drawer_bottom_doors", "tall_drawers_side_doors_top",
+        "dressing_wardrobe_shelves_drawers", "dressing_wardrobe_drawers_inside"
+    )
 
-    /** ارتفاع الدرج إعداد للأنواع القديمة بس؛ الجديدة ارتفاعاتها ثابتة في §٩. */
-    fun usesDrawerHeight(key: String): Boolean = !extended.contains(key)
+    /** العائلة ١ (§١٦): معادلاتها بارامترية في ارتفاع الدرج، فالحقل بيظهر لها. */
+    private val drawerHeightTypes = setOf(
+        "ground_drawer_side_doors", "ground_drawer_bottom_doors", "shoe_cabinet_drawer_doors",
+        "tall_drawers_side_doors_top", "dressing_wardrobe_shelves_drawers",
+        "dressing_drawer_vanity_doors", "dressing_wardrobe_drawers_inside"
+    )
+
+    /**
+     * ارتفاع الدرج إعداد للأنواع القديمة، وبارامتر للعائلة ١؛ باقي الأنواع الجديدة
+     * ارتفاعاتها ثابتة في §٩.
+     */
+    fun usesDrawerHeight(key: String): Boolean =
+        if (drawerHeightTypes.contains(key)) true
+        else !extended.contains(key)
 
     /**
      * أعداد ثابتة للأنواع اللي تركيبتها معروفة (ضلف/أدراج) عشان الرسمة والملخص
