@@ -1,5 +1,9 @@
 name: compare
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: [next]
+    paths: ['compare/site_cases.json', '.github/workflows/compare.yml', 'app/src/test/**', 'app/src/main/**']
 jobs:
   compare:
     runs-on: ubuntu-latest
