@@ -41,7 +41,7 @@ object CornerFamily {
         out += c.p("جانب أيمن", d, h, 1, "OM")
         out += c.p("جانب أيسر", d2, h, 1, "OM")
         out += c.p("ظهر ١", w - c.bd, h - c.bd, 1, "", c.thin)
-        out += c.p("ظهر ٢", w2 - BACK2_GROUND, h - c.bd, 1, "", c.thin)
+        out += c.p("ظهر ٢", w2 - c.rr - 0.5 * c.bd, h - c.bd, 1, "", c.thin)
         out += c.p("مراية خلفية", c.mw, h - c.t2, 1, c.backMirrorCode, c.thin)
         out += c.p("مراية خلفية عارضة ١", c.mw, w - c.ct, 1, c.backMirrorCode)
         out += c.p("مراية خلفية عارضة ٢", c.mw, w2 - c.ct, 1, c.backMirrorCode)
