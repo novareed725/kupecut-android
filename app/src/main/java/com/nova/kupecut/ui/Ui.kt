@@ -35,6 +35,12 @@ private val ARABIC = Regex("[\\u0600-\\u06FF]")
 /** هل النص فيه حروف عربية؟ */
 fun hasArabic(text: String): Boolean = ARABIC.containsMatchIn(text)
 
+/** أمتار الشريط: ٣ منازل عشرية — ٢ منزلة بتضيع مليمترات على المشروع كله. */
+fun fmtM(v: Double): String {
+    if (v.isNaN() || v.isInfinite()) return "-"
+    return String.format(Locale.US, "%.3f", v)
+}
+
 /** الهوية البصرية: أخضر مزرق غامق + كروت بيضاء بحدود ناعمة وزوايا مدورة. */
 object Ui {
 
