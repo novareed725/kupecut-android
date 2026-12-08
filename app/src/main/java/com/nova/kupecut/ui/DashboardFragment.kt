@@ -43,7 +43,7 @@ class DashboardFragment : BaseFragment() {
         }
         bar.addView(ImageView(ctx).apply {
             setImageResource(R.drawable.ic_logo)
-            layoutParams = LinearLayout.LayoutParams(ctx.dp(40), ctx.dp(40))
+            layoutParams = LinearLayout.LayoutParams(ctx.dp(36), ctx.dp(36))
         })
         bar.addView(TextView(ctx).apply {
             text = ctx.getString(R.string.app_name)
