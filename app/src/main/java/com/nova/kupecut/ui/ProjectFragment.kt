@@ -47,18 +47,6 @@ class ProjectFragment : BaseFragment() {
 
         content.addView(Ui.heading(ctx, p.name.ifBlank { "من غير اسم" }))
         content.addView(Ui.sub(ctx, listOf(p.client, p.description).filter { it.isNotBlank() }.joinToString(" · ")))
-        content.addView(Ui.pill(ctx, ProjectStatus.label(p.status)))
-
-        content.addView(Ui.section(ctx, "حالة المشروع"))
-        content.addView(Ui.card(ctx) {
-            addView(Ui.chips(ctx, "", ProjectStatus.all, p.status) { key ->
-                p.status = key
-                p.updatedAt = System.currentTimeMillis()
-                Data.save(ctx)
-                rerender()
-            })
-        })
-
         val settings = SettingsStore.load(ctx)
         val totals = ProjectTotalsCalc.of(settings, p.units)
 

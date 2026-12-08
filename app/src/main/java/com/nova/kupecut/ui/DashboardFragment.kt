@@ -40,7 +40,6 @@ class DashboardFragment : BaseFragment() {
             content.addView(Ui.card(ctx) {
                 addView(Ui.value(ctx, last.name.ifBlank { "من غير اسم" }))
                 if (last.client.isNotBlank()) addView(Ui.kv(ctx, "العميل", last.client))
-                addView(Ui.kv(ctx, "الحالة", ProjectStatus.label(last.status)))
                 addView(Ui.kv(ctx, "عدد الوحدات", last.units.size.toString()))
                 addView(Ui.divider(ctx))
                 addView(Ui.kv(ctx, "عدد القطع", (totals?.pieces ?: 0).toString()))

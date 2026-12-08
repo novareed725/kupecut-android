@@ -34,10 +34,6 @@ class ProjectsFragment : BaseFragment() {
                     refreshList()
                 }
             })
-            addView(Ui.chips(ctx, "الحالة", listOf("all" to "الكل") + ProjectStatus.all, statusFilter) { key ->
-                statusFilter = key
-                refreshList()
-            })
             addView(Ui.chips(ctx, "الترتيب",
                 listOf("new" to "الأحدث الأول", "old" to "الأقدم الأول"),
                 if (newestFirst) "new" else "old"
@@ -81,7 +77,6 @@ class ProjectsFragment : BaseFragment() {
                     p.client.ifBlank { "من غير عميل" },
                     df.format(Date(if (p.createdAt > 0) p.createdAt else 0L))
                 ).joinToString(" · ")))
-                addView(Ui.pill(ctx, ProjectStatus.label(p.status)))
                 addView(Ui.kv(ctx, "الوحدات", p.units.size.toString()))
                 addView(Ui.kv(ctx, "القطع", totals.pieces.toString()))
                 addView(Ui.kv(ctx, "أمتار الشريط (م)", fmtM(totals.edgeMeters)))

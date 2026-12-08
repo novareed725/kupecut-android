@@ -32,6 +32,9 @@ object UnitDrawing {
 
     fun draw(c: Canvas, u: UnitSpec, settings: AppSettings, w: Float, h: Float) {
         if (u.width <= 0 || u.height <= 0) return
+        val uw = u.width.toFloat()
+        val uh = u.height.toFloat()
+        val fixed = u.fixedPart.toFloat()
 
         val stroke = Paint().apply {
             isAntiAlias = true
@@ -63,9 +66,9 @@ object UnitDrawing {
         // نسبة الوحدة الحقيقية: العرض × الارتفاع
         val boxW = right - left
         val boxH = bottom - top
-        val scale = minOf(boxW / u.width, boxH / u.height)
-        val dw = u.width * scale
-        val dh = u.height * scale
+        val scale = minOf(boxW / uw, boxH / uh)
+        val dw = uw * scale
+        val dh = uh * scale
         val cx = (left + right) / 2f
         val cy = (top + bottom) / 2f
         val box = RectF(cx - dw / 2f, cy - dh / 2f, cx + dw / 2f, cy + dh / 2f)
@@ -112,7 +115,7 @@ object UnitDrawing {
 
         // الجزء الثابت: مستطيل صغير في النص
         if (UnitTypes.hasFixedPart(u.type) && u.fixedPart > 0) {
-            val fh = (u.fixedPart * scale).coerceAtMost(dh * 0.5f)
+            val fh = (fixed * scale).coerceAtMost(dh * 0.5f)
             val fr = RectF(box.left, box.bottom - fh, box.right, box.bottom)
             c.drawRect(fr, thin)
         }

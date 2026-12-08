@@ -66,7 +66,7 @@ class UnitFragment : BaseFragment() {
         val settings = SettingsStore.load(ctx)
         val parts = PartsEngine(settings).parts(u)
         val waste = settings.edgeBandingWastePerSize
-        val warnings = PartWarnings.byIndex(u, parts)
+        val warnings = PartWarnings.byIndex(u, parts, settings.chassisHandleDrop)
 
         content.addView(Ui.button(ctx, "تصدير PDF للوحدة", primary = false) {
             val rows = parts.mapIndexed { i, part ->
