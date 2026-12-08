@@ -57,7 +57,7 @@ object GroundFamily {
         out += c.p("مراية خلفية", c.mw, w - c.t2, 1, c.backMirrorCode, c.thin)
         out += c.p("جانب أيمن", d, h, 1, c.sidesCode)
         out += c.p("جانب أيسر", d, h, 1, c.sidesCode)
-        out += c.p("قاطوع", d - PARTITION_DEPTH, h - c.t2, 1, "")
+        out += c.p("قاطوع", d - PARTITION_DEPTH, h - c.t2, 1, c.partitionCode)
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         out += c.p("ضلفة", w / 3 - c.dwd, h - c.lowerHandle, 3, c.doorCode)
         return out

@@ -65,10 +65,11 @@ object DressingFamily {
         val sideH = stack / n - VANITY_SIDE_DEDUCTION
         val out = mutableListOf<Part>()
         out += c.p("قاعدة سفلية", d, w - c.t2, 1, c.baseCode)
-        out += c.p("جانب أيمن", d, h, 1, c.sidesCode)
-        out += c.p("جانب أيسر", d, h, 1, c.sidesCode)
+        // جوانب التسريحة (متحقق ٧:١٣): (D − ٢) × (H − ١٫٨) — يمين UM-يمين وشمال UM-شمال
+        out += c.p("جانب أيمن", d - c.bd, h - c.ct, 1, c.sideRightCode)
+        out += c.p("جانب أيسر", d - c.bd, h - c.ct, 1, c.sideLeftCode)
         out += c.p("قاعدة / برنيطة علوية", d, w, 1, c.baseCode)
-        out += c.p("جالة", c.mw, w - c.t2, 1, "")
+        out += c.p("جالة", c.mw, w - c.t2, 1, c.vanityRailCode)
         out += c.p("عرض الدرج", sideH, d - c.sdd, 2 * n, c.drawerWidthCode)
         out += c.p("عمق الدرج", sideH, d - c.sdd, 2 * n, c.drawerDepthCode)
         out += c.p("قاع درج", w - VANITY_BOTTOM_W, d - VANITY_BOTTOM_D, n, "", c.thin)
@@ -85,9 +86,10 @@ object DressingFamily {
         val out = mutableListOf<Part>()
         val half = if (two) w / 2 else w
         out += c.p("قاعدة سفلية", d - c.bd, w - 2 * c.overlap, 1, c.baseCode)
-        out += c.p("جانب أيمن", d, h, 1, c.sidesCode)
-        out += c.p("جانب أيسر", d, h, 1, c.sidesCode)
-        if (two) out += c.p("فاصل", d - c.bd, h - c.t2, 1, "")
+        // جوانب الأدراج الافقية (متحقق ٧:١٣): (D − ٢) × (H − ٣٫٦)
+        out += c.p("جانب أيمن", d - c.bd, h - c.t2, 1, c.sideRightCode)
+        out += c.p("جانب أيسر", d - c.bd, h - c.t2, 1, c.sideLeftCode)
+        if (two) out += c.p("فاصل", d - c.bd, h - c.t2, 1, c.dividerCode)
         out += c.p("قاعدة / برنيطة علوية", d, w - 2 * c.overlap, 1, c.baseCode)
         out += c.p("عرض الدرج", h - HORIZONTAL_SIDE,
             if (two) w / 2 - HORIZONTAL_HALF_LEN else w - HORIZONTAL_SIDE_LEN,
@@ -108,7 +110,7 @@ object DressingFamily {
         val out = mutableListOf<Part>()
         out += c.p("وش وظهر", w - c.t2, h - c.overlap, 2, c.doorCode)
         out += c.p("جوانب", d, h - c.overlap, 2, c.sidesCode)
-        out += c.p("شرائح", d - c.t2, h - c.overlap, 2, c.doorCode)
+        out += c.p("شرائح", d - c.t2, h - c.overlap, 2, c.slatsCode)
         return out
     }
 }

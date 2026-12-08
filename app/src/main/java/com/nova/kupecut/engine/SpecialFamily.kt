@@ -60,7 +60,7 @@ object SpecialFamily {
         out += c.p("جنب ٢", d - c.bd, h - c.t2, 1, c.sidesCode)
         out += c.p("برنيطة", d, w - c.overlap, 1, c.baseCode)
         out += c.p("رف", d - SHOE_SHELF_DEPTH, w - c.t2, 2, c.shelfCode)
-        out += c.p("جالسة", c.mw, w - c.t2, 1, "")
+        out += c.p("جالسة", c.mw, w - c.t2, 1, c.shoeRailCode)
         out += c.p("ظهر", w - c.bd, h - SHOE_BACK_DROP, 1, "", c.thin)
         if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - SHOE_DOOR_DROP, n, c.doorCode)
         return out
@@ -77,7 +77,7 @@ object SpecialFamily {
         out += c.p("جنب ١", d - c.bd, h - c.t2, 1, c.sidesCode)
         out += c.p("جنب ٢", d - c.bd, h - c.t2, 1, c.sidesCode)
         out += c.p("برنيطة", d, w - 2 * c.overlap, 1, c.baseCode)
-        out += c.p("قاطوع عمودي", d - c.bd, h - c.t2, 1, "")
+        out += c.p("قاطوع عمودي", d - c.bd, h - c.t2, 1, c.partitionCode)
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         if (n > 0) out += c.p("ضلفة", w / n - 2 * c.overlap, h - TV_DOOR_DROP, n, c.doorCode)
         return out
@@ -98,7 +98,7 @@ object SpecialFamily {
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         out += c.p("قاع درج", w / 3 - TV_BOTTOM_WIDTH_DIV, d - TV_BOTTOM_DEPTH_DROP, 3, "", c.thin)
         if (n > 0) out += c.p("ضلفة", w / n - 2 * c.overlap, h - TV_DOOR_DROP, n, c.doorCode)
-        out += c.p("قاطوع عمودي", d - c.bd, h - c.t2, 2, "")
+        out += c.p("قاطوع عمودي", d - c.bd, h - c.t2, 2, c.partitionCode)
         return out
     }
 }

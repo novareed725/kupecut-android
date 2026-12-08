@@ -55,6 +55,21 @@ class ExtendedCtx(val s: AppSettings) {
     val installMirrorCode: String get() = s.edgeMapInstallationMirror
     val sideFlushCode: String get() = s.edgeMapDummySide
 
+    // أكواد الأجزاء الجديدة — من edge_code في الـAPI (تحقق ٧:١٣). الحروف M مابتغيّرش الأمتار.
+    /** قاطوع · قاطع عمودي · قاطع أفقي · قاطوع عمودي. */
+    val partitionCode: String get() = "I"
+    /** فاصل الأدراج الافقية (الـ٢ درج). */
+    val dividerCode: String get() = "UM-يمين"
+    /** جالسة الجزامة. */
+    val shoeRailCode: String get() = "I"
+    /** جالة التسريحة/الكومود — قطعة مختلفة عن جالسة الجزامة. */
+    val vanityRailCode: String get() = "II"
+    /** شرائح الجلسة/السوكلو. */
+    val slatsCode: String get() = "II"
+    /** جوانب التسريحة والأدراج الافقية: يمين وشمال بأكواد مختلفة. */
+    val sideRightCode: String get() = "UM-يمين"
+    val sideLeftCode: String get() = "UM-شمال"
+
     fun p(name: String, w: Double, h: Double, q: Int, edge: String = "", th: Double? = null): Part =
         Part(name, w, h, q, edge, th)
 

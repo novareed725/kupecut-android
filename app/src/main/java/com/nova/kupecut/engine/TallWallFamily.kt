@@ -46,7 +46,7 @@ object TallFamily {
         out += c.p("سقف", d, w - c.t2, 1, c.baseCode)
         out += c.p("جانب أيمن", d, h - c.ct, 1, c.sidesCode)
         out += c.p("جانب أيسر", d, h - c.ct, 1, c.sidesCode)
-        out += c.p("قاطوع", d - PARTITION_DEPTH, h - c.t2, 2, "")
+        out += c.p("قاطوع", d - PARTITION_DEPTH, h - c.t2, 2, c.partitionCode)
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - c.lowerHandle - c.gdd, n, c.doorCode)
         return out
@@ -123,7 +123,7 @@ object WallFamily {
         out += c.p("مراية خلفية", c.mw, w - c.t2, 1, c.backMirrorCode, c.thin)
         out += c.p("جانب أيمن", d, h, 1, c.wallSidesCode)
         out += c.p("جانب أيسر", d, h, 1, c.wallSidesCode)
-        out += c.p("قاطوع", d - PARTITION_DEPTH, h - c.t2, 1, "")
+        out += c.p("قاطوع", d - PARTITION_DEPTH, h - c.t2, 1, c.partitionCode)
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         out += c.p("ضلفة", w / 3 - c.dwd, h - c.upperHandle - c.udd, 3, c.doorCode)
         return out
@@ -141,7 +141,8 @@ object WallFamily {
         out += c.p("برنيطة", d, w - c.t2, 1, c.wallBaseCode)
         out += c.p("جانب أيمن", d, h, 1, c.wallSidesCode)
         out += c.p("جانب أيسر", d, h, 1, c.wallSidesCode)
-        if (r > 0) out += c.p("رف", d - c.sdd, w - c.t2, r, c.shelfCode)
+        // رف الصواني طوله بيتبع الارتفاع مش العرض (متحقق ٧:١٣: ٥٥ × ٧٦٫٤ عند ١٠٠×٨٠×٦٠)
+        if (r > 0) out += c.p("رف", d - c.sdd, h - c.t2, r, c.shelfCode)
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - c.upperHandle - c.udd, n, c.doorCode)
         return out
