@@ -98,8 +98,9 @@ class PartsEngine(private val s: AppSettings) {
 
         if (fixed) {
             out += Part("مراية تركيب", mw, h - t2, 1, s.edgeMapInstallationMirror)
-            // الجزء الثابت: الأرضي الثابت (ث + ٣٫٥ − مـ) · الحوض الثابت (ث − ٤٫٥) زي §١٢.٤
-            val fixedW = if (sink) u.fixedPart - SINK_FIXED_PART_OFFSET else u.fixedPart + FIXED_PART_OFFSET - mw
+            // الجزء الثابت (ث + ٣٫٥ − مـ) في الأرضي الثابت والحوض الثابت — متحققة من الـAPI
+            // مع mirror_width = ٠ و٦ و٨ و١٠ (§١٢.٤ في v2.8). الضلفة مش بتتأثر بعرض المراية.
+            val fixedW = u.fixedPart + FIXED_PART_OFFSET - mw
             out += Part("الجزء الثابت", fixedW, h, 1, s.edgeMapFixedPart)
             // الحشوة = mw x (H - hph(e)) من غير خصم ارتفاع ضلفة الأرضي (جدول التحقق 8.7ب: 8x76.5)
             out += Part("حشوة", mw, h - lowerHandle, 2, s.edgeMapFiller)
@@ -186,9 +187,6 @@ class PartsEngine(private val s: AppSettings) {
         const val FIXED_DOOR_INNER = 4.0
         /** §١٢: مرايا الوحدة الأمامية في الحوض ٣ قطع ثابتة في النوع. */
         const val SINK_FRONT_MIRRORS = 3
-
-        /** §١٢.٤: عرض الجزء الثابت في الحوض الثابت = الجزء الثابت المدخل − ٤٫٥. */
-        const val SINK_FIXED_PART_OFFSET = 4.5
 
         /** §٨.٥: الثابت ٠٫٥ في ارتفاع وجه الدرج (مش خصم ارتفاع الضلفة). */
         const val DRAWER_FACE_DEDUCTION = 0.5

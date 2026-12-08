@@ -288,6 +288,23 @@ class PartsEngineTest {
         assertEquals("شريط الأرضي الثابت (٢٦٫٩٥ في الـAPI)", 26.95, t.edgeMeters, 0.0001)
     }
 
+    // الجزء الثابت = fp + 3.5 − mirror_width في النوعين، مش (fp − 4.5) اللي بتطلع صح عند مـ=٨ بس
+    @Test
+    fun case19_fixed_part_follows_mirror_width() {
+        listOf(6.0, 8.0, 10.0).forEach { mwv ->
+            val s = defaults.copyWith()
+            s.mirrorWidth = mwv
+            listOf("ground_fixed", "sink_fixed").forEach { type ->
+                val u = UnitSpec(type = type, width = 100.0, height = 80.0, depth = 60.0, shelfCount = 2, doorCount = 2)
+                val parts = PartsEngine(s).parts(u)
+                val fp = find(parts, "الجزء الثابت")
+                println("  $type · مـ=$mwv · جزء ثابت ${fmt(fp.width)} · ضلفة ${fmt(find(parts, "ضلفة").width)}")
+                assertEquals("جزء ثابت $type عند مـ=$mwv", 3.5 - mwv, fp.width, 0.0001)
+                assertEquals("ضلفة $type عند مـ=$mwv", 47.5, find(parts, "ضلفة").width, 0.0001)
+            }
+        }
+    }
+
     private fun groundParts(baseCode: String): List<Part> {
         val s = defaults.copyWith()
         s.edgeMapGroundBase = baseCode
