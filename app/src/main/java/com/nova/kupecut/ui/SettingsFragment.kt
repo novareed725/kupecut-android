@@ -98,8 +98,6 @@ class SettingsFragment : BaseFragment() {
             SettingsStore.save(ctx, s)
             rerender()
         })
-    }
-
         // أنواع الألواح: كل نوع بيتقطع لوحده، والسماكة اختيارية (فاضية = ١٨ مم)
         content.addView(Ui.card(ctx) {
             addView(Ui.label(ctx, "أنواع الألواح"))
@@ -134,6 +132,8 @@ class SettingsFragment : BaseFragment() {
                 rerender()
             })
         })
+
+    }
 
     private fun num(ctx: Context, label: String, value: Double, setter: (Double) -> Unit): View =
         Ui.field(ctx, label, fmt(value)) { v ->
