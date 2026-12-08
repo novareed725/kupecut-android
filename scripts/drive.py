@@ -382,6 +382,9 @@ def main():
         time.sleep(4)
         screencap("16-big-project")
         if tap_text("تصديرPDFللمشروع", tries=2):
+            # نافذة اختيار أجزاء الـPDF (وحدات/ملخص/تقطيع) — بنأكدها زي ما هي
+            time.sleep(1.5)
+            tap_text("تصدير", tries=2)
             time.sleep(4)
             screencap("17-big-pdf-page1")
             for _ in range(3):
