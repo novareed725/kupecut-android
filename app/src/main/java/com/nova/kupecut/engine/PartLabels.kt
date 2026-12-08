@@ -20,6 +20,7 @@ object PartLabels {
         "dressing_wardrobe_drawers_inside", "dressing_drawers_vanity", "dressing_horizontal_drawer",
         "dressing_horizontal_2_drawers", "dressing_wardrobe_shelves_drawers",
         "dressing_wardrobe_four_equal_sections", "dressing_drawer_vanity_doors",
+        "dressing_wardrobe_shelves_drawers_pants",
     ).associateWith { mapOf("وش الدرج" to "وجه الدرج") }
 
     private val rawFace = listOf(
@@ -58,8 +59,7 @@ object PartLabels {
         set("dressing_wardrobe_shelves_drawers",
             "رف الدرج" to "برنيطة ادراج", "جانب الدرج" to "جانب درج")
         set("dressing_wardrobe_shelves_drawers_pants",
-            "رف الدرج" to "برنيطة ادراج", "جانب الدرج" to "جانب درج",
-            "عرض الدرج" to "عرض شماعة بناطيل", "عمق الدرج" to "عمق شماعة بناطيل")
+            "رف الدرج" to "برنيطة ادراج", "جانب الدرج" to "جانب درج")
         set("dressing_wardrobe_four_equal_sections", "رف الدرج" to "برنيطة ادراج", "جانب الدرج" to "جانب وحدة الأدراج")
         listOf("dressing_drawer_vanity_doors", "dressing_drawers_vanity", "dressing_horizontal_drawer",
             "dressing_horizontal_2_drawers").forEach {

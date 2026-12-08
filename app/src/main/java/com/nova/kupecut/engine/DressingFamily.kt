@@ -85,7 +85,7 @@ object DressingFamily {
         out += c.p("جانب أيمن", d, h, 1, c.sidesCode)
         out += c.p("جانب أيسر", d, h, 1, c.sidesCode)
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
-        out += c.p("رف", d - c.sdd, w - c.t2, 2, c.shelfCode)
+        out += c.p("رف", d - c.sdd, w - c.t2, u.shelfCount, c.shelfCode)
         out += c.p("رف الدرج", d - c.sdd, w - c.t2, 1, c.shelfCode)
         out += c.p("جانب الدرج", d - TOWER_SIDE_DEPTH, tower, 2, "I")
         out += c.p("فيلر", TOWER_FILLER_W, tower, 2, c.fillerCode)
@@ -93,7 +93,7 @@ object DressingFamily {
         out += c.p("عمق الدرج", dh - WARDROBE_DRAWER_DROP, d - WARDROBE_DRAWER_DEPTH, 2 * dc, c.drawerDepthCode)
         out += c.p("قاع درج", w - WARDROBE_BOTTOM_W - 4 * c.dCt, d - WARDROBE_BOTTOM_D, dc, "", c.thin)
         out += c.p("وش الدرج", w - WARDROBE_FACE_W - c.dCt, dh, dc, c.doorCode)
-        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - DOOR_GAP, n, c.doorCode)
+        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - c.gdd, n, c.doorCode)
         return out
     }
 
@@ -210,21 +210,22 @@ object DressingFamily {
         out += c.p("جانب أيمن", d, h, 1, c.sidesCode)
         out += c.p("جانب أيسر", d, h, 1, c.sidesCode)
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
-        out += c.p("رف", d - c.sdd, w - c.t2, 2, c.shelfCode)
+        out += c.p("رف", d - c.sdd, w - c.t2, u.shelfCount, c.shelfCode)
         out += c.p("رف الدرج", d - c.sdd, w - c.t2, 1, c.shelfCode)
         out += c.p("جانب الدرج", d - TOWER_SIDE_DEPTH, tower, 2, "I")
         out += c.p("فيلر", TOWER_FILLER_W, tower, 2, c.fillerCode)
-        // §٢٤.٢٠: أول (n−١) درج عادي، والدرج الأخير بناطيل (شماعتين بس من غير عرض/عمق/قاع).
+        // §٢٤.٢٠: أول (n−١) درج عادي بنفس مقاسات درج البناطيل، والدرج الأخير شماعتين بس.
         val plain = (dc - 1).coerceAtLeast(0)
+        val boxLen = w - WARDROBE_DRAWER_LEN - 6 * c.dCt
         if (plain > 0) {
-            out += c.p("عرض الدرج", dh - WARDROBE_DRAWER_DROP, w - WARDROBE_DRAWER_LEN, 2 * plain, c.drawerWidthCode)
+            out += c.p("عرض الدرج", dh - WARDROBE_DRAWER_DROP, boxLen, 2 * plain, c.drawerWidthCode)
             out += c.p("عمق الدرج", dh - WARDROBE_DRAWER_DROP, d - WARDROBE_DRAWER_DEPTH, 2 * plain, c.drawerDepthCode)
-            out += c.p("قاع درج", w - WARDROBE_BOTTOM_W, d - WARDROBE_BOTTOM_D, plain, "", c.thin)
+            out += c.p("قاع درج", w - WARDROBE_BOTTOM_W - 4 * c.dCt, d - WARDROBE_BOTTOM_D, plain, "", c.thin)
         }
         out += c.p("وش الدرج", w - 10.4 - c.dCt, dh, dc, c.doorCode)
-        out += c.p("عرض شماعة بناطيل", dh - WARDROBE_DRAWER_DROP, w - 21.4 - 6 * c.dCt, 2, "II")
+        out += c.p("عرض شماعة بناطيل", dh - WARDROBE_DRAWER_DROP, boxLen, 2, "II")
         out += c.p("عمق شماعة بناطيل", dh - WARDROBE_DRAWER_DROP, d - 9.0, 2, "II")
-        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - DOOR_GAP, n, c.doorCode)
+        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - c.gdd, n, c.doorCode)
         return out
     }
 
@@ -267,9 +268,9 @@ object DressingFamily {
         // §٢٤.١٩ (متحقق على ٤٠ حالة في الحزمة): عرض الدرج = H/n − ٤٫٥ − خصم أرضي − (ct+٨)/n
         // §٢٤.٢٠ (متحقق ٤٠ حالة): (H−٩٫٨−٤٫٥n)/n − dCt/n − dGdd — نفس صيغة الموقع العامة
         out += c.p("عرض الدرج", (h - 9.8 - 4.5 * n) / n - c.dCt / n - c.dGdd, w - 9.8 - 4 * c.dCt, 2 * n, c.drawerWidthCode)
-        out += c.p("عمق الدرج", sideH, d - c.sdd, 2 * n, c.drawerDepthCode)
-        out += c.p("قاع درج", w - VANITY_BOTTOM_W, d - VANITY_BOTTOM_D, n, "", c.thin)
-        out += c.p("وش الدرج", w - 2 * c.overlap, stack / n - VANITY_FACE_GAP, n, c.doorCode)
+        out += c.p("عمق الدرج", (h - 9.8 - 4.5 * n) / n - c.dCt / n - c.dGdd, d - c.sdd, 2 * n, c.drawerDepthCode)
+        out += c.p("قاع درج", w - VANITY_BOTTOM_W - 2 * c.dCt, d - VANITY_BOTTOM_D, n, "", c.thin)
+        out += c.p("وش الدرج", w - 2 * c.overlap, (h - 10.3 - 0.5 * (n - 1)) / n - c.dCt / n - c.dGdd, n, c.doorCode)
         out += c.p("ظهر", w - c.bd, h - 10.0, 1, "", c.thin)
         return out
     }
