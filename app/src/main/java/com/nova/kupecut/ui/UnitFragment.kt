@@ -16,6 +16,7 @@ import com.nova.kupecut.data.SettingsStore
 import com.nova.kupecut.engine.EdgeMeters
 import com.nova.kupecut.engine.PartWarnings
 import com.nova.kupecut.engine.PartsEngine
+import com.nova.kupecut.engine.ProjectTotalsCalc
 import com.nova.kupecut.engine.UnitTypes
 
 /** قايمة أجزاء الوحدة: شريط الحافة واضح، علامة «اتقطعت»، وتفاصيل لكل قطعة. */
@@ -85,6 +86,7 @@ class UnitFragment : BaseFragment() {
                 listOf(
                     "المقاس: ${fmt(u.width)} × ${fmt(u.height)} × ${fmt(u.depth)} سم",
                     "عدد القطع: ${parts.sumOf { it.qty }}",
+                    "مساحة الخام: ${fmt(ProjectTotalsCalc.of(settings, listOf(u)).areaM2)} م²",
                     "إجمالي الشريط: ${fmtM(EdgeMeters.total(parts, waste))} م"
                 ) + if (warnings.isEmpty()) emptyList() else listOf(
                     "${PartWarnings.MARK} = مقاس غير منطقي — الأرقام زي ما هي، مفيش أي تغيير في الحساب"
