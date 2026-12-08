@@ -1,6 +1,7 @@
 package com.nova.kupecut
 
 import com.nova.kupecut.data.AppSettings
+import com.nova.kupecut.engine.EdgeMeters
 import com.nova.kupecut.engine.PartsEngine
 import com.nova.kupecut.model.Part
 import com.nova.kupecut.model.UnitSpec
@@ -230,5 +231,45 @@ class PartsEngineTest {
         val p2 = PartsEngine(b).parts(UnitSpec(type = "drawers", width = 100.0, height = 80.0, depth = 60.0, drawerCount = 3, drawerHeight = 20.0))
         dump("١٢ب) أدراج — bd = ٣", p2)
         assertPart(p2, "قاع درج", 90.8, 49.0, 3)
+    }
+
+    private fun groundParts(baseCode: String): List<Part> {
+        val s = defaults.copyWith()
+        s.edgeMapGroundBase = baseCode
+        return PartsEngine(s).parts(UnitSpec(type = "ground", width = 100.0, height = 80.0, depth = 60.0, shelfCount = 2, doorCount = 2))
+    }
+
+    @Test
+    fun case13_edge_meters_match_site_table() {
+        val waste = defaults.edgeBandingWastePerSize
+        val table = listOf(
+            "I" to 18.748,
+            "IM" to 18.748,
+            "II" to 19.772,
+            "IIM" to 19.772,
+            "O" to 21.088,
+            "U" to 20.432,
+            "C" to 20.066,
+            "L" to 19.408,
+            "LL" to 17.724
+        )
+        table.forEach { (code, expected) ->
+            val parts = groundParts(code)
+            val m = EdgeMeters.total(parts, waste)
+            println("  كود $code -> ${fmt(m)} م (الوثيقة ${fmt(expected)}) | أجناب ${EdgeMeters.totalSides(parts)}")
+            assertEquals("أمتار الشريط للكود $code", expected, m, 0.01)
+        }
+        assertEquals("عدد الأجناب المشرّطة", 24, EdgeMeters.totalSides(groundParts("IIM")))
+    }
+
+    @Test
+    fun case14_edge_waste_per_side() {
+        val parts = groundParts("II")
+        val zero = EdgeMeters.total(parts, 0.0)
+        val six = EdgeMeters.total(parts, 6.0)
+        println("  هدر ٠ -> ${fmt(zero)} · هدر ٦ -> ${fmt(six)}")
+        assertEquals(18.332, zero, 0.01)
+        assertEquals(19.772, six, 0.01)
+        assertEquals("الهدر = عدد الأجناب × القيمة", 24 * 6.0 / 100.0, six - zero, 0.001)
     }
 }
