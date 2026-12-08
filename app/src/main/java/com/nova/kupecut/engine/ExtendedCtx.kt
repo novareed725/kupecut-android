@@ -101,8 +101,9 @@ object Extended {
             "three_turbo", "two_small_20_one_large_bottom", "two_small_20_one_large_side" ->
                 GroundFamily.parts(u, c)
 
-            "tall_drawers_bottom_appliances_doors_top", "tall_drawers_side_appliances_doors",
-            "tall_drawers_side_doors_top", "tall_doors_appliances", "tall_simple_doors",
+            "tall_drawers_bottom_appliances_doors_top", "tall_drawers_bottom_rail_top_doors",
+            "tall_drawers_side_appliances_doors",
+            "tall_drawers_side_doors_top", "tall_doors", "tall_doors_appliances", "tall_simple_doors",
             "tall_wooden_base" -> TallFamily.parts(u, c)
 
             "corner_l_ground", "corner_l_wall", "dressing_corner_l_shelves",
