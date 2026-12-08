@@ -161,9 +161,14 @@ object GroundFamily {
         out += c.p("جانب", d, h, 2, c.sidesCode)
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         if (dc > 0) {
+            // §٢٢.٣.١: الموقع بيرجّع صف لكل درج لظهر التاندوم وللضلفة (اسم مكرر وعدد ١)
             out += c.p("قاعدة تاندوم", u.tandemLength - 1, w - TANDEM_LEN_CLEARANCE, dc, c.drawerWidthCode)
-            out += c.p("ظهر تاندوم", TANDEM_BACK_H, w - TANDEM_LEN_CLEARANCE, dc, c.drawerDepthCode)
-            out += c.p("ضلفة", w - c.dwd, h / dc - TANDEM_DOOR_DROP, dc, c.doorCode)
+            repeat(dc) {
+                out += c.p("ظهر تاندوم", TANDEM_BACK_H, w - TANDEM_LEN_CLEARANCE, 1, c.drawerDepthCode)
+            }
+            repeat(dc) {
+                out += c.p("ضلفة", w - c.dwd, h / dc - TANDEM_DOOR_DROP, 1, c.doorCode)
+            }
             repeat(dc) { i ->
                 out += c.p("وش درج ${i + 1}", w - TANDEM_FACE_W, TANDEM_FACE_H, 1, c.doorCode)
             }

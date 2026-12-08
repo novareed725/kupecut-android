@@ -78,7 +78,7 @@ class ExtendedTypesTest {
         "dressing_corner_l_side_shelves" to 13,
         // آخر أربعة (§٢٢)
         "tall_doors" to 9, "tall_drawers_bottom_rail_top_doors" to 12,
-        "tandem_drawers" to 11, "custom_drawers" to 16
+        "tandem_drawers" to 15, "custom_drawers" to 16
     )
 
     /** مخرجات الموقع نفسها غير المنطقية والمسجّلة في §١٦.٨ — بتفضل زي ما هي بالتحذير بس. */
@@ -94,7 +94,9 @@ class ExtendedTypesTest {
         // §١٨: ارتفاع القلاب الافتراضي صفر فالقلاّب بيطلع −٣٫٥
         "wall_flip_top_doors_bottom" to "ضلفة قلاب",
         // §٢٢.١: الضلفة السفلية في tall_doors سالبة دايمًا (ب = ٠ على الموقع)
-        "tall_doors" to "ضلفة سفلية"
+        "tall_doors" to "ضلفة سفلية",
+        // §٢٢.٢: وش الدرج في النوع ده −٤ زي §١٦.٤
+        "tall_drawers_bottom_rail_top_doors" to "وش الدرج"
     )
 
     @Test
