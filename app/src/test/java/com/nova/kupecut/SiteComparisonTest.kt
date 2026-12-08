@@ -83,7 +83,7 @@ class SiteComparisonTest {
         for (i in 0 until cases.length()) {
             val c = cases.getJSONObject(i)
             val id = c.optString("id", "case$i")
-            val u = UnitSpec(type = c.getString("type"))
+            val u = UnitSpec(type = c.getString("type"), shelfCount = 2, doorCount = 2, drawerHeight = 20.0)
             val s = AppSettings()
             val unmapped = linkedSetOf<String>()
             apply(u, s, c.optJSONObject("settings"), unmapped)
