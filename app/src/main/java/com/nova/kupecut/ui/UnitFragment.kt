@@ -218,18 +218,6 @@ class UnitFragment : BaseFragment() {
         content.addView(Ui.button(ctx, "تقطيع سريع", primary = false) {
             (activity as? MainActivity)?.push(CutFragment.quick(projectId, unitIndex))
         })
-        content.addView(Ui.button(ctx, "حذف الوحدة", primary = false) {
-            AlertDialog.Builder(ctx)
-                .setTitle("حذف الوحدة")
-                .setMessage("هتتحذف من المشروع.")
-                .setPositiveButton("حذف") { _, _ ->
-                    if (unitIndex in p.units.indices) p.units.removeAt(unitIndex)
-                    Data.save(ctx)
-                    (activity as? MainActivity)?.back()
-                }
-                .setNegativeButton("إلغاء", null)
-                .show()
-        })
         content.addView(Ui.space(ctx, 8))
     }
 
