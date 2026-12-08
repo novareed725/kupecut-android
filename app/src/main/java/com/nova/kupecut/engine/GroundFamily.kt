@@ -37,6 +37,7 @@ object GroundFamily {
     private const val BOTTOM_DEPTH = 10.0
 
     fun parts(u: UnitSpec, c: ExtendedCtx): List<Part> = when (u.type) {
+        "drawers_bottom_rail" -> drawersBottomRail(u, c)
         "ground_three_door_divider" -> threeDoorDivider(u, c)
         "three_turbo" -> threeTurbo(u, c)
         "one_small_16_two_large_side" -> smallLarge(u, c, side = true, twoLarge = true)
@@ -44,6 +45,30 @@ object GroundFamily {
         "two_small_20_one_large_side" -> smallLarge(u, c, side = true, twoLarge = false)
         "two_small_20_one_large_bottom" -> smallLarge(u, c, side = false, twoLarge = false)
         else -> emptyList()
+    }
+
+    /** ادراج م سفلية — معادلاتها البارامترية كاملة في §٨.٥. */
+    private fun drawersBottomRail(u: UnitSpec, c: ExtendedCtx): List<Part> {
+        val w = u.width
+        val h = u.height
+        val d = u.depth
+        val n = u.drawerCount
+        val dh = u.drawerHeight
+        val out = mutableListOf<Part>()
+        out += c.p("قاعدة", d, w - c.t2, 1, c.baseCode)
+        out += c.p("مراية أمامية", c.mw, w - c.t2, 1, c.frontMirrorCode)
+        out += c.p("مراية خلفية", c.mw, w - c.t2, 1, c.backMirrorCode, c.thin)
+        out += c.p("جانب أيمن", d, h, 1, c.sidesCode)
+        out += c.p("جانب أيسر", d, h, 1, c.sidesCode)
+        out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
+        if (n > 0) {
+            // §٨.٥: م سفلية = dh × (W − ٨٫٤) من غير ct، والقاع (W − ٤٫٤) × (D − ٨ − ظـ)
+            out += c.p("عرض الدرج", dh, w - BOX_LENGTH_CLEARANCE, 2 * n, c.drawerWidthCode)
+            out += c.p("عمق الدرج", dh, d - DRAWER_DEPTH_CLEARANCE, 2 * n, c.drawerDepthCode)
+            out += c.p("قاع درج", w - 4.4, d - DRAWER_DEPTH_CLEARANCE - c.bd, n, "", c.thin)
+            out += c.p("وش الدرج", w - c.dwd, h / n - c.lowerHandle - 0.5, n, c.doorCode)
+        }
+        return out
     }
 
     /** ارضي بها قاطع ٣ ضلف: الضلف ٣ دايمًا (§٩.١). */

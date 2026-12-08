@@ -38,7 +38,7 @@ object UnitTypes {
      */
     val pickerSections: List<Pair<String, List<String>>> = listOf(
         "وحدات أرضية" to listOf(
-            GROUND, GROUND_FIXED, SINK, SINK_FIXED, DRAWERS,
+            GROUND, GROUND_FIXED, SINK, SINK_FIXED, DRAWERS, "drawers_bottom_rail",
             "ground_three_door_divider", "three_turbo", "one_small_16_two_large_side",
             "one_small_16_two_large_bottom", "two_small_20_one_large_side", "two_small_20_one_large_bottom"
         ),

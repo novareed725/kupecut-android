@@ -31,7 +31,7 @@ class ExtendedTypesTest {
 
     private val expectedRows = mapOf(
         "ground" to 8, "ground_fixed" to 11, "sink" to 6, "sink_fixed" to 9,
-        "wall" to 7, "wall_fixed" to 10, "drawers" to 10,
+        "wall" to 7, "wall_fixed" to 10, "drawers" to 10, "drawers_bottom_rail" to 10,
         "ground_three_door_divider" to 8, "one_small_16_two_large_bottom" to 13,
         "one_small_16_two_large_side" to 13, "three_turbo" to 9,
         "two_small_20_one_large_bottom" to 13, "two_small_20_one_large_side" to 13,
