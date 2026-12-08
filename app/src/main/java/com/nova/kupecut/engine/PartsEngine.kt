@@ -80,7 +80,7 @@ class PartsEngine(private val s: AppSettings) {
 
         if (fixed) {
             out += Part("مراية تركيب", mw, h - t2, 1, "")
-            out += Part("الجزء الثابت", u.fixedPart + hph - mw, h, 1, "")
+            out += Part("الجزء الثابت", u.fixedPart + FIXED_PART_OFFSET - mw, h, 1, "")
             out += Part("حشوة", mw, doorH, 2, "")
         }
 
@@ -113,7 +113,7 @@ class PartsEngine(private val s: AppSettings) {
 
         if (fixed) {
             out += Part("مراية تركيب", mw, h - t2, 1, "")
-            out += Part("الجزء الثابت", u.fixedPart + hph - mw, h, 1, "")
+            out += Part("الجزء الثابت", u.fixedPart + FIXED_PART_OFFSET - mw, h, 1, "")
             out += Part("حشوة", mw, doorH, 2, "")
         }
 
@@ -164,6 +164,12 @@ class PartsEngine(private val s: AppSettings) {
         const val FIXED_DOOR_INNER = 4.0
         /** §٨.٥: الثابت ٠٫٥ في ارتفاع وجه الدرج (مش خصم ارتفاع الضلفة). */
         const val DRAWER_FACE_DEDUCTION = 0.5
+
+        /**
+         * الثابت ٣٫٥ في عرض الجزء الثابت (البند ٨.٢ و٨.٤ و٨.٧ج).
+         * ثابت في الكود مش handle_profile_height: تغيير القطاع لـ٥ مالوش أثر عليه.
+         */
+        const val FIXED_PART_OFFSET = 3.5
         /** §٨.٥: عرض الدرج = dh × (W − ٤×ct − ٢٫٦). */
         const val DRAWER_WIDTH_CT_FACTOR = 4.0
         const val DRAWER_WIDTH_CLEARANCE = 2.6

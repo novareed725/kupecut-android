@@ -169,4 +169,31 @@ class PartsEngineTest {
         assertPart(d, "عرض الدرج", 20.0, 90.4, 6)
         assertPart(d, "قاعدة", 60.0, 96.5, 1)
     }
+
+    @Test
+    fun case11_handle_profile_height_does_not_move_fixed_part() {
+        val s = defaults.copyWith()
+        s.handleProfileHeight = 5.0
+        val gf = PartsEngine(s).parts(UnitSpec(type = "ground_fixed", width = 100.0, height = 80.0, depth = 60.0, shelfCount = 2, doorCount = 2, fixedPart = 30.0))
+        dump("١١) أرضي ثابت - قطاع المقبض ٥", gf)
+        assertPart(gf, "الجزء الثابت", 25.5, 80.0, 1)
+        assertPart(gf, "ضلفة", 32.5, 74.5, 2)
+        assertPart(gf, "حشوة", 8.0, 75.0, 2)
+    }
+
+    @Test
+    fun case12_wall_handle_variants() {
+        val u = UnitSpec(type = "wall", width = 70.0, height = 70.0, depth = 35.0, shelfCount = 2, doorCount = 2)
+        val chassis = defaults.copyWith().apply { handleType = AppSettings.HANDLE_HIDDEN_CHASSIS }
+        val p1 = PartsEngine(chassis).parts(u)
+        dump("١٢أ) علوي - C/L شاسيه", p1)
+        assertPart(p1, "ضلفة", 34.5, 70.0, 2)
+        assertPart(p1, "برنيطة", 34.0, 66.4, 1)
+
+        val drop = defaults.copyWith().apply { handleType = AppSettings.HANDLE_HIDDEN_DROP }
+        val p2 = PartsEngine(drop).parts(u)
+        dump("١٢ب) علوي - C/L ساقط", p2)
+        assertPart(p2, "ضلفة", 34.5, 71.0, 2)
+        assertPart(p2, "برنيطة", 35.0, 66.4, 1)
+    }
 }
