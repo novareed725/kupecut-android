@@ -399,6 +399,9 @@ def main():
                 time.sleep(1.4)
                 save_nodes("31-type-menu", nodes(dump()))
                 screencap("31-type-menu")
+                for k in "bcdefgh":
+                    scroll()
+                    screencap("31%s-type-menu" % k)
                 if tap_text("حوضثابت", tries=2):
                     time.sleep(1.6)
                     save_nodes("32-type-picked", nodes(dump()))
@@ -429,7 +432,9 @@ def main():
         screencap("41-all-types-scrolled")
         for tag, label in (("42-wall-tray", "وحدةصوانيعلوية"),
                            ("43-shoe", "جزامةضلف"),
-                           ("44-vanity", "ادراج(تسريحة/كومود)")):
+                           ("44-vanity", "ادراج(تسريحة/كومود)"),
+                           ("45-tall", "دولابضلف+اجهزة"),
+                           ("46-wardrobe", "دولاب4أجزاءمتساوية")):
             scroll_top()
             card = search([label], down=9)
             if card:
