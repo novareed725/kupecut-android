@@ -265,7 +265,7 @@ def main():
 
     # وحدة بعرض مستحيل (10 سم) — التحذير لازم يبان في الشاشة وفي الـPDF
     scroll_top()
-    small = find_prefix("10×80×60")
+    small = find_prefix("1×80×60")
     if small:
         log("small unit card", small["text"][:24], small["cx"], small["cy"])
         # الكارت نفسه مش زرار — دوس على «قائمة الأجزاء» اللي جنبه
