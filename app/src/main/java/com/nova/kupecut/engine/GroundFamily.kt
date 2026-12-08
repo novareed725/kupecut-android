@@ -160,7 +160,8 @@ object GroundFamily {
         out += c.p("مراية أمامية", c.mw, w - c.t2, 1, c.frontMirrorCode)
         out += c.p("مراية خلفية", c.mw, w - c.t2, 1, c.backMirrorCode, c.thin)
         out += c.p("جانب", d, h, 2, c.sidesCode)
-        out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
+        // §٢٢.٣: ظهر التاندوم ثابت (W−٢)×(H−٢) مهما كان back_deduction.
+        out += c.p("ظهر", w - 2.0, h - 2.0, 1, "", c.thin)
         if (dc > 0) {
             // §٢٢.٣.١: الموقع بيرجّع صف لكل درج لظهر التاندوم وللضلفة (اسم مكرر وعدد ١)
             out += c.p("قاع درج تاندوم", u.tandemLength - 1, w - TANDEM_LEN_CLEARANCE, dc, "O")
@@ -168,7 +169,7 @@ object GroundFamily {
                 out += c.p("ظهر درج تاندوم", TANDEM_BACK_H, w - TANDEM_LEN_CLEARANCE, 1, "O")
             }
             repeat(dc) {
-                out += c.p("ضلفة", w - c.dwd, h / dc - TANDEM_DOOR_DROP, 1, c.doorCode)
+                out += c.p("ضلفة", w - c.dwd, h / dc - c.dLow - 4.0, 1, c.doorCode)
             }
             repeat(dc) { i ->
                 out += c.p("وش درج ${i + 1}", w - TANDEM_FACE_W, TANDEM_FACE_H, 1, c.doorCode)
