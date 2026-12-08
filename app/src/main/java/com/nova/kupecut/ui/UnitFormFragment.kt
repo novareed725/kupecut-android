@@ -173,7 +173,7 @@ class UnitFormFragment : BaseFragment() {
                     .setMessage(names)
                     .setPositiveButton("تمام", null)
                     .show()
-            }
+            })
         }
     }
 }
