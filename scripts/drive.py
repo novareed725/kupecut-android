@@ -381,6 +381,39 @@ def main():
     else:
         log("MISS big project")
 
+    # قايمة نوع الوحدة المنسدلة: عناوين أقسام واضحة وكل نوع تحت قسمه
+    scroll_top()
+    tap_text("المشاريع")
+    time.sleep(2.5)
+    pick_proj = search(["مطبختجريبي"], down=4) or search(["مشروعكبيرللاختبار"], down=4)
+    if pick_proj:
+        tap(pick_proj["cx"], pick_proj["cy"])
+        time.sleep(3)
+        ensure_app("picker-project")
+        if tap_text("إنشاءوحدةجديدة", tries=2):
+            time.sleep(2)
+            ensure_app("picker-form")
+            save_nodes("30-unit-form", nodes(dump()))
+            screencap("30-unit-form")
+            if tap_text("خزانةسفلية", tries=2):
+                time.sleep(1.4)
+                save_nodes("31-type-menu", nodes(dump()))
+                screencap("31-type-menu")
+                if tap_text("حوضثابت", tries=2):
+                    time.sleep(1.6)
+                    save_nodes("32-type-picked", nodes(dump()))
+                    screencap("32-type-picked")
+                else:
+                    log("MISS sink_fixed row in the type menu")
+            else:
+                log("MISS the type dropdown")
+            adb("shell", "input", "keyevent", "4")
+            time.sleep(1.2)
+        adb("shell", "input", "keyevent", "4")
+        time.sleep(1.2)
+    else:
+        log("MISS project for the type picker")
+
     scroll_top()
     tap_text("إعداداتالتقطيع")
     time.sleep(2)

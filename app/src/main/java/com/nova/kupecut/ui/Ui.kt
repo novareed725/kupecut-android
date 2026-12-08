@@ -3,6 +3,7 @@ package com.nova.kupecut.ui
 import android.content.Context
 import android.graphics.Color
 import android.graphics.Typeface
+import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.GradientDrawable
 import android.text.InputType
 import android.view.Gravity
@@ -11,7 +12,9 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.widget.doAfterTextChanged
@@ -481,6 +484,127 @@ object Ui {
         }
         wrap.addView(group)
         return wrap
+    }
+
+    /**
+     * زر قايمة منسدلة: بيعرض الاختيار الحالي وبعده سهم لتحت، وبيفتح القايمة عند اللمس.
+     * نفس حواف وخلفية خانات الإدخال عشان يبان إنه حقل بيتفتح، مش زرار تنفيذ.
+     */
+    fun dropdown(ctx: Context, value: String, onClick: () -> Unit): LinearLayout {
+        val row = LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            background = outline(
+                ctx,
+                ContextCompat.getColor(ctx, R.color.surface_alt),
+                12,
+                1,
+                ContextCompat.getColor(ctx, R.color.line)
+            )
+            setPadding(ctx.dp(14), ctx.dp(14), ctx.dp(14), ctx.dp(14))
+            isClickable = true
+            isFocusable = true
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+            contentDescription = "اختر نوع الوحدة"
+        }
+        row.addView(TextView(ctx).apply {
+            text = value
+            textSize = 17f
+            setTextColor(ContextCompat.getColor(ctx, R.color.ink))
+            typeface = semi(ctx)
+            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+        })
+        row.addView(TextView(ctx).apply {
+            text = "▾"
+            textSize = 16f
+            setTextColor(ContextCompat.getColor(ctx, R.color.brand_light))
+            setPadding(ctx.dp(8), 0, 0, 0)
+        })
+        row.setOnClickListener { onClick() }
+        return row
+    }
+
+    /**
+     * قايمة أنواع الوحدة المنسدلة: عنوان واضح لكل قسم، وكل نوع تحت قسمه،
+     * والاختيار الحالي معلّم بلون وخط أوضح وبعلامة صح.
+     */
+    fun typePicker(ctx: Context, current: String, onPick: (String) -> Unit): AlertDialog {
+        lateinit var dlg: AlertDialog
+        val list = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
+
+        UnitTypes.pickerSections.forEach { (title, keys) ->
+            list.addView(TextView(ctx).apply {
+                text = title
+                textSize = 12f
+                setTextColor(ContextCompat.getColor(ctx, R.color.brand_light))
+                typeface = semi(ctx)
+                letterSpacing = 0.06f
+                setPadding(ctx.dp(4), ctx.dp(14), ctx.dp(4), ctx.dp(6))
+            })
+            keys.forEach { key ->
+                val picked = key == current
+                list.addView(LinearLayout(ctx).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    gravity = Gravity.CENTER_VERTICAL
+                    setPadding(ctx.dp(12), ctx.dp(12), ctx.dp(12), ctx.dp(12))
+                    if (picked) background =
+                        rounded(ctx, ContextCompat.getColor(ctx, R.color.brand_soft), 12)
+                    isClickable = true
+                    isFocusable = true
+                    addView(TextView(ctx).apply {
+                        text = UnitTypes.labelOf(key)
+                        textSize = 16f
+                        setTextColor(
+                            ContextCompat.getColor(
+                                ctx,
+                                if (picked) R.color.brand_light else R.color.ink
+                            )
+                        )
+                        typeface = if (picked) semi(ctx) else regular(ctx)
+                        layoutParams = LinearLayout.LayoutParams(
+                            0,
+                            ViewGroup.LayoutParams.WRAP_CONTENT,
+                            1f
+                        )
+                    })
+                    if (picked) addView(TextView(ctx).apply {
+                        text = "✓"
+                        textSize = 16f
+                        setTextColor(ContextCompat.getColor(ctx, R.color.brand_light))
+                        typeface = semi(ctx)
+                    })
+                    setOnClickListener {
+                        dlg.dismiss()
+                        onPick(key)
+                    }
+                })
+            }
+        }
+
+        val box = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            background = rounded(ctx, ContextCompat.getColor(ctx, R.color.surface), 20)
+            setPadding(ctx.dp(18), ctx.dp(16), ctx.dp(18), ctx.dp(12))
+            addView(TextView(ctx).apply {
+                text = "اختر نوع الوحدة"
+                textSize = 18f
+                setTextColor(ContextCompat.getColor(ctx, R.color.ink))
+                typeface = bold(ctx)
+                setPadding(0, 0, 0, ctx.dp(2))
+            })
+            addView(ScrollView(ctx).apply { addView(list) })
+        }
+
+        dlg = AlertDialog.Builder(ctx).setView(box).create()
+        dlg.setOnShowListener {
+            dlg.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            val w = (ctx.resources.displayMetrics.widthPixels * 0.88f).toInt()
+            dlg.window?.setLayout(w, ViewGroup.LayoutParams.WRAP_CONTENT)
+        }
+        return dlg
     }
 
     fun button(ctx: Context, text: String, primary: Boolean = true, onClick: () -> Unit): MaterialButton =

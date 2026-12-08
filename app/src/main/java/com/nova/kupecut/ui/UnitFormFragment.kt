@@ -2,8 +2,6 @@ package com.nova.kupecut.ui
 
 import android.content.Context
 import android.os.Bundle
-import com.google.android.material.chip.Chip
-import com.google.android.material.chip.ChipGroup
 import com.nova.kupecut.data.AppSettings
 import com.nova.kupecut.data.Data
 import com.nova.kupecut.engine.UnitTypes
@@ -92,23 +90,15 @@ class UnitFormFragment : BaseFragment() {
 
     private fun typeCard(ctx: Context): android.view.View = Ui.card(ctx) {
         addView(Ui.section(ctx, "نوع الوحدة"))
-        val supported = ChipGroup(ctx).apply { isSingleSelection = true }
-        UnitTypes.all.filter { UnitTypes.isSupported(it.key) }.forEach { t ->
-            val chip = Chip(ctx).apply {
-                text = t.label
-                isCheckable = true
-                isChecked = t.key == draft.type
-                textSize = 15f
-            }
-            chip.setOnClickListener {
-                draft.type = t.key
+        addView(Ui.dropdown(ctx, UnitTypes.labelOf(draft.type)) {
+            Ui.typePicker(ctx, draft.type) { key ->
+                draft.type = key
                 rerender()
-            }
-            supported.addView(chip)
-        }
-        addView(supported)
+            }.show()
+        })
 
         val soonCount = UnitTypes.all.count { !UnitTypes.isSupported(it.key) }
+        addView(Ui.space(ctx, 12))
         addView(Ui.sub(ctx, "باقي $soonCount نوع هيتفتحوا في تحديث جاي."))
         addView(Ui.button(ctx, "شوف باقي الأنواع", primary = false) {
             val names = UnitTypes.all.filter { !UnitTypes.isSupported(it.key) }.joinToString(" · ") { it.label }
