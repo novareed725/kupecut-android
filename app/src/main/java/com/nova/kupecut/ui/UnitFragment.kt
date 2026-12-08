@@ -92,7 +92,7 @@ class UnitFragment : BaseFragment() {
             })
         } else {
             parts.forEachIndexed { i, part ->
-                content.addView(partCard(ctx, u, i, part, warnings[i], waste, settings.counterThickness))
+                content.addView(partCard(ctx, u, i, part, warnings[i], waste))
             }
             val cutCount = parts.indices.count { u.cutMarks[it] == true }
             content.addView(TextView(ctx).apply {
