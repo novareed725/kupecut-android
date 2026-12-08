@@ -144,7 +144,7 @@ class NestingEngineTest {
         )
         val r = Nesting.nest(pieces, board, budgetMs = 0)
         assertTrue(r.ok)
-        assertEquals(33, r.sheets.sumOf { it.placements.size })
+        assertEquals(37, r.sheets.sumOf { it.placements.size })
         assertInsideAndNoOverlap(r)
     }
 

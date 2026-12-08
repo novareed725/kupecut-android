@@ -64,6 +64,8 @@ object ProjectStore {
                             chassisBoardType = u.optString("chassisBoardType", "basic"),
                             doorBoardType = u.optString("doorBoardType", "basic"),
                             backBoardType = u.optString("backBoardType", "basic"),
+                            // ترقية: الوحدات القديمة اللي قبل ميزة السمك بتتختم ١٨ مم
+                            boardThicknessMm = if (u.has("boardThicknessMm")) u.optDouble("boardThicknessMm", 18.0) else 18.0,
                             hasSink = u.optBoolean("hasSink", false),
                             cutMarks = readMarks(u.optJSONObject("cutMarks"))
                         )
@@ -149,6 +151,7 @@ object ProjectStore {
                 uo.put("chassisBoardType", u.chassisBoardType)
                 uo.put("doorBoardType", u.doorBoardType)
                 uo.put("backBoardType", u.backBoardType)
+                u.boardThicknessMm?.let { uo.put("boardThicknessMm", it) }
                 uo.put("hasSink", u.hasSink)
                 val marks = JSONObject()
                 u.cutMarks.forEach { (k, v) -> if (v) marks.put(k.toString(), true) }

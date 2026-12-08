@@ -99,6 +99,8 @@ class SiteComparisonTest {
             apply(u, s, c.optJSONObject("settings_override"), unmapped)
             apply(u, s, c.optJSONObject("config"), unmapped)
             allUnmapped += unmapped
+            // الوحدة في كل حالة اتبنت بإعدادات الحالة نفسها، فالسمك المحفوظ = سمك الإعداد
+            u.boardThicknessMm = s.counterThickness * 10.0
             val ours = PartsEngine(s).parts(u)
             val rows = c.getJSONArray("rows")
             dump.put(JSONObject().put("id", id).put("rows", JSONArray().also { a -> ours.forEach { p ->
