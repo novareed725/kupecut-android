@@ -60,7 +60,7 @@ class MainActivity : AppCompatActivity() {
         p.units.add(UnitSpec(type = UnitTypes.GROUND, width = 100.0, height = 80.0, depth = 60.0, shelfCount = 2, doorCount = 2))
         p.units.add(UnitSpec(type = UnitTypes.WALL_FIXED, width = 70.0, height = 70.0, depth = 35.0, shelfCount = 1, doorCount = 2, fixedPart = 30.0))
         p.units.add(UnitSpec(type = UnitTypes.DRAWERS, width = 100.0, height = 80.0, depth = 60.0, drawerCount = 3, drawerHeight = 20.0))
-        p.units.add(UnitSpec(type = UnitTypes.GROUND, width = 10.0, height = 80.0, depth = 60.0, shelfCount = 30, doorCount = 2))
+        p.units.add(UnitSpec(type = UnitTypes.GROUND, width = 10.0, height = 80.0, depth = 60.0, shelfCount = 45, doorCount = 2))
         Data.save(this)
         Prefs.setLastProjectId(this, p.id)
     }

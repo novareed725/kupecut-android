@@ -268,7 +268,12 @@ def main():
     small = find_prefix("10×80×60")
     if small:
         log("small unit card", small["text"][:24], small["cx"], small["cy"])
-        tap(small["cx"], small["cy"])
+        # الكارت نفسه مش زرار — دوس على «قائمة الأجزاء» اللي جنبه
+        btns = [n for n in nodes(dump()) if norm(n["text"]) == "قائمةالأجزاء"]
+        best = min(btns, key=lambda n: abs(n["cy"] - small["cy"])) if btns else None
+        if best:
+            log("small unit button at", best["cx"], best["cy"], "card cy", small["cy"])
+            tap(best["cx"], best["cy"])
         time.sleep(2)
         screencap("11-small-unit")
         tap_text("قائمةالأجزاء")
