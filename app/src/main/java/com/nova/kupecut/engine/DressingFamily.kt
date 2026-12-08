@@ -106,7 +106,7 @@ object DressingFamily {
         val dc = u.drawerCount.coerceAtLeast(1)
         val out = mutableListOf<Part>()
         out += c.p("سقف", d, w, 1, c.baseCode)
-        out += c.p("عرض الدرج", dh, w - INSIDE_DRAWER_LEN, 2 * dc, c.drawerWidthCode)
+        out += c.p("عرض الدرج", dh, w - INSIDE_DRAWER_LEN - 2 * c.dCt, 2 * dc, c.drawerWidthCode)
         out += c.p("عمق الدرج", dh, d - INSIDE_DRAWER_DEPTH, 2 * dc, c.drawerDepthCode)
         out += c.p("قاع درج", d - INSIDE_BOTTOM_W, w - INSIDE_BOTTOM_LEN, dc, "", c.thin)
         out += c.p("وش الدرج", w - INSIDE_FACE_W, (h - INSIDE_STACK_DROP) / dc - INSIDE_FACE_GAP, dc, c.doorCode)
@@ -234,7 +234,7 @@ object DressingFamily {
         out += c.p("جانب أيسر", d, h, 1, c.sidesCode)
         if (r > 0) out += c.p("رف", d - c.sdd, w - c.t2, r, c.shelfCode)
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
-        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - DOOR_GAP, n, c.doorCode)
+        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - c.gdd, n, c.doorCode)
         return out
     }
 

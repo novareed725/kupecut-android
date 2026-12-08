@@ -11,6 +11,11 @@ import com.nova.kupecut.model.Part
 class ExtendedCtx(val s: AppSettings) {
 
     val ct: Double get() = s.counterThickness
+    /** فروق الإعدادات عن القيم الافتراضية اللي الأرقام الثابتة في الوثيقة متحسوبة عليها (تحقق المقارنة مع الموقع). */
+    val dCt: Double get() = ct - 1.8
+    val dGdd: Double get() = s.groundDoorHeightDeduction - 0.5
+    val dLow: Double get() = lowerHandle - 3.5
+    val dUp: Double get() = upperHandle - 3.5
     val t2: Double get() = 2 * s.counterThickness
     val mw: Double get() = s.mirrorWidth
     val bd: Double get() = s.backDeduction
@@ -22,7 +27,9 @@ class ExtendedCtx(val s: AppSettings) {
     val drop: Double get() = s.chassisHandleDrop
     val thin: Double get() = s.routerThickness
     /** §١٨: القاطع الأفقي بعمق D − ٢٫٤ (نفس رف الأجهزة). */
-    val INTERMEDIATE_DEPTH: Double get() = 2.4
+    val INTERMEDIATE_DEPTH: Double get() = rr
+    /** router_distance + router_thickness: بيقصّوا من كل رف وقاطع (دفعة ٣). */
+    val rr: Double get() = s.routerDistance + s.routerThickness
     val overlap: Double get() = s.edgeOverlap
     val baseFull: Boolean get() = s.assemblyMethod == AppSettings.ASSEMBLY_BASE_FULL
 

@@ -57,7 +57,7 @@ object SpecialFamily {
         out += c.p("جنب ١", d, h - c.t2, 1, "II")
         out += c.p("جنب ٢", w - c.ct, h - c.t2, 1, "II")
         if (u.shelfCount > 0) out += c.p("رف", d - c.sdd, w - c.ct, u.shelfCount, "")
-        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - c.upperHandle - c.udd, n, "")
+        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - c.upperHandle, n, "")
         return out
     }
 
@@ -74,7 +74,7 @@ object SpecialFamily {
         out += c.p("جنب ٢", d - c.bd, h - c.t2, 1, c.sideLeftCode)
         out += c.p("برنيطة", d, w - c.overlap, 1, "OM")
         if (u.shelfCount > 0) out += c.p("رف", d - SHOE_SHELF_DEPTH, w - c.t2, u.shelfCount, "I")
-        out += c.p("جالسة", c.mw, w - c.t2, 1, "I")
+        out += c.p("جالسة", 14.0 - c.mw, w - c.t2, 1, "I")
         out += c.p("ظهر", w - c.bd, h - SHOE_BACK_DROP, 1, "", c.thin)
         if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - SHOE_DOOR_DROP, n, "")
         return out
@@ -93,7 +93,7 @@ object SpecialFamily {
         out += c.p("جنب ١", d - c.bd, h - c.t2, 1, c.sideRightCode)
         out += c.p("جنب ٢", d - c.bd, h - c.t2, 1, c.sideLeftCode)
         if (u.shelfCount > 0) out += c.p("رف", d - SHOE_SHELF_DEPTH, w - c.t2, u.shelfCount, "I")
-        out += c.p("جالسة", c.mw, w - c.t2, 1, "I")
+        out += c.p("جالسة", 14.0 - c.mw, w - c.t2, 1, "I")
         out += c.p("ظهر", w - c.bd, h - SHOE_BACK_DROP, 1, "", c.thin)
         out += c.p("عرض درج", dh - SHOE_DRAWER_DROP, w - SHOE_DRAWER_LEN, 2, c.drawerWidthCode)
         out += c.p("عمق درج", dh - SHOE_DRAWER_DROP, d - SHOE_DRAWER_DEPTH, 2, c.drawerDepthCode)

@@ -45,7 +45,7 @@ class SiteComparisonTest {
     }
 
     /** حقول عامة الموقع بيقراها من أعلى الـbody بس؛ لو جت جوه options بيتجاهلها من غير خطأ (الوثيقة §١٥). */
-    private val topLevelOnly = setOf("width_cm", "height_cm", "depth_cm", "width_2_cm", "depth_2_cm", "shelf_count",
+    private val topLevelOnly = setOf("width_cm", "height_cm", "depth_cm", "shelf_count",
         "door_count", "door_type", "drawer_count", "drawer_height_cm", "hidden_drawer_count", "hidden_drawer_height_cm",
         "fixed_part_cm", "flip_door_height", "bottom_door_height", "oven_height", "microwave_height", "vent_height", "is_glass_doors")
     val ignoredInOptions = sortedSetOf<String>()
@@ -70,11 +70,20 @@ class SiteComparisonTest {
 
     @Test
     fun compareWithSite() {
-        val path = System.getenv("KC_CASES")
-            ?: listOf("compare/site_cases.json", "../compare/site_cases.json").firstOrNull { File(it).exists() }
-        assumeTrue("no site_cases.json yet", path != null && File(path).exists())
+        val dir = listOf("compare", "../compare").map { File(it) }.firstOrNull { it.isDirectory }
+        val files = dir?.listFiles { f -> f.name.endsWith("_cases.json") }?.sortedBy { it.name } ?: emptyList()
+        assumeTrue("no *_cases.json yet", files.isNotEmpty())
+        val failed = mutableListOf<String>()
+        for (f in files) {
+            try { runFile(f.path, f.name.removeSuffix("_cases.json")) } catch (e: AssertionError) { failed += e.message ?: f.name }
+        }
+        File("compare").mkdirs()
+        if (failed.isNotEmpty()) throw AssertionError(failed.joinToString("; "))
+    }
+
+    private fun runFile(path: String, stem: String) {
         val names = JSONObject(javaClass.getResourceAsStream("/part_names.json")!!.bufferedReader().readText())
-        val cases = JSONArray(File(path!!).readText())
+        val cases = JSONArray(File(path).readText())
         val out = StringBuilder()
         var ok = 0
         val dump = JSONArray()
@@ -87,6 +96,7 @@ class SiteComparisonTest {
             val s = AppSettings()
             val unmapped = linkedSetOf<String>()
             apply(u, s, c.optJSONObject("settings"), unmapped)
+            apply(u, s, c.optJSONObject("settings_override"), unmapped)
             apply(u, s, c.optJSONObject("config"), unmapped)
             allUnmapped += unmapped
             val ours = PartsEngine(s).parts(u)
@@ -121,8 +131,8 @@ class SiteComparisonTest {
         if (allUnmapped.isNotEmpty()) out.append("مفاتيح ملهاش حقل عندنا (كل حالة فيها = فشل): $allUnmapped\n")
         if (ignoredInOptions.isNotEmpty()) out.append("حقول جت جوه options والموقع بيتجاهلها (زي الموقع): $ignoredInOptions\n")
         File("compare").mkdirs()
-        File("compare/ours.json").writeText(dump.toString())
-        File("compare/report.txt").writeText(out.toString())
+        File("compare/ours_$stem.json").writeText(dump.toString())
+        File("compare/report_$stem.txt").writeText(out.toString())
         println(out)
         if (bad.isNotEmpty()) throw AssertionError("site comparison: ${bad.size} of ${cases.length()} differ")
     }

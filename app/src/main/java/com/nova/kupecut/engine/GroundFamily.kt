@@ -89,7 +89,7 @@ object GroundFamily {
             // §٨.٥: م سفلية = dh × (W − ٨٫٤) من غير ct، والقاع (W − ٤٫٤) × (D − ٨ − ظـ)
             out += c.p("عرض الدرج", dh, w - BOX_LENGTH_CLEARANCE, 2 * n, c.drawerWidthCode)
             out += c.p("عمق الدرج", dh, d - DRAWER_DEPTH_CLEARANCE, 2 * n, c.drawerDepthCode)
-            out += c.p("قاع درج", w - 4.4, d - DRAWER_DEPTH_CLEARANCE - c.bd, n, "", c.thin)
+            out += c.p("قاع درج", w - 6.4, d - DRAWER_DEPTH_CLEARANCE - c.bd, n, "", c.thin)
             out += c.p("وش الدرج", w - c.dwd, h / n - c.lowerHandle - 0.5, n, c.doorCode)
         }
         return out
@@ -106,8 +106,8 @@ object GroundFamily {
         val d = u.depth
         val dh = u.drawerHeight
         val n = u.doorCount
-        val len = if (side) w - SIDE_LENGTH_CLEARANCE else w - BOX_LENGTH_CLEARANCE
-        val bottomW = if (side) w - BOTTOM_SIDE else w - BOTTOM_BOX
+        val len = if (side) w - SIDE_LENGTH_CLEARANCE - 4 * c.dCt else w - BOX_LENGTH_CLEARANCE
+        val bottomW = if (side) w - BOTTOM_SIDE - 2 * c.dCt else w - BOTTOM_BOX
         val out = mutableListOf<Part>()
         out += c.p("قاعدة", d, w - c.t2, 1, c.baseCode)
         out += c.p("مراية أمامية", c.mw, w - c.t2, 2, c.frontMirrorCode)
@@ -115,14 +115,14 @@ object GroundFamily {
         out += c.p("جانب أيمن", d, h, 1, c.sidesCode)
         out += c.p("جانب أيسر", d, h, 1, c.sidesCode)
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
-        out += c.p("رف", d - c.sdd, w - c.t2, 2, c.shelfCode)
+        if (u.shelfCount > 0) out += c.p("رف", d - c.sdd, w - c.t2, u.shelfCount, c.shelfCode)
         // عدد الأدراج مالوش أثر في الأرضي: العارضتين ٢ دايمًا مهما كان dc (تأكيد ٧:٤٨)
         out += c.p("عرض الدرج", dh - DRAWER_SIDE_DROP, len, 2, c.drawerWidthCode)
         out += c.p("عمق الدرج", dh - DRAWER_SIDE_DROP, d - DRAWER_DEPTH_CLEARANCE, 2, c.drawerDepthCode)
         // §١٦.٨: عدد قاع الدرج ١ دايمًا في النوعين دول مهما زاد عدد الأدراج — سلوك الموقع زي ما هو
         out += c.p("قاع درج", bottomW, d - BOTTOM_DEPTH, 1, "", c.thin)
-        out += c.p("وش الدرج", w - c.dwd, dh - DRAWER_FACE_DROP, 1, c.doorCode)
-        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - dh - GROUND_DOOR_DROP, n, c.doorCode)
+        out += c.p("وش الدرج", w - c.dwd, dh - DRAWER_FACE_DROP - c.dLow, 1, c.doorCode)
+        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - dh - GROUND_DOOR_DROP - c.dLow - c.dGdd, n, c.doorCode)
         return out
     }
 
@@ -134,18 +134,18 @@ object GroundFamily {
         val w = u.width
         val h = u.height
         val d = u.depth
-        val len = if (side) w - SIDE_LENGTH_CLEARANCE else w - BOX_LENGTH_CLEARANCE
-        val bottomW = if (side) w - BOTTOM_SIDE else w - BOTTOM_BOX
+        val len = if (side) w - SIDE_LENGTH_CLEARANCE - 4 * c.dCt else w - BOX_LENGTH_CLEARANCE
+        val bottomW = if (side) w - BOTTOM_SIDE - 2 * c.dCt else w - BOTTOM_BOX
         val out = mutableListOf<Part>()
         out += c.p("قاعدة", d, w - c.t2, 1, "II")
         out += c.p("جانب أيسر", d, h, 1, "O")
         out += c.p("جانب أيمن", d, h, 1, "O")
         out += c.p("مراية أمامية", c.mw, w - c.t2, 1, "O")
         out += c.p("مراية خلفية", c.mw, w - c.t2, 1, "", c.thin)
-        out += c.p("عارضة عرض الدرج", 8.0, len, 2, "IM")
-        out += c.p("عارضة عمق الدرج", 8.0, OVEN_STRIP_DEPTH, 2, "IM")
+        out += c.p("عارضة عرض الدرج", c.mw, len, 2, "IM")
+        out += c.p("عارضة عمق الدرج", c.mw, OVEN_STRIP_DEPTH, 2, "IM")
         out += c.p("قاع درج", bottomW, OVEN_BOTTOM_DEPTH, 1, "", c.thin)
-        out += c.p("وش الدرج", w - c.dwd, h - u.ovenHeight - OVEN_FACE_DROP, 1, "")
+        out += c.p("وش الدرج", w - c.dwd, h - u.ovenHeight - OVEN_FACE_DROP - c.dLow, 1, "")
         return out
     }
 
@@ -218,8 +218,8 @@ object GroundFamily {
         out += c.p("قاطوع", d - PARTITION_DEPTH, h - c.t2, 1, c.partitionCode)
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         out += c.p("ضلفة", w / 3 - c.dwd, h - c.lowerHandle, 3, c.doorCode)
-        if (u.smallShelfCount > 0) out += c.p("رف صغير", d - c.sdd, w / 3 - DIVIDER_SHELF_W, u.smallShelfCount, "I")
-        if (u.largeShelfCount > 0) out += c.p("رف كبير", d - c.sdd, 2 * w / 3 - DIVIDER_SHELF_W, u.largeShelfCount, "I")
+        if (u.smallShelfCount > 0) out += c.p("رف صغير", d - c.sdd, w / 3 - 1.5 * c.ct, u.smallShelfCount, "I")
+        if (u.largeShelfCount > 0) out += c.p("رف كبير", d - c.sdd, 2 * w / 3 - 1.5 * c.ct, u.largeShelfCount, "I")
         return out
     }
 
@@ -234,8 +234,8 @@ object GroundFamily {
         out += c.p("مرايا خلفية (عارضة)", c.mw, w - c.t2, 1, c.backMirrorCode, c.thin)
         out += c.p("جانب أيمن", d, h, 1, c.sidesCode)
         out += c.p("جانب أيسر", d, h, 1, c.sidesCode)
-        out += c.p("عارضة عرض الدرج", 8.0, w - SIDE_LENGTH_CLEARANCE, 6, c.drawerWidthCode)
-        out += c.p("عارضة عمق الدرج", 8.0, d - DRAWER_DEPTH_CLEARANCE, 6, c.drawerDepthCode)
+        out += c.p("عارضة عرض الدرج", c.mw, w - SIDE_LENGTH_CLEARANCE - 4 * c.dCt, 6, c.drawerWidthCode)
+        out += c.p("عارضة عمق الدرج", c.mw, d - DRAWER_DEPTH_CLEARANCE, 6, c.drawerDepthCode)
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         out += c.p("وش درج", w - c.dwd, h / 3 - c.lowerHandle - 0.8, 3, c.doorCode)
         return out
@@ -251,8 +251,8 @@ object GroundFamily {
         val h = u.height
         val d = u.depth
         val out = mutableListOf<Part>()
-        val len = if (side) w - SIDE_LENGTH_CLEARANCE else w - BOX_LENGTH_CLEARANCE
-        val bottomW = if (side) w - BOTTOM_SIDE else w - BOTTOM_BOX
+        val len = if (side) w - SIDE_LENGTH_CLEARANCE - 4 * c.dCt else w - BOX_LENGTH_CLEARANCE
+        val bottomW = if (side) w - BOTTOM_SIDE - 2 * c.dCt else w - BOTTOM_BOX
         val largeSideH = if (twoLarge) h - LARGE_SIDE_H_DOUBLE else h - LARGE_SIDE_H_SINGLE
         val largeFrontH = if (twoLarge) h / 2 - LARGE_FRONT_DOUBLE else h - LARGE_FRONT_SINGLE
 
@@ -273,8 +273,8 @@ object GroundFamily {
             if (twoLarge) 4 else 2, c.drawerDepthCode)
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         out += c.p("قاع درج", bottomW, d - BOTTOM_DEPTH, 3, "", c.thin)
-        out += c.p("وش درج صغير", w - c.dwd, SMALL_DRAWER_FRONT_H, if (twoLarge) 1 else 2, c.doorCode)
-        out += c.p("وش درج كبير", w - c.dwd, largeFrontH, if (twoLarge) 2 else 1, c.doorCode)
+        out += c.p("وش درج صغير", w - c.dwd, SMALL_DRAWER_FRONT_H - c.dLow, if (twoLarge) 1 else 2, c.doorCode)
+        out += c.p("وش درج كبير", w - c.dwd, largeFrontH - c.dLow, if (twoLarge) 2 else 1, c.doorCode)
         return out
     }
 }

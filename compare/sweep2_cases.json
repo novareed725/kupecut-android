@@ -1,0 +1,9302 @@
+[
+ {
+  "id": "dressing_wardrobe_shelves_drawers_counter_thickness_1.2",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "counter_thickness": 1.2
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 137.6,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 137.6,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 137.6,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 137.6,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 122.2,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 122.6,
+    "height_cm": 49.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 130.2,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_counter_thickness_2.5",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "counter_thickness": 2.5
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 135.0,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 135.0,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 135.0,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 135.0,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 114.4,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 117.4,
+    "height_cm": 49.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 128.9,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_counter_thickness_1.2",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "counter_thickness": 1.2
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.8,
+    "height_cm": 78.8,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 98.8,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 96.4,
+    "height_cm": 76.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 78.8,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 77.6,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 96.4,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 33.8,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 76.6,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_counter_thickness_2.5",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "counter_thickness": 2.5
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 97.5,
+    "height_cm": 77.5,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 97.5,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 95.1,
+    "height_cm": 75.1,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 77.5,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 75.0,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 95.1,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 32.5,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 76.6,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_counter_thickness_1.2",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "counter_thickness": 1.2
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 107.6,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 107.6,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 107.6,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 107.6,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 86.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_counter_thickness_2.5",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "counter_thickness": 2.5
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 105.0,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 105.0,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 105.0,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 105.0,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 86.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_handle_profile_height_0",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "handle_profile_height": 0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 120.2,
+    "height_cm": 49.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_handle_profile_height_6",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "handle_profile_height": 6
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 120.2,
+    "height_cm": 49.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_handle_profile_height_0",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "handle_profile_height": 0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 95.8,
+    "height_cm": 75.8,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 95.8,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 76.6,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 79.5,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 79.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_handle_profile_height_6",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "handle_profile_height": 6
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 95.8,
+    "height_cm": 75.8,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 95.8,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 76.6,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 73.5,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 73.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_handle_profile_height_0",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "handle_profile_height": 0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 89.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": 0.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_handle_profile_height_6",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "handle_profile_height": 6
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 83.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": -6.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_mirror_width_5",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "mirror_width": 5
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 120.2,
+    "height_cm": 49.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_mirror_width_12",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "mirror_width": 12
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 120.2,
+    "height_cm": 49.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_mirror_width_5",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "mirror_width": 5
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 5.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 95.8,
+    "height_cm": 75.8,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 5.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 5.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 5.0,
+    "height_cm": 95.8,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 5.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 76.6,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_mirror_width_12",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "mirror_width": 12
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 12.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 95.8,
+    "height_cm": 75.8,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 12.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 12.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 12.0,
+    "height_cm": 95.8,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 12.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 76.6,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_mirror_width_5",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "mirror_width": 5
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 86.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_mirror_width_12",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "mirror_width": 12
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 86.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_back_deduction_0",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "back_deduction": 0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 122.2,
+    "height_cm": 51.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 140.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_back_deduction_3",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "back_deduction": 3
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 119.2,
+    "height_cm": 48.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 137.0,
+    "height_cm": 217.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_back_deduction_0",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "back_deduction": 0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 95.8,
+    "height_cm": 75.8,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 95.8,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 100.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 77.6,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_back_deduction_3",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "back_deduction": 3
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 95.8,
+    "height_cm": 75.8,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 95.8,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 97.0,
+    "height_cm": 77.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 76.1,
+    "height_cm": 77.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_back_deduction_0",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "back_deduction": 0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 110.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 86.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_back_deduction_3",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "back_deduction": 3
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 107.0,
+    "height_cm": 87.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 86.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_door_width_deduction_no_edge_0",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "door_width_deduction_no_edge": 0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 120.2,
+    "height_cm": 49.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 70.0,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_door_width_deduction_no_edge_1.5",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "door_width_deduction_no_edge": 1.5
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 120.2,
+    "height_cm": 49.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 68.5,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_door_width_deduction_no_edge_0",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "door_width_deduction_no_edge": 0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 95.8,
+    "height_cm": 75.8,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 95.8,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 76.6,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_door_width_deduction_no_edge_1.5",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "door_width_deduction_no_edge": 1.5
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 95.8,
+    "height_cm": 75.8,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 95.8,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 76.6,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_door_width_deduction_no_edge_0",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "door_width_deduction_no_edge": 0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 55.0,
+    "height_cm": 86.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 110.0,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_door_width_deduction_no_edge_1.5",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "door_width_deduction_no_edge": 1.5
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 53.5,
+    "height_cm": 86.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 108.5,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_shelf_depth_deduction_0",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "shelf_depth_deduction": 0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 58.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 56.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 120.2,
+    "height_cm": 54.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_shelf_depth_deduction_10",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "shelf_depth_deduction": 10
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 50.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 50.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 48.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 46.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 120.2,
+    "height_cm": 44.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_shelf_depth_deduction_0",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "shelf_depth_deduction": 0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 95.8,
+    "height_cm": 75.8,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 95.8,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 76.6,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_shelf_depth_deduction_10",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "shelf_depth_deduction": 10
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 95.8,
+    "height_cm": 75.8,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 95.8,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 76.6,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_shelf_depth_deduction_0",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "shelf_depth_deduction": 0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 86.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_shelf_depth_deduction_10",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "shelf_depth_deduction": 10
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 86.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_ground_door_height_deduction_no_edge_0",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "ground_door_height_deduction_no_edge": 0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 120.2,
+    "height_cm": 49.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 220.0,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_ground_door_height_deduction_no_edge_2",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "ground_door_height_deduction_no_edge": 2
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 120.2,
+    "height_cm": 49.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 218.0,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_ground_door_height_deduction_no_edge_0",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "ground_door_height_deduction_no_edge": 0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 95.8,
+    "height_cm": 75.8,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 95.8,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 76.6,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 76.5,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 76.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_ground_door_height_deduction_no_edge_2",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "ground_door_height_deduction_no_edge": 2
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 95.8,
+    "height_cm": 75.8,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 95.8,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 76.6,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 74.5,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 74.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_ground_door_height_deduction_no_edge_0",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "ground_door_height_deduction_no_edge": 0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 86.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_ground_door_height_deduction_no_edge_2",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "ground_door_height_deduction_no_edge": 2
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 86.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_upper_door_height_deduction_no_edge_0",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "upper_door_height_deduction_no_edge": 0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 120.2,
+    "height_cm": 49.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_upper_door_height_deduction_no_edge_2",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "upper_door_height_deduction_no_edge": 2
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 120.2,
+    "height_cm": 49.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_upper_door_height_deduction_no_edge_0",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "upper_door_height_deduction_no_edge": 0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 95.8,
+    "height_cm": 75.8,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 95.8,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 76.6,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_upper_door_height_deduction_no_edge_2",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "upper_door_height_deduction_no_edge": 2
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 95.8,
+    "height_cm": 75.8,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 95.8,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 76.6,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_upper_door_height_deduction_no_edge_0",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "upper_door_height_deduction_no_edge": 0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 86.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_upper_door_height_deduction_no_edge_2",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "upper_door_height_deduction_no_edge": 2
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 84.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_router_distance_0.5",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "router_distance": 0.5
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 120.2,
+    "height_cm": 49.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_router_distance_4",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "router_distance": 4
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 120.2,
+    "height_cm": 49.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_router_distance_0.5",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "router_distance": 0.5
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 97.1,
+    "height_cm": 77.1,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 97.1,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 77.9,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_router_distance_4",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "router_distance": 4
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 93.6,
+    "height_cm": 73.6,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 93.6,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 74.4,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_router_distance_0.5",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "router_distance": 0.5
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 33.9,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 33.9,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 86.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_router_distance_4",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "router_distance": 4
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 30.4,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 30.4,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 86.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_router_thickness_0.2",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "router_thickness": 0.2
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 120.2,
+    "height_cm": 49.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_router_thickness_1.0",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "router_thickness": 1.0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 120.2,
+    "height_cm": 49.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_router_thickness_0.2",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "router_thickness": 0.2
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 96.2,
+    "height_cm": 76.2,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 96.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 77.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_router_thickness_1.0",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "router_thickness": 1.0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 95.4,
+    "height_cm": 75.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 95.4,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 76.2,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_router_thickness_0.2",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "router_thickness": 0.2
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 33.0,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 33.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 86.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_router_thickness_1.0",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "router_thickness": 1.0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.2,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.2,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 86.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_edge_banding_waste_per_size_0",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "edge_banding_waste_per_size": 0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 120.2,
+    "height_cm": 49.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_edge_banding_waste_per_size_10",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "edge_banding_waste_per_size": 10
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 120.2,
+    "height_cm": 49.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_edge_banding_waste_per_size_0",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "edge_banding_waste_per_size": 0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 95.8,
+    "height_cm": 75.8,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 95.8,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 76.6,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_edge_banding_waste_per_size_10",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "edge_banding_waste_per_size": 10
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 95.8,
+    "height_cm": 75.8,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 95.8,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 76.6,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_edge_banding_waste_per_size_0",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "edge_banding_waste_per_size": 0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 86.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_edge_banding_waste_per_size_10",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "edge_banding_waste_per_size": 10
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 86.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_edge_overlap_cm_0.5",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "edge_overlap_cm": 0.5
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 120.2,
+    "height_cm": 49.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_edge_overlap_cm_2",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "edge_overlap_cm": 2
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 120.2,
+    "height_cm": 49.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_edge_overlap_cm_0.5",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "edge_overlap_cm": 0.5
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 95.8,
+    "height_cm": 75.8,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 95.8,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 76.6,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_edge_overlap_cm_2",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "edge_overlap_cm": 2
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 95.8,
+    "height_cm": 75.8,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 95.8,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 76.6,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_edge_overlap_cm_0.5",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "edge_overlap_cm": 0.5
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 86.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_edge_overlap_cm_2",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "edge_overlap_cm": 2
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 86.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_back_clearance_cm_1",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "back_clearance_cm": 1
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 120.2,
+    "height_cm": 49.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_back_clearance_cm_3",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "back_clearance_cm": 3
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 120.2,
+    "height_cm": 49.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_back_clearance_cm_1",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "back_clearance_cm": 1
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 95.8,
+    "height_cm": 75.8,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 95.8,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 76.6,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_back_clearance_cm_3",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "back_clearance_cm": 3
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 95.8,
+    "height_cm": 75.8,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 95.8,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 76.6,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_back_clearance_cm_1",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "back_clearance_cm": 1
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 86.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_back_clearance_cm_3",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "back_clearance_cm": 3
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 86.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_chassis_handle_drop_0",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "chassis_handle_drop": 0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 120.2,
+    "height_cm": 49.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_chassis_handle_drop_4",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "chassis_handle_drop": 4
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 120.2,
+    "height_cm": 49.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_chassis_handle_drop_0",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "chassis_handle_drop": 0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 95.8,
+    "height_cm": 75.8,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 95.8,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 76.6,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_chassis_handle_drop_4",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "chassis_handle_drop": 4
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 95.8,
+    "height_cm": 75.8,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 95.8,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 76.6,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_chassis_handle_drop_0",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "chassis_handle_drop": 0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 86.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_chassis_handle_drop_4",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "chassis_handle_drop": 4
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 86.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_router_depth_0",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "router_depth": 0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 120.2,
+    "height_cm": 49.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "dressing_wardrobe_shelves_drawers_router_depth_1.5",
+  "type": "dressing_wardrobe_shelves_drawers",
+  "config": {
+   "type": "dressing_wardrobe_shelves_drawers",
+   "width_cm": 140,
+   "height_cm": 220,
+   "depth_cm": 60,
+   "shelf_count": 2,
+   "door_count": 2,
+   "drawer_count": 3,
+   "drawer_height_cm": 17
+  },
+  "settings_override": {
+   "router_depth": 1.5
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top",
+    "width_cm": 60.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 60.0,
+    "height_cm": 220.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_top",
+    "width_cm": 55.0,
+    "height_cm": 136.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "drawer_side",
+    "width_cm": 53.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "filler",
+    "width_cm": 4.0,
+    "height_cm": 52.5,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "drawer_width",
+    "width_cm": 13.0,
+    "height_cm": 118.6,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_depth",
+    "width_cm": 13.0,
+    "height_cm": 51.0,
+    "qty": 6,
+    "edge_code": "IM"
+   },
+   {
+    "name": "drawer_bottom",
+    "width_cm": 120.2,
+    "height_cm": 49.0,
+    "qty": 3,
+    "edge_code": null
+   },
+   {
+    "name": "drawer_face",
+    "width_cm": 129.6,
+    "height_cm": 17.0,
+    "qty": 3,
+    "edge_code": "O"
+   },
+   {
+    "name": "back",
+    "width_cm": 138.0,
+    "height_cm": 218.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "doors",
+    "width_cm": 69.5,
+    "height_cm": 219.5,
+    "qty": 2,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_router_depth_0",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "router_depth": 0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 95.8,
+    "height_cm": 75.8,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 95.8,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 76.6,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "corner_l_ground_router_depth_1.5",
+  "type": "corner_l_ground",
+  "config": {
+   "type": "corner_l_ground",
+   "width_cm": 100,
+   "height_cm": 80,
+   "depth_cm": 60,
+   "width_2_cm": 80,
+   "depth_2_cm": 45,
+   "shelf_count": 2,
+   "door_count": 2
+  },
+  "settings_override": {
+   "router_depth": 1.5
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 98.2,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "قاعدة/برنيطة ركنة"
+   },
+   {
+    "name": "back_rail_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 98.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 60.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 45.0,
+    "height_cm": 80.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "shelf",
+    "width_cm": 95.8,
+    "height_cm": 75.8,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_rail_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 78.2,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "back_mirror",
+    "width_cm": 8.0,
+    "height_cm": 76.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "front_mirror_1",
+    "width_cm": 8.0,
+    "height_cm": 95.8,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "front_mirror_2",
+    "width_cm": 8.0,
+    "height_cm": 33.2,
+    "qty": 1,
+    "edge_code": "II"
+   },
+   {
+    "name": "back_panel_1",
+    "width_cm": 98.0,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "back_panel_2",
+    "width_cm": 76.6,
+    "height_cm": 78.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "corner_door_1",
+    "width_cm": 37.7,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   },
+   {
+    "name": "corner_door_2",
+    "width_cm": 34.0,
+    "height_cm": 76.0,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_router_depth_0",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "router_depth": 0
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 86.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ },
+ {
+  "id": "wall_flip_top_doors_bottom_router_depth_1.5",
+  "type": "wall_flip_top_doors_bottom",
+  "config": {
+   "type": "wall_flip_top_doors_bottom",
+   "width_cm": 110,
+   "height_cm": 90,
+   "depth_cm": 35,
+   "shelf_count": 2,
+   "door_count": 2,
+   "options": {
+    "flip_door_height": 25
+   }
+  },
+  "settings_override": {
+   "router_depth": 1.5
+  },
+  "rows": [
+   {
+    "name": "base",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "top_ceiling",
+    "width_cm": 35.0,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "IIM"
+   },
+   {
+    "name": "right_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "left_side",
+    "width_cm": 35.0,
+    "height_cm": 90.0,
+    "qty": 1,
+    "edge_code": "OM"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 2,
+    "edge_code": "I"
+   },
+   {
+    "name": "horizontal_partition",
+    "width_cm": 32.6,
+    "height_cm": 106.4,
+    "qty": 1,
+    "edge_code": "I"
+   },
+   {
+    "name": "back_panel",
+    "width_cm": 108.0,
+    "height_cm": 88.0,
+    "qty": 1,
+    "edge_code": null
+   },
+   {
+    "name": "bottom_door",
+    "width_cm": 54.5,
+    "height_cm": 86.0,
+    "qty": 2,
+    "edge_code": "O"
+   },
+   {
+    "name": "flip_door",
+    "width_cm": 109.5,
+    "height_cm": -3.5,
+    "qty": 1,
+    "edge_code": "O"
+   }
+  ]
+ }
+]

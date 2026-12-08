@@ -72,12 +72,12 @@ object TallFamily {
         out += c.p("جانب أيسر", d, h, 1, c.sidesCode)
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         if (u.shelfCount > 0) out += c.p("رف", d - c.sdd, w - c.t2, u.shelfCount, c.shelfCode)
-        out += c.p("رف وسط", d - INTERMEDIATE_SHELF_DEPTH, w - c.t2, 1, c.shelfCode)
-        out += c.p("عرض الدرج", dh, w - DRAWER_LEN_CLEARANCE, 2 * dc, c.drawerWidthCode)
+        out += c.p("رف وسط", d - c.rr, w - c.t2, 1, c.shelfCode)
+        out += c.p("عرض الدرج", dh, w - DRAWER_LEN_CLEARANCE - 4 * c.dCt, 2 * dc, c.drawerWidthCode)
         out += c.p("عمق الدرج", dh, d - DRAWER_DEPTH_CLEARANCE, 2 * dc, c.drawerDepthCode)
-        out += c.p("قاع درج", w - DRAWER_BOTTOM_W, d - DRAWER_BOTTOM_D, dc, "", c.thin)
-        out += c.p("وش الدرج", w - c.dwd, DRAWER_FACE_H, dc, c.doorCode)
-        if (n > 0) out += c.p("ضلفة علوية", w / n - c.dwd, h - TOP_DOOR_DROP, n, c.doorCode)
+        out += c.p("قاع درج", w - DRAWER_BOTTOM_W - 2 * c.dCt, d - DRAWER_BOTTOM_D, dc, "", c.thin)
+        out += c.p("وش الدرج", w - c.dwd, DRAWER_FACE_H - c.dLow, dc, c.doorCode)
+        if (n > 0) out += c.p("ضلفة علوية", w / n - c.dwd, h - TOP_DOOR_DROP - c.dUp, n, c.doorCode)
         return out
     }
 
@@ -98,11 +98,11 @@ object TallFamily {
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         if (u.shelfCount > 0) out += c.p("رف", d - c.sdd, w - c.t2, u.shelfCount, "I")
         val applianceShelves = listOf(u.ovenHeight, u.microwaveHeight, u.ventHeight).count { it > 0 }
-        if (applianceShelves > 0) out += c.p("رف جهاز", d - APPLIANCE_SHELF_DEPTH, w - c.t2, applianceShelves, "I")
+        if (applianceShelves > 0) out += c.p("رف جهاز", d - c.rr, w - c.t2, applianceShelves, "I")
         out += c.p("شفاط", w - c.dwd, u.ventHeight - APPLIANCE_VENT_DROP, 1, "O")
         if (n > 0) {
-            out += c.p("ضلفة علوية", w / n - c.dwd, h - APPLIANCE_TOP_DROP - u.ovenHeight - u.microwaveHeight, n, "O")
-            out += c.p("ضلفة سفلية", w / n - c.dwd, -APPLIANCE_BOTTOM_DROP - u.ventHeight, n, "O")
+            out += c.p("ضلفة علوية", w / n - c.dwd, h - APPLIANCE_TOP_DROP - u.ovenHeight - u.microwaveHeight - c.dUp, n, "O")
+            out += c.p("ضلفة سفلية", w / n - c.dwd, -APPLIANCE_BOTTOM_DROP - u.ventHeight - c.dLow - c.dGdd, n, "O")
         }
         return out
     }
@@ -115,8 +115,8 @@ object TallFamily {
         val dh = u.drawerHeight
         val dc = u.drawerCount.coerceAtLeast(1)
         val n = u.doorCount
-        val len = if (side) DRAWER_LEN_CLEARANCE else DRAWER_BOX_LEN_CLEARANCE
-        val bottomW = if (side) DRAWER_BOTTOM_W else DRAWER_BOX_BOTTOM_W
+        val len = if (side) DRAWER_LEN_CLEARANCE + 4 * c.dCt else DRAWER_BOX_LEN_CLEARANCE
+        val bottomW = if (side) DRAWER_BOTTOM_W + 2 * c.dCt else DRAWER_BOX_BOTTOM_W
         val out = mutableListOf<Part>()
         out += c.p("قاعدة", d, w - c.t2, 1, "IIM")
         out += c.p("سقف", d, w - c.t2, 1, "IIM")
@@ -125,7 +125,7 @@ object TallFamily {
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         if (u.shelfCount > 0) out += c.p("رف", d - c.sdd, w - c.t2, u.shelfCount, "I")
         val applianceShelves = listOf(u.ovenHeight, u.microwaveHeight, u.ventHeight).count { it > 0 }
-        if (applianceShelves > 0) out += c.p("رف جهاز", d - APPLIANCE_SHELF_DEPTH, w - c.t2, applianceShelves, "I")
+        if (applianceShelves > 0) out += c.p("رف جهاز", d - c.rr, w - c.t2, applianceShelves, "I")
         out += c.p("عرض الدرج", dh, len, 2 * dc, "IM")
         out += c.p("عمق الدرج", dh, d - DRAWER_DEPTH_CLEARANCE, 2 * dc, "IM")
         out += c.p("قاع درج", bottomW, d - DRAWER_BOTTOM_D, dc, "", c.thin)
@@ -133,7 +133,7 @@ object TallFamily {
         out += c.p("وش الدرج", w - c.dwd, -u.ventHeight / dc - APPLIANCE_FACE_DROP, dc, "O")
         out += c.p("لوح الشفاط", w - c.dwd, u.ventHeight - APPLIANCE_VENT_DROP, 1, "O")
         if (n > 0) {
-            out += c.p("ضلفة علوية", w / n - c.dwd, h - APPLIANCE_TOP_DROP - u.ovenHeight - u.microwaveHeight, n, "O")
+            out += c.p("ضلفة علوية", w / n - c.dwd, h - APPLIANCE_TOP_DROP - u.ovenHeight - u.microwaveHeight - c.dUp, n, "O")
         }
         return out
     }
@@ -154,10 +154,10 @@ object TallFamily {
         out += c.p("جانب أيمن", d, h, 1, "OM")
         out += c.p("جانب أيسر", d, h, 1, "OM")
         if (r > 0) out += c.p("رف", d - c.sdd, w - c.t2, r, "I")
-        out += c.p("رف إضافي", d - EXTRA_SHELF_DEPTH, w - c.t2, 1, "I")
+        out += c.p("رف إضافي", d - 0.2 - c.rr, w - c.t2, 1, "I")
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         if (n > 0) {
-            out += c.p("ضلفة سفلية", w / n - c.dwd, -c.doorHandleDrop - GROUND_NO_EDGE_DROP, n, "O")
+            out += c.p("ضلفة سفلية", w / n - c.dwd, -c.doorHandleDrop - c.gdd, n, "O")
             out += c.p("ضلفة علوية", w / n - c.dwd, h - c.doorHandleDrop - TALL_DOOR_GAP, n, "O")
         }
         return out
@@ -178,12 +178,12 @@ object TallFamily {
         out += c.p("جانب أيسر", d, h, 1, "OM")
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         if (u.shelfCount > 0) out += c.p("رف", d - c.sdd, w - c.t2, u.shelfCount, "I")
-        out += c.p("رف وسط", d - INTERMEDIATE_SHELF_DEPTH, w - c.t2, 1, "I")
+        out += c.p("رف وسط", d - c.rr, w - c.t2, 1, "I")
         out += c.p("عرض الدرج", dh, w - DRAWER_BOX_LEN_CLEARANCE, 2 * dc, "IM")
         out += c.p("عمق الدرج", dh, d - DRAWER_DEPTH_CLEARANCE, 2 * dc, "IM")
         out += c.p("قاع درج", w - DRAWER_BOX_BOTTOM_W, d - DRAWER_BOTTOM_D, dc, "", c.thin)
-        out += c.p("وش الدرج", w - c.dwd, DRAWER_FACE_H, dc, "O")
-        if (n > 0) out += c.p("ضلفة علوية", w / n - c.dwd, h - BOTTOM_RAIL_TOP_DOOR_DROP, n, "O")
+        out += c.p("وش الدرج", w - c.dwd, DRAWER_FACE_H - c.dLow, dc, "O")
+        if (n > 0) out += c.p("ضلفة علوية", w / n - c.dwd, h - BOTTOM_RAIL_TOP_DOOR_DROP - c.dUp, n, "O")
         return out
     }
 
@@ -201,7 +201,7 @@ object TallFamily {
         out += c.p("جانب أيسر", d, h, 1, c.sidesCode)
         if (r > 0) out += c.p("رف", d - c.sdd, w - c.t2, r, c.shelfCode)
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
-        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - TALL_DOOR_GAP, n, c.doorCode)
+        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - c.gdd, n, c.doorCode)
         return out
     }
 
@@ -218,7 +218,7 @@ object TallFamily {
         out += c.p("جانب أيسر", d, h - c.ct, 1, c.sidesCode)
         out += c.p("قاطوع", d - PARTITION_DEPTH, h - c.t2, u.shelfCount, c.partitionCode)
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
-        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - c.lowerHandle - c.gdd, n, c.doorCode)
+        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - c.lowerHandle - 0.5, n, c.doorCode)
         return out
     }
 }
@@ -286,12 +286,12 @@ object WallFamily {
         out += c.p("جانب أيسر", d, h - c.ct, 1, c.wallSidesCode)
         if (r > 0) out += c.p("رف", d - c.sdd, w - c.t2, r, c.shelfCode)
         out += c.p("مراية تركيب", c.mw, h, 1, c.installMirrorCode)
-        out += c.p("الجزء الثابت", u.fixedPart + PartsEngine.FIXED_PART_OFFSET - c.mw, h, 1, c.fixedPartCode)
+        out += c.p("الجزء الثابت", u.fixedPart + PartsEngine.FIXED_PART_OFFSET - 8.0, h, 1, c.fixedPartCode)
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         if (n > 0) {
-            out += c.p("ضلفة", c.fixedDoorWidth(w, u.fixedPart, n), h - c.upperHandle - c.udd, n, c.doorCode)
+            out += c.p("ضلفة", c.fixedDoorWidth(w, u.fixedPart, n), h - c.upperHandle - c.udd - 0.5, n, c.doorCode)
         }
-        out += c.p("حشوة", c.mw, h, 2, c.fillerCode)
+        out += c.p("حشوة", c.mw, h - c.udd, 2, c.fillerCode)
         return out
     }
 
@@ -309,7 +309,7 @@ object WallFamily {
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         if (u.shelfCount > 1) out += c.p("رف", d - c.sdd, w - c.t2, u.shelfCount - 1, "I")
         out += c.p("رف الميكروويف", d - MICROWAVE_SHELF_DEPTH, w - c.t2, 1, "I")
-        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - u.microwaveHeight - MICROWAVE_DOOR_DROP, n, "O")
+        if (n > 0) out += c.p("ضلفة", w / n - c.dwd, h - u.microwaveHeight - MICROWAVE_DOOR_DROP - c.dUp - c.dCt - c.udd, n, "O")
         return out
     }
 
@@ -326,8 +326,8 @@ object WallFamily {
         out += c.p("جانب أيمن", d, h, 1, "OM")
         out += c.p("جانب أيسر", d, h, 1, "OM")
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
-        out += c.p("ضلفة قلاب", w - c.dwd, u.flipHeight - FLIP_DOOR_DROP, 1, "O")
-        if (n > 0) out += c.p("ضلفة سفلية", w / n - c.dwd, h - u.flipHeight - FLIP_BOTTOM_DROP, n, "O")
+        out += c.p("ضلفة قلاب", w - c.dwd, u.flipHeight - FLIP_DOOR_DROP - c.dUp, 1, "O")
+        if (n > 0) out += c.p("ضلفة سفلية", w / n - c.dwd, h - u.flipHeight - FLIP_BOTTOM_DROP - c.dUp - c.udd, n, "O")
         if (r > 0) out += c.p("قاطع أفقي", d - c.INTERMEDIATE_DEPTH, w - c.t2, r, "I")
         out += c.p("قاطع أفقي", d - c.INTERMEDIATE_DEPTH, w - c.t2, 1, "I")
         return out
@@ -384,9 +384,9 @@ object WallFamily {
         out += c.p("جانب أيسر", d, h, 1, c.wallSidesCode)
         out += c.p("قاطوع", d - PARTITION_DEPTH, h - c.t2, 1, c.partitionCode)
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
-        out += c.p("ضلفة", w / 3 - c.dwd, h - c.upperHandle - c.udd, 3, c.doorCode)
-        if (u.smallShelfCount > 0) out += c.p("رف صغير", d - c.sdd, w / 3 - DIVIDER_SHELF_W, u.smallShelfCount, "I")
-        if (u.largeShelfCount > 0) out += c.p("رف كبير", d - c.sdd, 2 * w / 3 - DIVIDER_SHELF_W, u.largeShelfCount, "I")
+        out += c.p("ضلفة", w / 3 - c.dwd, h - c.upperHandle, 3, c.doorCode)
+        if (u.smallShelfCount > 0) out += c.p("رف صغير", d - c.sdd, w / 3 - 1.5 * c.ct, u.smallShelfCount, "I")
+        if (u.largeShelfCount > 0) out += c.p("رف كبير", d - c.sdd, 2 * w / 3 - 1.5 * c.ct, u.largeShelfCount, "I")
         return out
     }
 
