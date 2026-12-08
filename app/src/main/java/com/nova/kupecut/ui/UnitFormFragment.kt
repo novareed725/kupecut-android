@@ -3,7 +3,10 @@ package com.nova.kupecut.ui
 import android.content.Context
 import android.os.Bundle
 import com.nova.kupecut.data.AppSettings
+import com.nova.kupecut.data.BoardType
+import com.nova.kupecut.data.BoardTypesStore
 import com.nova.kupecut.data.Data
+import com.nova.kupecut.data.SettingsStore
 import com.nova.kupecut.engine.UnitTypes
 import com.nova.kupecut.model.UnitSpec
 
@@ -33,12 +36,18 @@ class UnitFormFragment : BaseFragment() {
             loaded = true
             val existing = Data.project(projectId)?.units?.getOrNull(editIndex)
             if (existing != null) draft = existing.copy(cutMarks = mutableMapOf())
+            // الوحدة الجديدة بتاخد سمك الإعدادات الحالي وقت إنشائها، وبعدها بتحتفظ بيه
+            if (existing == null && draft.boardThicknessMm == null) {
+                draft.boardThicknessMm = currentThicknessMm(ctx)
+            }
         }
 
         content.addView(Ui.heading(ctx, if (editIndex >= 0) "تعديل الوحدة" else "إنشاء وحدة جديدة"))
         content.addView(Ui.sub(ctx, "المقاسات بالسنتيمتر. الأرقام بتتحسب زي الموقع بالظبط."))
 
         content.addView(typeCard(ctx))
+
+        content.addView(boardCard(ctx))
 
         content.addView(Ui.card(ctx) {
             addView(Ui.section(ctx, "المقاسات"))
@@ -143,6 +152,31 @@ class UnitFormFragment : BaseFragment() {
             Data.save(ctx)
             (activity as? MainActivity)?.back()
         })
+    }
+
+    /** سمك الإعدادات الحالي بالمليمتر. */
+    private fun currentThicknessMm(ctx: Context): Double =
+        Math.round(SettingsStore.load(ctx).counterThickness * 1000.0) / 100.0
+
+    private fun mmText(v: Double): String = BoardType.num(v) + " مم"
+
+    /** أنواع الألواح: الشاسيه والضلف والظهر، والسمك المحفوظ مقابل الإعداد الحالي. */
+    private fun boardCard(ctx: Context): android.view.View = Ui.card(ctx) {
+        addView(Ui.section(ctx, "الألواح"))
+        val types = BoardTypesStore.load(ctx)
+        val opts = types.map { it.id to it.fullLabel }
+        fun labelOf(id: String): String = types.firstOrNull { it.id == id }?.fullLabel ?: "مش متعرّف"
+        if (types.size > 1) {
+            addView(Ui.chips(ctx, "لوح الشاسيه", opts, draft.chassisBoardType) { id -> draft.chassisBoardType = id; rerender() })
+            addView(Ui.chips(ctx, "لوح الضلف", opts, draft.doorBoardType) { id -> draft.doorBoardType = id; rerender() })
+            addView(Ui.chips(ctx, "لوح الظهر", opts, draft.backBoardType) { id -> draft.backBoardType = id; rerender() })
+        } else {
+            addView(Ui.sub(ctx, "نوع لوح واحد متعرّف: " + labelOf(types.first().id) + " — زوّد أنواع من إعدادات التقطيع."))
+        }
+        val saved = draft.boardThicknessMm
+        val now = currentThicknessMm(ctx)
+        addView(Ui.sub(ctx, "السمك المحفوظ في الوحدة: " + (saved?.let { mmText(it) } ?: "لسه مش محفوظ") + " · الإعداد الحالي: " + mmText(now)))
+        addView(Ui.sub(ctx, "الوحدة بتحتفظ بالسمك اللي اتبنت بيه. تغيير الإعداد ما بيغيّرش الوحدات القديمة."))
     }
 
     private fun typeCard(ctx: Context): android.view.View = Ui.card(ctx) {

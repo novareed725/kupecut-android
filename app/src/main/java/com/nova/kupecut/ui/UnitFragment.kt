@@ -12,6 +12,8 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import com.google.android.material.card.MaterialCardView
 import com.nova.kupecut.R
+import com.nova.kupecut.data.BoardType
+import com.nova.kupecut.data.BoardTypesStore
 import com.nova.kupecut.data.Data
 import com.nova.kupecut.data.SettingsStore
 import com.nova.kupecut.engine.EdgeMeters
@@ -174,6 +176,28 @@ class UnitFragment : BaseFragment() {
         })
         content.addView(Ui.button(ctx, "تعديل الوحدة", primary = false) {
             (activity as? MainActivity)?.push(UnitFormFragment.newInstance(projectId, unitIndex))
+        })
+
+        // سمك الوحدة: محفوظ وقت الإنشاء، و«تحديث الإعدادات» جوه الوحدة بس
+        val savedMm = u.boardThicknessMm
+        val nowMm = Math.round(settings.counterThickness * 1000.0) / 100.0
+        content.addView(Ui.card(ctx) {
+            addView(Ui.section(ctx, "إعدادات الوحدة"))
+            addView(Ui.sub(ctx, "السمك المحفوظ في الوحدة: " + (savedMm?.let { BoardType.num(it) + " مم" } ?: "مش محفوظ") + " · الإعداد الحالي: " + BoardType.num(nowMm) + " مم"))
+            if (savedMm != null && Math.abs(savedMm - nowMm) > 1e-9) {
+                addView(Ui.warn(ctx, "الإعداد الحالي اتغيّر. الوحدة لسه بسمكها المحفوظ لحد ما تحدّثها."))
+            }
+            addView(Ui.button(ctx, "تحديث الإعدادات", primary = false) {
+                val now = SettingsStore.load(ctx)
+                val ids = BoardTypesStore.load(ctx).map { it.id }.toSet()
+                u.boardThicknessMm = Math.round(now.counterThickness * 1000.0) / 100.0
+                if (u.chassisBoardType !in ids) u.chassisBoardType = BoardType.DEFAULT_ID
+                if (u.doorBoardType !in ids) u.doorBoardType = BoardType.DEFAULT_ID
+                if (u.backBoardType !in ids) u.backBoardType = BoardType.DEFAULT_ID
+                p.updatedAt = System.currentTimeMillis()
+                Data.save(ctx)
+                rerender()
+            })
         })
         content.addView(Ui.button(ctx, "حذف الوحدة", primary = false) {
             AlertDialog.Builder(ctx)

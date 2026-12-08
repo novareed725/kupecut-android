@@ -35,6 +35,11 @@ class WardrobeDesigner(
      */
     val doorMaterials = mutableMapOf<String, String>()
 
+    /** عدد ضلف الفتحة لو النموذج بيحددها (عرض فقط — الضلف مش عناصر ومابتطلّعش قطع). */
+    val doorCounts = mutableMapOf<String, Int>()
+
+    fun doorCountOf(openingId: String): Int = doorCounts[openingId] ?: 0
+
     fun doorMaterialOf(openingId: String): String = doorMaterials[openingId] ?: "wood"
 
     fun setDoorMaterial(openingId: String, material: String) {
@@ -228,11 +233,16 @@ class WardrobeDesigner(
         /** محتوى كل عمود بالترتيب من اليمين للشمال. */
         val zones: List<List<Content>>,
         /** خامة ضلفة كل عمود (wood/glass/mirror) — عرض فقط، مش بتغيّر أي قطعة. */
-        val doorMats: List<String>? = null
+        val doorMats: List<String>? = null,
+        /** عدد ضلف كل عمود — معلومة على النموذج، مش عناصر في التصميم ومابتطلّعش قطع. */
+        val doors: List<Int>? = null,
+        /** خطوة إضافية للنموذج (قواطع داخلية مش من طبقة الأعمدة). */
+        val post: ((WardrobeDesigner) -> Unit)? = null
     )
 
     fun applyTemplate(tpl: Template) {
         doorMaterials.clear()
+        doorCounts.clear()
         width = tpl.w
         height = tpl.h
         depth = tpl.d
@@ -252,7 +262,9 @@ class WardrobeDesigner(
                 contents.add(placed)
             }
             doorMaterials[target] = tpl.doorMats?.getOrNull(ci) ?: "wood"
+            tpl.doors?.getOrNull(ci)?.let { if (it > 0) doorCounts[target] = it }
         }
+        tpl.post?.invoke(this)
     }
 
     /** فتحات متساوية: عدد القواطع المطلوب على أبعاد متساوية بالظبط. */
@@ -503,16 +515,46 @@ class WardrobeDesigner(
                 )
             ),
             Template(
-                "t7", "٥ أقسام · زجاج في النص", 300.0, 220.0, 60.0,
-                listOf(0.1486, 0.2229, 0.2563, 0.2229, 0.1486),
+                "t7", "٦ ضلف · زجاج في النص", 300.0, 220.0, 60.0,
+                listOf(0.3245, 0.3511, 0.3245),
                 listOf(
-                    listOf(Content.Shelves("a", "", mode = "ratio", ratios = listOf(0.31, 0.46, 0.61, 0.76))),
-                    listOf(Content.Shelves("b", "", mode = "ratio", ratios = listOf(0.31)), Content.Rail("c", "", 1, at = 0.34)),
-                    listOf(Content.Shelves("d", "", mode = "ratio", ratios = listOf(0.31)), Content.Rail("e", "", 1, at = 0.34), Content.Drawers("f", "", count = 2, drawerHeight = 20.0, position = "bottom")),
-                    listOf(Content.Shelves("g", "", mode = "ratio", ratios = listOf(0.31)), Content.Rail("h", "", 1, at = 0.34)),
-                    listOf(Content.Shelves("i", "", mode = "ratio", ratios = listOf(0.31, 0.46, 0.61, 0.76)))
+                    // الجناب: القواطع الداخلية بتتضاف في post (قاطع أفقي ثم رأسي)
+                    emptyList(),
+                    listOf(
+                        Content.Shelves("a", "", mode = "ratio", ratios = listOf(0.31)),
+                        Content.Rail("b", "", 1, at = 0.34),
+                        Content.Drawers("c", "", count = 2, drawerHeight = 20.0, position = "bottom")
+                    ),
+                    emptyList()
                 ),
-                doorMats = listOf("wood", "wood", "glass", "wood", "wood")
+                doorMats = listOf("wood", "glass", "wood"),
+                doors = listOf(2, 2, 2),
+                post = { wd ->
+                    // كل جنب: صندوق تخزين فوق (قاطع أفقي عند ٠٫٣١)، وقاطع رأسي على ٣٦ سم
+                    // من الطرف الخارجي بيعمل عمود رفوف ضيق (٤ رفوف) وجزء واسع للسكة.
+                    val ids = wd.layout().openings.map { it.id }
+                    val right = ids.firstOrNull()
+                    val left = ids.lastOrNull()
+                    if (right != null && left != null && right != left) {
+                        wd.dividers.add(
+                            Divider("h1", right, vertical = false, offsetCm = 0.31 * wd.height, origin = "top", depthMode = "shelf")
+                        )
+                        wd.dividers.add(
+                            Divider("v1", "h1:b", vertical = true, offsetCm = 36.0, origin = "right", depthMode = "shelf")
+                        )
+                        wd.contents.add(Content.Shelves("s1", "v1:a", mode = "equal", count = 4))
+                        wd.contents.add(Content.Rail("r1", "v1:b", 1, at = 0.34))
+
+                        wd.dividers.add(
+                            Divider("h2", left, vertical = false, offsetCm = 0.31 * wd.height, origin = "top", depthMode = "shelf")
+                        )
+                        wd.dividers.add(
+                            Divider("v2", "h2:b", vertical = true, offsetCm = 36.0, origin = "left", depthMode = "shelf")
+                        )
+                        wd.contents.add(Content.Shelves("s2", "v2:a", mode = "equal", count = 4))
+                        wd.contents.add(Content.Rail("r2", "v2:b", 1, at = 0.34))
+                    }
+                }
             )
         )
     }
