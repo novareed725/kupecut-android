@@ -28,6 +28,11 @@ fun fmt(v: Double): String {
     return if (r == Math.floor(r)) r.toLong().toString() else String.format(Locale.US, "%.2f", r)
 }
 
+private val ARABIC = Regex("[\\u0600-\\u06FF]")
+
+/** هل النص فيه حروف عربية؟ */
+fun hasArabic(text: String): Boolean = ARABIC.containsMatchIn(text)
+
 /** الهوية البصرية: أخضر مزرق غامق + كروت بيضاء بحدود ناعمة وزوايا مدورة. */
 object Ui {
 
@@ -137,6 +142,7 @@ object Ui {
             text = k
             textSize = 15f
             setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
+            setPadding(0, 0, ctx.dp(10), 0)
         }
         val vt = TextView(ctx).apply {
             text = v
@@ -144,6 +150,8 @@ object Ui {
             setTextColor(ContextCompat.getColor(ctx, R.color.ink))
             typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.END
+            // القيم اللاتينية/الأرقام بس بتتكتب LTR عشان متلزقش في العنوان
+            textDirection = if (hasArabic(v)) View.TEXT_DIRECTION_RTL else View.TEXT_DIRECTION_LTR
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         }
         row.addView(kt)
