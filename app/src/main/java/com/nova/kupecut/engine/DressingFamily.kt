@@ -282,14 +282,15 @@ object DressingFamily {
         out += c.p("جانب أيسر", d - c.bd, h - c.t2, 1, c.sideLeftCode)
         if (two) out += c.p("فاصل", d - c.bd, h - c.t2, 1, c.dividerCode)
         out += c.p("قاعدة / برنيطة علوية", d, w - 0.2, 1, "OM")
+        // §٢٤.١٩: ثابت الطول بيعتمد على السماكة — (0.5W − 2.5ct − 1.3) للدرجين و(W − 4ct − 2.6) للدرج الواحد.
         out += c.p("عرض الدرج", h - HORIZONTAL_SIDE,
-            if (two) w / 2 - HORIZONTAL_HALF_LEN else w - HORIZONTAL_SIDE_LEN,
+            if (two) w / 2 - 2.5 * c.ct - 1.3 else w - 4 * c.ct - 2.6,
             if (two) 4 else 2, c.drawerWidthCode)
         out += c.p("عمق الدرج", h - HORIZONTAL_SIDE, d - c.sdd, if (two) 4 else 2, c.drawerDepthCode)
         out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         out += c.p("قاع درج", half - if (two) HORIZONTAL_BOTTOM_HALF else VANITY_BOTTOM_W,
             d - VANITY_BOTTOM_D, if (two) 2 else 1, "", c.thin)
-        out += c.p("وش الدرج", half - c.dwd, h - HORIZONTAL_FACE_DROP, if (two) 2 else 1, c.doorCode)
+        out += c.p("وش الدرج", half - c.dwd, h - HORIZONTAL_FACE_DROP - c.dGdd, if (two) 2 else 1, c.doorCode)
         return out
     }
 

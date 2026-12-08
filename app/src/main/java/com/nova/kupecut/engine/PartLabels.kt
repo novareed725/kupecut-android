@@ -23,9 +23,14 @@ object PartLabels {
     ).associateWith { mapOf("وش الدرج" to "وجه الدرج") }
 
     private val rawFace = listOf(
-        "drawer_built_in_oven", "drawer_bottom_rail_built_in_oven", "tall_drawers_bottom_appliances_doors_top",
-        "tall_drawers_bottom_rail_top_doors", "tall_drawers_side_appliances_doors", "tall_drawers_side_doors_top",
+        "drawer_built_in_oven", "drawer_bottom_rail_built_in_oven",
+        "tall_drawers_bottom_rail_top_doors", "tall_drawers_side_appliances_doors",
     ).associateWith { mapOf("وش الدرج" to "وش درج") }
+
+    /** النوعين دول الموقع بيسمي الوش فيهم «وجه الدرج» زي باقي الأنواع. */
+    private val faceTall = listOf(
+        "tall_drawers_bottom_appliances_doors_top", "tall_drawers_side_doors_top",
+    ).associateWith { mapOf("وش الدرج" to "وجه الدرج") }
 
     /** البرنيطة بدل السقف في الدولاب الطويل والقلاب، وجوانب بأسماء الموقع. */
     private val tallish = listOf(
@@ -38,7 +43,7 @@ object PartLabels {
         fun merge(src: Map<String, Map<String, String>>) {
             src.forEach { (type, m) -> put(type, (get(type) ?: emptyMap()) + m) }
         }
-        merge(face); merge(rawFace); merge(tallish)
+        merge(face); merge(rawFace); merge(faceTall); merge(tallish)
         fun set(type: String, vararg pairs: Pair<String, String>) {
             put(type, (get(type) ?: emptyMap()) + pairs.toMap())
         }
