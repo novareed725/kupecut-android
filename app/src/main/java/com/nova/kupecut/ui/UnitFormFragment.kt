@@ -113,6 +113,18 @@ class UnitFormFragment : BaseFragment() {
                 addView(Ui.field(ctx, "عدد الأرفف الكبيرة", draft.largeShelfCount.toString()) { v -> draft.largeShelfCount = v.toIntOrNull() ?: 0 })
                 addView(Ui.field(ctx, "ارتفاع الضلفة العلوية (سم)", fmt(draft.upperDoorHeight)) { v -> draft.upperDoorHeight = v.toDoubleOrNull() ?: 0.0 })
             }
+            if (UnitTypes.hasTandemLength(draft.type)) {
+                any = true
+                addView(Ui.field(ctx, "طول التاندوم (سم)", fmt(draft.tandemLength)) { v -> draft.tandemLength = v.toDoubleOrNull() ?: 0.0 })
+            }
+            if (UnitTypes.hasCustomDrawerFields(draft.type)) {
+                any = true
+                addView(Ui.field(ctx, "ارتفاع وش الدرج ١ (سم)", fmt(draft.faceHeight1)) { v -> draft.faceHeight1 = v.toDoubleOrNull() ?: 0.0 })
+                addView(Ui.field(ctx, "ارتفاع وش الدرج ٢ (سم)", fmt(draft.faceHeight2)) { v -> draft.faceHeight2 = v.toDoubleOrNull() ?: 0.0 })
+                addView(Ui.field(ctx, "ارتفاع وش الدرج ٣ (سم)", fmt(draft.faceHeight3)) { v -> draft.faceHeight3 = v.toDoubleOrNull() ?: 0.0 })
+                addView(Ui.field(ctx, "طول المجرى (سم)", fmt(draft.slideLength)) { v -> draft.slideLength = v.toDoubleOrNull() ?: 0.0 })
+                addView(Ui.field(ctx, "خصم عرض المجرى (سم)", fmt(draft.slideWidthDeduction)) { v -> draft.slideWidthDeduction = v.toDoubleOrNull() ?: 0.0 })
+            }
             if (UnitTypes.hasDoorTypeChoice(draft.type)) {
                 any = true
                 addView(Ui.chips(ctx, "نوع الضلفة", AppSettings.doorTypeOptions(), draft.doorType) { key ->

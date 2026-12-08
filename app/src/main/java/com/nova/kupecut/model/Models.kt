@@ -37,6 +37,13 @@ data class UnitSpec(
     var smallShelfCount: Int = 0,
     var largeShelfCount: Int = 0,
     var upperDoorHeight: Double = 0.0,
+    /** §٢٢.٣ و§٢٢.٤: طول التاندوم وأوجه الأدراج المخصصة وطول وخصم المجرى. */
+    var tandemLength: Double = 50.0,
+    var faceHeight1: Double = 20.0,
+    var faceHeight2: Double = 20.0,
+    var faceHeight3: Double = 20.0,
+    var slideLength: Double = 50.0,
+    var slideWidthDeduction: Double = 0.0,
     var doorType: String = "hinged",
     /**
      * حوض بين المرايات العلوية — بيظهر في الرسم بس، ومش بيدخل في حساب القطع.

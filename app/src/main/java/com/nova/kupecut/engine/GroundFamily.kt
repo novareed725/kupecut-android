@@ -35,6 +35,15 @@ object GroundFamily {
     private const val BOTTOM_BOX = 6.4
     /** عمق قاع الدرج: D − ١٠ = D − ٨ − ظـ. */
     private const val BOTTOM_DEPTH = 10.0
+    /** §٢٢.٣: طول التاندوم ناقص ٧٫١، وظهره ووشه ٢٠ ثابتين، والضلفة H/dc − ٤. */
+    private const val TANDEM_LEN_CLEARANCE = 7.1
+    private const val TANDEM_BACK_H = 20.0
+    private const val TANDEM_FACE_H = 20.0
+    private const val TANDEM_FACE_W = 0.4
+    private const val TANDEM_DOOR_DROP = 4.0
+    /** §٢٢.٤: جانب الدرج fh − ٤، والوش fh − ٣٫٧، والقاع (W + ١٫٦ − خصم المجرى). */
+    private const val CUSTOM_SIDE_DROP = 4.0
+    private const val CUSTOM_FACE_DROP = 3.7
     /** §١٧.٤: عارضة عمق الدرج ٤٠ وقاعه ٣٨ ووشه H − الفرن − ٦. */
     private const val OVEN_STRIP_DEPTH = 40.0
     private const val OVEN_BOTTOM_DEPTH = 38.0
@@ -48,6 +57,8 @@ object GroundFamily {
         "drawers_bottom_rail" -> drawersBottomRail(u, c)
         "ground_drawer_side_doors" -> drawerWithDoors(u, c, side = true)
         "ground_drawer_bottom_doors" -> drawerWithDoors(u, c, side = false)
+        "tandem_drawers" -> tandemDrawers(u, c)
+        "custom_drawers" -> customDrawers(u, c)
         "drawer_built_in_oven" -> builtInOven(u, c, side = true)
         "drawer_bottom_rail_built_in_oven" -> builtInOven(u, c, side = false)
         "ground_three_door_divider" -> threeDoorDivider(u, c)
@@ -134,6 +145,56 @@ object GroundFamily {
         out += c.p("عارضة عمق الدرج", 8.0, OVEN_STRIP_DEPTH, 2, "IM")
         out += c.p("قاع درج", bottomW, OVEN_BOTTOM_DEPTH, 1, "", c.thin)
         out += c.p("وش الدرج", w - c.dwd, h - u.ovenHeight - OVEN_FACE_DROP, 1, "")
+        return out
+    }
+
+    /** ادراج تاندوم (§٢٢.٣): ٢٠ في ظهر التاندوم ووش الدرج ثابتين مش من ارتفاع الدرج. */
+    private fun tandemDrawers(u: UnitSpec, c: ExtendedCtx): List<Part> {
+        val w = u.width
+        val h = u.height
+        val d = u.depth
+        val dc = u.drawerCount
+        val out = mutableListOf<Part>()
+        out += c.p("قاعدة", d, w - c.t2, 1, c.baseCode)
+        out += c.p("مراية أمامية", c.mw, w - c.t2, 1, c.frontMirrorCode)
+        out += c.p("مراية خلفية", c.mw, w - c.t2, 1, c.backMirrorCode, c.thin)
+        out += c.p("جانب", d, h, 2, c.sidesCode)
+        out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
+        if (dc > 0) {
+            out += c.p("قاعدة تاندوم", u.tandemLength - 1, w - TANDEM_LEN_CLEARANCE, dc, c.drawerWidthCode)
+            out += c.p("ظهر تاندوم", TANDEM_BACK_H, w - TANDEM_LEN_CLEARANCE, dc, c.drawerDepthCode)
+            out += c.p("ضلفة", w - c.dwd, h / dc - TANDEM_DOOR_DROP, dc, c.doorCode)
+            repeat(dc) { i ->
+                out += c.p("وش درج ${i + 1}", w - TANDEM_FACE_W, TANDEM_FACE_H, 1, c.doorCode)
+            }
+        }
+        return out
+    }
+
+    /** ادراج مخصصة (§٢٢.٤): ٣ أدراج دايمًا، كل واحد بارتفاع وشّه وطول المجرى. */
+    private fun customDrawers(u: UnitSpec, c: ExtendedCtx): List<Part> {
+        val w = u.width
+        val h = u.height
+        val d = u.depth
+        val swd = u.slideWidthDeduction
+        val faces = listOf(u.faceHeight1, u.faceHeight2, u.faceHeight3)
+        val out = mutableListOf<Part>()
+        out += c.p("قاعدة", d, w - c.t2, 1, c.baseCode)
+        out += c.p("مراية أمامية", c.mw, w - c.t2, 1, c.frontMirrorCode)
+        out += c.p("مراية خلفية", c.mw, w - c.t2, 1, c.backMirrorCode, c.thin)
+        out += c.p("جانب أيمن", d, h, 1, c.sidesCode)
+        out += c.p("جانب أيسر", d, h, 1, c.sidesCode)
+        faces.forEachIndexed { i, fh ->
+            out += c.p("عرض درج ${i + 1}", fh - CUSTOM_SIDE_DROP, h - swd, 2, c.drawerWidthCode)
+        }
+        faces.forEachIndexed { i, fh ->
+            out += c.p("عمق درج ${i + 1}", fh - CUSTOM_SIDE_DROP, u.slideLength, 2, c.drawerDepthCode)
+        }
+        faces.forEachIndexed { i, fh ->
+            out += c.p("وش درج ${i + 1}", w - c.dwd, fh - CUSTOM_FACE_DROP, 1, c.doorCode)
+        }
+        out += c.p("قاع درج", w + 1.6 - swd, u.slideLength - 2, 3, "", c.thin)
+        out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
         return out
     }
 

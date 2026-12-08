@@ -54,6 +54,12 @@ object ProjectStore {
                             smallShelfCount = u.optInt("smallShelfCount", 0),
                             largeShelfCount = u.optInt("largeShelfCount", 0),
                             upperDoorHeight = u.optDouble("upperDoorHeight", 0.0),
+                            tandemLength = u.optDouble("tandemLength", 50.0),
+                            faceHeight1 = u.optDouble("faceHeight1", 20.0),
+                            faceHeight2 = u.optDouble("faceHeight2", 20.0),
+                            faceHeight3 = u.optDouble("faceHeight3", 20.0),
+                            slideLength = u.optDouble("slideLength", 50.0),
+                            slideWidthDeduction = u.optDouble("slideWidthDeduction", 0.0),
                             doorType = u.optString("doorType", "hinged"),
                             hasSink = u.optBoolean("hasSink", false),
                             cutMarks = readMarks(u.optJSONObject("cutMarks"))
@@ -130,6 +136,12 @@ object ProjectStore {
                 uo.put("smallShelfCount", u.smallShelfCount)
                 uo.put("largeShelfCount", u.largeShelfCount)
                 uo.put("upperDoorHeight", u.upperDoorHeight)
+                uo.put("tandemLength", u.tandemLength)
+                uo.put("faceHeight1", u.faceHeight1)
+                uo.put("faceHeight2", u.faceHeight2)
+                uo.put("faceHeight3", u.faceHeight3)
+                uo.put("slideLength", u.slideLength)
+                uo.put("slideWidthDeduction", u.slideWidthDeduction)
                 uo.put("doorType", u.doorType)
                 uo.put("hasSink", u.hasSink)
                 val marks = JSONObject()

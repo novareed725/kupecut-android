@@ -55,13 +55,15 @@ object UnitTypes {
             GROUND, GROUND_FIXED, SINK, SINK_FIXED, DRAWERS, "drawers_bottom_rail",
             "ground_drawer_side_doors", "ground_drawer_bottom_doors",
             "drawer_built_in_oven", "drawer_bottom_rail_built_in_oven", "corner_l_ground",
+            "tandem_drawers", "custom_drawers",
             "ground_three_door_divider", "three_turbo", "one_small_16_two_large_side",
             "one_small_16_two_large_bottom", "two_small_20_one_large_side", "two_small_20_one_large_bottom"
         ),
         "دواليب مطبخ" to listOf(
             "tall_simple_doors", "tall_wooden_base", "tall_drawers_side_doors_top",
             "tall_doors_appliances", "tall_drawers_side_appliances_doors",
-            "tall_drawers_bottom_appliances_doors_top", "wall_fixed_blakar"
+            "tall_drawers_bottom_appliances_doors_top", "tall_doors",
+            "tall_drawers_bottom_rail_top_doors", "wall_fixed_blakar"
         ),
         "وحدات علوية" to listOf(
             WALL, WALL_FIXED, "wall_strainer", "wall_three_door_divider", "wall_tray",
@@ -116,7 +118,8 @@ object UnitTypes {
         "tall_drawers_side_doors_top", "dressing_wardrobe_shelves_drawers",
         "dressing_wardrobe_drawers_inside",
         "tall_drawers_side_appliances_doors", "tall_drawers_bottom_appliances_doors_top",
-        "dressing_wardrobe_four_equal_sections", "dressing_wardrobe_shelves_drawers_pants"
+        "dressing_wardrobe_four_equal_sections", "dressing_wardrobe_shelves_drawers_pants",
+        "tandem_drawers"
     )
 
     /** أركان (§٢٠): العرض ٢ والعمق ٢. */
@@ -136,6 +139,11 @@ object UnitTypes {
     fun hasSideShelfFields(key: String): Boolean = sideShelfTypes.contains(key)
 
     fun hasShelfCount2(key: String): Boolean = shelfCount2Types.contains(key)
+
+    /** §٢٢.٣ و§٢٢.٤: طول التاندوم، وحقول الأدراج المخصصة الخمسة. */
+    fun hasTandemLength(key: String): Boolean = key == "tandem_drawers"
+
+    fun hasCustomDrawerFields(key: String): Boolean = key == "custom_drawers"
 
     /** حقول الأجهزة والقلاب (§١٧ و§١٨): الفرن للفرن المدمج، الميكروويف للعلوي ميكرويف، والشفاط للدواليب. */
     private val ovenTypes = setOf("drawer_built_in_oven", "drawer_bottom_rail_built_in_oven")

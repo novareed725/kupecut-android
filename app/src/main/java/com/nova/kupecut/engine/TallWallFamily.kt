@@ -17,6 +17,11 @@ object TallFamily {
     private const val FLIP_DOOR_DROP = 3.5
     private const val FLIP_BOTTOM_DROP = 4.0
     private const val FLIP_GLASS_DROP = 0.5
+    /** §٢٢.١: رف إضافي بعمق D − ٢٫٦، وخصم أرضية بدون شريط ٠٫٥. */
+    private const val EXTRA_SHELF_DEPTH = 2.6
+    private const val GROUND_NO_EDGE_DROP = 0.5
+    /** §٢٢.٢: الضلفة العلوية H − ٣٫٥. */
+    private const val BOTTOM_RAIL_TOP_DOOR_DROP = 3.5
     /** §١٧: رف جهاز بعمق D − ٢٫٤، الشفاط ناقص ٠٫٢، والضلفة العلوية H − ٦ − فرن − ميكرو، والسفلية −٤٫٥ − شفاط. */
     private const val APPLIANCE_SHELF_DEPTH = 2.4
     private const val APPLIANCE_VENT_DROP = 0.2
@@ -37,6 +42,8 @@ object TallFamily {
 
     fun parts(u: UnitSpec, c: ExtendedCtx): List<Part> = when (u.type) {
         "tall_drawers_side_doors_top" -> drawersSideDoorsTop(u, c)
+        "tall_doors" -> tallDoors(u, c)
+        "tall_drawers_bottom_rail_top_doors" -> drawersBottomRailTopDoors(u, c)
         "tall_doors_appliances" -> appliances(u, c)
         "tall_drawers_side_appliances_doors" -> appliancesDrawers(u, c, side = true)
         "tall_drawers_bottom_appliances_doors_top" -> appliancesDrawers(u, c, side = false)
@@ -128,6 +135,55 @@ object TallFamily {
         return out
     }
 
+    /**
+     * دولاب ضلف (§٢٢.١): رفوف + رف إضافي، والضلفة السفلية سالبة دايمًا لأن
+     * `bottom_door_height` مالوش أثر على الموقع (ب = ٠) — سلوك مسجّل زي ما هو.
+     */
+    private fun tallDoors(u: UnitSpec, c: ExtendedCtx): List<Part> {
+        val w = u.width
+        val h = u.height
+        val d = u.depth
+        val n = u.doorCount
+        val r = u.shelfCount
+        val out = mutableListOf<Part>()
+        out += c.p("قاعدة", d, w - c.t2, 1, "IIM")
+        out += c.p("سقف", d, w - c.t2, 1, "IIM")
+        out += c.p("جانب أيمن", d, h, 1, "OM")
+        out += c.p("جانب أيسر", d, h, 1, "OM")
+        if (r > 0) out += c.p("رف", d - c.sdd, w - c.t2, r, "I")
+        out += c.p("رف إضافي", d - EXTRA_SHELF_DEPTH, w - c.t2, 1, "I")
+        out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
+        if (n > 0) {
+            out += c.p("ضلفة سفلية", w / n - c.dwd, -c.hph - GROUND_NO_EDGE_DROP, n, "O")
+            out += c.p("ضلفة علوية", w / n - c.dwd, h - c.hph - DOOR_GAP, n, "O")
+        }
+        return out
+    }
+
+    /** دولاب ادراج م سفلية + ضلف علوية (§٢٢.٢): §١٦.٤ بأربع فروق. */
+    private fun drawersBottomRailTopDoors(u: UnitSpec, c: ExtendedCtx): List<Part> {
+        val w = u.width
+        val h = u.height
+        val d = u.depth
+        val dh = u.drawerHeight
+        val dc = u.drawerCount.coerceAtLeast(1)
+        val n = u.doorCount
+        val out = mutableListOf<Part>()
+        out += c.p("قاعدة", d, w - c.t2, 1, "IIM")
+        out += c.p("سقف", d, w - c.t2, 1, "IIM")
+        out += c.p("جانب أيمن", d, h, 1, "OM")
+        out += c.p("جانب أيسر", d, h, 1, "OM")
+        out += c.p("ظهر", w - c.bd, h - c.bd, 1, "", c.thin)
+        out += c.p("رف", d - c.sdd, w - c.t2, 2, "I")
+        out += c.p("رف وسط", d - INTERMEDIATE_SHELF_DEPTH, w - c.t2, 1, "I")
+        out += c.p("عرض الدرج", dh, w - DRAWER_BOX_LEN_CLEARANCE, 2 * dc, "IM")
+        out += c.p("عمق الدرج", dh, d - DRAWER_DEPTH_CLEARANCE, 2 * dc, "IM")
+        out += c.p("قاع درج", w - DRAWER_BOX_BOTTOM_W, d - DRAWER_BOTTOM_D, dc, "", c.thin)
+        out += c.p("وش الدرج", w - c.dwd, DRAWER_FACE_H, dc, "O")
+        if (n > 0) out += c.p("ضلفة علوية", w / n - c.dwd, h - BOTTOM_RAIL_TOP_DOOR_DROP, n, "O")
+        return out
+    }
+
     /** دولاب ضلف طويلة: قاعدة وبرنيطة وجانبين ورفوف وظهر وضلفتين. */
     private fun simpleDoors(u: UnitSpec, c: ExtendedCtx): List<Part> {
         val w = u.width
@@ -176,6 +232,11 @@ object WallFamily {
     private const val FLIP_DOOR_DROP = 3.5
     private const val FLIP_BOTTOM_DROP = 4.0
     private const val FLIP_GLASS_DROP = 0.5
+    /** §٢٢.١: رف إضافي بعمق D − ٢٫٦، وخصم أرضية بدون شريط ٠٫٥. */
+    private const val EXTRA_SHELF_DEPTH = 2.6
+    private const val GROUND_NO_EDGE_DROP = 0.5
+    /** §٢٢.٢: الضلفة العلوية H − ٣٫٥. */
+    private const val BOTTOM_RAIL_TOP_DOOR_DROP = 3.5
     /** §١٧: رف جهاز بعمق D − ٢٫٤، الشفاط ناقص ٠٫٢، والضلفة العلوية H − ٦ − فرن − ميكرو، والسفلية −٤٫٥ − شفاط. */
     private const val APPLIANCE_SHELF_DEPTH = 2.4
     private const val APPLIANCE_VENT_DROP = 0.2

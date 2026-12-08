@@ -89,8 +89,9 @@ object Extended {
     fun parts(u: com.nova.kupecut.model.UnitSpec, s: AppSettings): List<Part> {
         val c = ExtendedCtx(s)
         return when (u.type) {
-            "drawer_bottom_rail_built_in_oven", "drawer_built_in_oven",
+            "custom_drawers", "drawer_bottom_rail_built_in_oven", "drawer_built_in_oven",
             "drawers_bottom_rail", "ground_drawer_bottom_doors", "ground_drawer_side_doors",
+            "tandem_drawers",
             "ground_three_door_divider", "one_small_16_two_large_bottom",
             "one_small_16_two_large_side",
             "three_turbo", "two_small_20_one_large_bottom", "two_small_20_one_large_side" ->
