@@ -162,10 +162,12 @@ object DressingFamily {
             out += c.p("رف الدرج", d - c.sdd, quarter - 1.25 * c.ct, 1, "I")
             out += c.p("جانب الدرج", d - TOWER_SIDE_DEPTH, tower, u.drawerUnitCount, "I")
             out += c.p("فيلر", fw, tower, u.drawerUnitCount, c.fillerCode)
-            out += c.p("عرض الدرج", dh - 3, quarter - 8.65 - fw, 2 * dc, "IM")
+            // §٢٤.١٢: القطع الوحيدة اللي بتتقصّ عند الصفر في النوع ده.
+            val drawerW = (quarter - 8.65 - fw).coerceAtLeast(0.0)
+            out += c.p("عرض الدرج", dh - 3, drawerW, 2 * dc, "IM")
             out += c.p("عمق الدرج", dh - 3, d - WARDROBE_DRAWER_DEPTH, 2 * dc, "IM")
-            out += c.p("قاع درج", d - WARDROBE_BOTTOM_D, quarter - 7.05 - fw, dc, "", c.thin)
-            out += c.p("وش الدرج", quarter - 2.85 - fw, dh, dc, "O")
+            out += c.p("قاع درج", d - WARDROBE_BOTTOM_D, drawerW + 1.6, dc, "", c.thin)
+            out += c.p("وش الدرج", (quarter - 2.85 - fw).coerceAtLeast(0.0), dh, dc, "O")
         }
         return out
     }
