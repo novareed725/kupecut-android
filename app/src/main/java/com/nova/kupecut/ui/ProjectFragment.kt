@@ -87,7 +87,7 @@ class ProjectFragment : BaseFragment() {
                     "${i + 1}) ${UnitTypes.labelOf(one.type)}",
                     "${fmt(one.width)} × ${fmt(one.height)} × ${fmt(one.depth)} سم",
                     listOf(
-                        "${t.pieces} قطعة · ${fmt(t.areaM2)} م² · شريط ${fmtM(t.edgeMeters)} م",
+                        "${t.pieces} ${Ui.pieces(t.pieces)} · ${fmt(t.areaM2)} م² · شريط ${fmtM(t.edgeMeters)} م",
                         unitBits(one)
                     ).filter { it.isNotBlank() },
                     parts.mapIndexed { k, part ->
@@ -219,7 +219,7 @@ class ProjectFragment : BaseFragment() {
         if (UnitTypes.hasShelves(u.type)) details += "رفوف ${u.shelfCount}"
         if (UnitTypes.hasDoors(u.type)) details += "ضلف ${u.doorCount}"
         if (UnitTypes.hasDrawers(u.type)) details += "أدراج ${u.drawerCount}"
-        details += "${t.pieces} قطعة"
+        details += "${t.pieces} ${Ui.pieces(t.pieces)}"
         texts.addView(TextView(ctx).apply {
             text = details.joinToString(" · ")
             textSize = 11.5f

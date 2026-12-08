@@ -32,7 +32,7 @@ class ProjectsFragment : BaseFragment() {
         })
 
         content.addView(Ui.card(ctx) {
-            addView(Ui.field(ctx, "ابحث بالاسم أو العميل", query, numeric = false) { v ->
+            addView(Ui.field(ctx, "ابحث بالاسم أو العميل", query, numeric = false, hint = "اكتب اسم المشروع أو العميل") { v ->
                 if (v != query) {
                     query = v
                     refreshList()
@@ -94,7 +94,7 @@ class ProjectsFragment : BaseFragment() {
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         })
         line.addView(TextView(ctx).apply {
-            text = if (p.units.size == 1) "وحدة واحدة" else "${p.units.size} وحدات"
+            text = "${p.units.size} ${Ui.units(p.units.size)}"
             textSize = 12.5f
             setTextColor(ContextCompat.getColor(ctx, R.color.brand_light))
             typeface = Ui.semi(ctx)

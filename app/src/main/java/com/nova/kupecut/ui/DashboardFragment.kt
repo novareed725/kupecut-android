@@ -22,9 +22,9 @@ class DashboardFragment : BaseFragment() {
         val totals = if (last != null) ProjectTotalsCalc.of(settings, last.units) else null
 
         content.addView(Ui.statRow(ctx,
-            Ui.stat(ctx, "مشاريع", Data.projects.size.toString()),
-            Ui.stat(ctx, "وحدات", Data.totalUnits().toString()),
-            Ui.stat(ctx, "قطع", (totals?.pieces ?: 0).toString())
+            Ui.stat(ctx, Ui.projects(Data.projects.size), Data.projects.size.toString()),
+            Ui.stat(ctx, Ui.units(Data.totalUnits()), Data.totalUnits().toString()),
+            Ui.stat(ctx, Ui.pieces(totals?.pieces ?: 0), (totals?.pieces ?: 0).toString())
         ))
 
         if (last == null) {
@@ -44,7 +44,7 @@ class DashboardFragment : BaseFragment() {
                     ctx,
                     last.name.ifBlank { "من غير اسم" },
                     last.client,
-                    "${last.units.size} وحدة"
+                    "${last.units.size} ${Ui.units(last.units.size)}"
                 ))
             }
             lastCard.isClickable = true

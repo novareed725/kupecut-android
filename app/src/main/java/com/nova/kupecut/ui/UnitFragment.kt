@@ -134,7 +134,7 @@ class UnitFragment : BaseFragment() {
                 )
             }
             val notes = mutableListOf(
-                "${parts.sumOf { it.qty }} قطعة · ${fmt(totals.areaM2)} م² · شريط ${fmtM(EdgeMeters.total(parts, waste))} م"
+                "${parts.sumOf { it.qty }} ${Ui.pieces(parts.sumOf { it.qty })} · ${fmt(totals.areaM2)} م² · شريط ${fmtM(EdgeMeters.total(parts, waste))} م"
             )
             unitDetails(u)?.let { notes += it }
             if (warnings.isNotEmpty()) {

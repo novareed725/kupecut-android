@@ -57,6 +57,23 @@ fun fmtM(v: Double): String {
  */
 object Ui {
 
+    /**
+     * صيغة العدد بالعربي: ١ مفرد · ٢ مثنى · ٣–١٠ جمع · ١١+ مفرد.
+     * مثال: 6 وحدات · 40 وحدة · 2 مشروعان.
+     */
+    fun plural(n: Int, one: String, two: String, few: String, many: String): String = when {
+        n == 1 -> one
+        n == 2 -> two
+        n in 3..10 -> few
+        else -> many
+    }
+
+    fun units(n: Int): String = plural(n, "وحدة", "وحدتان", "وحدات", "وحدة")
+
+    fun pieces(n: Int): String = plural(n, "قطعة", "قطعتان", "قطع", "قطعة")
+
+    fun projects(n: Int): String = plural(n, "مشروع", "مشروعان", "مشاريع", "مشروع")
+
     fun bold(ctx: Context): Typeface =
         ResourcesCompat.getFont(ctx, R.font.cairo_bold) ?: Typeface.DEFAULT_BOLD
 
@@ -365,6 +382,7 @@ object Ui {
         label: String,
         value: String,
         numeric: Boolean = true,
+        hint: String? = null,
         onChange: (String) -> Unit
     ): LinearLayout {
         val wrap = LinearLayout(ctx).apply {
@@ -405,6 +423,10 @@ object Ui {
             inputType = if (numeric) InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL else InputType.TYPE_CLASS_TEXT
             setPadding(0, ctx.dp(8), 0, ctx.dp(8))
             minHeight = ctx.dp(44)
+            if (!hint.isNullOrBlank()) {
+                setHint(hint)
+                setHintTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
+            }
         }
         et.doAfterTextChanged { onChange(it?.toString() ?: "") }
         box.addView(et)
