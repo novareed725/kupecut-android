@@ -55,7 +55,7 @@ class PartsEngine(private val s: AppSettings) {
     private val ceilingDrop: Double
         get() = if (s.handleType == AppSettings.HANDLE_HIDDEN_CHASSIS) drop else 0.0
 
-    fun parts(u: UnitSpec): List<Part> = rawParts(u).map { it.copy(name = PartLabels.label(u.type, it.name)) }
+    fun parts(u: UnitSpec): List<Part> = rawParts(u).map { it.copy(name = PartLabels.label(u.type, it.name), type = u.type) }
 
     private fun rawParts(u: UnitSpec): List<Part> = when (u.type) {
         UnitTypes.GROUND -> ground(u, fixed = false)

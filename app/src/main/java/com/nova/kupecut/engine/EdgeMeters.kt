@@ -14,8 +14,25 @@ object EdgeMeters {
     const val EDGE_THICKNESS_CM = 0.2
 
     /** الأجناب اللي بياخدها الكود على قطعة مقاسها w × h (الطول = الضلع الأكبر). */
-    fun sidesOf(code: String, w: Double, h: Double): List<Double> {
-        // §٢٤.١٣: فوق/تحت = العرض، يمين/شمال = الارتفاع — مش الضلع الأكبر.
+    fun sidesOf(code: String, w: Double, h: Double): List<Double> = sidesOf("", "", code, w, h)
+
+    /**
+     * §٢٤.٢٢: الحروف بتيجي من جدول الاستثناءات (نوع، قطعة، كود) الأول وبعده جدول الكود.
+     * فوق/تحت = العرض، يمين/شمال = الارتفاع.
+     */
+    fun sidesOf(type: String, part: String, code: String, w: Double, h: Double): List<Double> =
+        when (EdgeRules.sides(type, part, code)) {
+            "4" -> listOf(w, h, w, h)
+            "3T" -> listOf(w, h, h)
+            "2H" -> listOf(h, h)
+            "H" -> listOf(h)
+            "2W" -> listOf(w, w)
+            "W" -> listOf(w)
+            "2" -> listOf(w, h)
+            else -> emptyList()
+        }
+
+    private fun legacySides(code: String, w: Double, h: Double): List<Double> {
         val long = h
         val short = w
         return when (code.trim().uppercase().replace(Regex("-.*$"), "")) {
@@ -54,7 +71,7 @@ object EdgeMeters {
     /** أمتار الشريط لقطعة واحدة (بالكمية) — من غير أي تقريب. */
     fun meters(part: Part, wasteCm: Double): Double {
         val (w, h) = partDims(part)
-        val sides = sidesOf(part.edge, w, h)
+        val sides = sidesOf(part.type, part.name, part.edge, w, h)
         if (sides.isEmpty()) return 0.0
         val lengthCm = sides.sum()
         return part.qty * ((lengthCm + sides.size * wasteCm) / 100.0)

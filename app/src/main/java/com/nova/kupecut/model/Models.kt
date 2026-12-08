@@ -78,5 +78,7 @@ data class Part(
     val qty: Int,
     val edge: String = "",
     /** سمك القطعة لو الحساب رجّعه (ظهر / مراية خلفية / قاع درج). null = مفيش سمك معروف، ومش بنخترع واحد. */
-    val thickness: Double? = null
+    val thickness: Double? = null,
+    /** نوع الوحدة اللي القطعة دي طالعة منه — محتاجينه لجدول استثناءات الشريط. */
+    val type: String = ""
 )
