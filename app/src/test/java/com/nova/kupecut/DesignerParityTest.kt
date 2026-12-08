@@ -21,14 +21,15 @@ class DesignerParityTest {
 
     @Test
     fun galleryPieceCountsAtDefaultThickness() {
-        val expected = mapOf("t1" to 31, "t2" to 29, "t3" to 27, "t4" to 32, "t5" to 35, "t6" to 31)
+        // النماذج المصرية (§٢٩): ٣١ · ٢٤ · ٣١ · ٣٧ · ٢٨ · ٢٥
+        val expected = mapOf("t1" to 31, "t2" to 24, "t3" to 31, "t4" to 37, "t5" to 28, "t6" to 25)
         var total = 0
         for ((id, n) in expected) {
             val got = count(id, 1.8)
             assertEquals("عدد قطع النموذج $id", n, got)
             total += got
         }
-        assertEquals(185, total)
+        assertEquals(176, total)
     }
 
     @Test

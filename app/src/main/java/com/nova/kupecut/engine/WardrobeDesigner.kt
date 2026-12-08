@@ -75,7 +75,10 @@ class WardrobeDesigner(
         data class Rail(
             override val id: String,
             override val openingId: String,
-            val count: Int = 1
+            val count: Int = 1,
+            /** مكان السكة كنسبة من ارتفاع الفتحة (من فوق)، والمسافة بين السكتين. */
+            val at: Double = 0.34,
+            val gap: Double = 0.44
         ) : Content()
     }
 
@@ -398,56 +401,57 @@ class WardrobeDesigner(
     fun totalPieces(): Int = parts().sumOf { it.qty }
 
     companion object {
-        /** معرض النماذج الستة — نفس بيانات البروتوتايب بالحرف. */
+        /**
+         * معرض النماذج المصرية — بيانات قابلة للتبديل، مش مثبتة في المحرك.
+         * كل الأرقام من مصادر مصرية (§٢٩ في المواصفة). الارتفاع ٢٢٠ والعمق ٦٠
+         * ما عدا الجرار (٦٥) والدريسنج (٢٤٠).
+         */
         fun templates(): List<Template> = listOf(
             Template(
-                "t1", "٣ أقسام كلاسيك", 180.0, 220.0, 60.0, listOf(1.0 / 3, 1.0 / 3, 1.0 / 3),
+                "t1", "١٨٠ · ٤ ضلف مفصلي", 180.0, 220.0, 60.0, listOf(0.5, 0.25, 0.25),
                 listOf(
-                    listOf(Content.Rail("a", "", 1), Content.Shelves("b", "", mode = "ratio", ratios = listOf(0.72))),
-                    listOf(Content.Rail("c", "", 1), Content.Shelves("d", "", mode = "ratio", ratios = listOf(0.5, 0.72))),
-                    listOf(Content.Shelves("e", "", mode = "ratio", ratios = listOf(0.25, 0.5, 0.72)), Content.Drawers("f", "", count = 3, drawerHeight = 20.0, position = "bottom"))
+                    listOf(Content.Shelves("a", "", mode = "ratio", ratios = listOf(0.31)), Content.Rail("b", "", 1, at = 0.34)),
+                    listOf(Content.Shelves("c", "", mode = "ratio", ratios = listOf(0.31, 0.46, 0.61, 0.76)), Content.Drawers("d", "", count = 2, drawerHeight = 20.0, position = "bottom")),
+                    listOf(Content.Shelves("e", "", mode = "ratio", ratios = listOf(0.31)), Content.Rail("f", "", 2, at = 0.34, gap = 0.44), Content.Drawers("g", "", count = 1, drawerHeight = 20.0, position = "bottom"))
                 )
             ),
             Template(
-                "t2", "١٨٠ سم · تعليق مزدوج", 180.0, 220.0, 60.0, listOf(0.5, 0.25, 0.25),
+                "t2", "٢٠٠ · ٤ ضلف", 200.0, 220.0, 60.0, listOf(0.45, 0.3, 0.25),
                 listOf(
-                    listOf(Content.Rail("a", "", 2)),
-                    listOf(Content.Shelves("b", "", mode = "ratio", ratios = listOf(0.2, 0.4, 0.6, 0.8))),
-                    listOf(Content.Drawers("c", "", count = 3, drawerHeight = 20.0, position = "bottom"))
+                    listOf(Content.Shelves("a", "", mode = "ratio", ratios = listOf(0.31)), Content.Rail("b", "", 2, at = 0.34, gap = 0.44)),
+                    listOf(Content.Shelves("c", "", mode = "ratio", ratios = listOf(0.31, 0.46, 0.61)), Content.Drawers("d", "", count = 2, drawerHeight = 20.0, position = "bottom")),
+                    listOf(Content.Shelves("e", "", mode = "ratio", ratios = listOf(0.31)), Content.Rail("f", "", 1, at = 0.34))
                 )
             ),
             Template(
-                "t3", "٢١٠ سم · تعليق طويل", 210.0, 220.0, 60.0, listOf(0.43, 0.29, 0.28),
+                "t3", "٢٤٠ · جرار ٣ ضلف", 240.0, 220.0, 65.0, listOf(0.375, 0.208, 0.417),
                 listOf(
-                    listOf(Content.Rail("a", "", 2)),
-                    listOf(Content.Rail("b", "", 1)),
-                    listOf(Content.Shelves("c", "", mode = "ratio", ratios = listOf(0.3, 0.6)), Content.Drawers("d", "", count = 3, drawerHeight = 20.0, position = "bottom"))
+                    listOf(Content.Shelves("a", "", mode = "ratio", ratios = listOf(0.31)), Content.Rail("b", "", 1, at = 0.34), Content.Drawers("c", "", count = 2, drawerHeight = 20.0, position = "bottom")),
+                    listOf(Content.Shelves("d", "", mode = "ratio", ratios = listOf(0.31, 0.46, 0.61, 0.76))),
+                    listOf(Content.Shelves("e", "", mode = "ratio", ratios = listOf(0.31)), Content.Rail("f", "", 2, at = 0.34, gap = 0.44), Content.Drawers("g", "", count = 1, drawerHeight = 20.0, position = "bottom"))
                 )
             ),
             Template(
-                "t4", "٢٤٠ سم · رفوف وأدراج", 240.0, 220.0, 60.0, listOf(0.375, 0.25, 0.1875, 0.1875),
+                "t4", "٣٠٠ · ٣ وحدات", 300.0, 220.0, 60.0, listOf(1.0 / 3, 1.0 / 3, 1.0 / 3),
                 listOf(
-                    listOf(Content.Rail("a", "", 2)),
-                    listOf(Content.Shelves("b", "", mode = "ratio", ratios = listOf(0.2, 0.4, 0.6, 0.8))),
-                    listOf(Content.Shelves("c", "", mode = "ratio", ratios = listOf(0.3, 0.6))),
-                    listOf(Content.Drawers("d", "", count = 3, drawerHeight = 20.0, position = "bottom"))
+                    listOf(Content.Shelves("a", "", mode = "ratio", ratios = listOf(0.31)), Content.Rail("b", "", 2, at = 0.34, gap = 0.44), Content.Drawers("c", "", count = 2, drawerHeight = 22.0, position = "bottom")),
+                    listOf(Content.Shelves("d", "", mode = "ratio", ratios = listOf(0.31)), Content.Rail("e", "", 1, at = 0.34)),
+                    listOf(Content.Shelves("f", "", mode = "ratio", ratios = listOf(0.31, 0.46, 0.61, 0.76)), Content.Drawers("g", "", count = 2, drawerHeight = 22.0, position = "bottom"))
                 )
             ),
             Template(
-                "t5", "٣٠٠ سم · جدار كامل", 300.0, 220.0, 60.0, listOf(0.3, 0.3, 0.2, 0.2),
+                "t5", "١٦٠ · دولاب ضيق", 160.0, 220.0, 60.0, listOf(0.6, 0.4),
                 listOf(
-                    listOf(Content.Rail("a", "", 2)),
-                    listOf(Content.Rail("b", "", 1)),
-                    listOf(Content.Shelves("c", "", mode = "ratio", ratios = listOf(0.25, 0.5, 0.75))),
-                    listOf(Content.Drawers("d", "", count = 4, drawerHeight = 18.0, position = "bottom"))
+                    listOf(Content.Shelves("a", "", mode = "ratio", ratios = listOf(0.31)), Content.Rail("b", "", 1, at = 0.34)),
+                    listOf(Content.Shelves("c", "", mode = "ratio", ratios = listOf(0.31, 0.46, 0.61)), Content.Drawers("d", "", count = 3, drawerHeight = 20.0, position = "bottom"))
                 )
             ),
             Template(
                 "t6", "دريسنج ٢٢٠", 220.0, 240.0, 60.0, listOf(0.34, 0.33, 0.33),
                 listOf(
-                    listOf(Content.Shelves("a", "", mode = "ratio", ratios = listOf(0.2)), Content.Rail("b", "", 1)),
-                    listOf(Content.Shelves("c", "", mode = "ratio", ratios = listOf(0.2, 0.4, 0.6, 0.8))),
-                    listOf(Content.Rail("d", "", 1), Content.Shelves("e", "", mode = "ratio", ratios = listOf(0.55)), Content.Drawers("f", "", count = 3, drawerHeight = 20.0, position = "bottom"))
+                    listOf(Content.Shelves("a", "", mode = "ratio", ratios = listOf(0.31)), Content.Rail("b", "", 1, at = 0.34), Content.Drawers("c", "", count = 2, drawerHeight = 20.0, position = "bottom")),
+                    listOf(Content.Shelves("d", "", mode = "ratio", ratios = listOf(0.31, 0.46, 0.61, 0.76))),
+                    listOf(Content.Shelves("e", "", mode = "ratio", ratios = listOf(0.31)), Content.Rail("f", "", 2, at = 0.34, gap = 0.44))
                 )
             )
         )
