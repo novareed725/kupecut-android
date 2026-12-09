@@ -63,6 +63,7 @@ class UnitView3D(ctx: Context) : View(ctx) {
         doors = if (UnitTypes.hasDoors(u.type)) u.doorCount else 0
         drawers = if (UnitTypes.hasDrawers(u.type)) u.drawerCount else 0
         shelves = if (UnitTypes.hasShelves(u.type)) u.shelfCount else 0
+        built = false
         invalidate()
     }
 
@@ -220,13 +221,27 @@ class UnitView3D(ctx: Context) : View(ctx) {
 
     // ===== الرسم =====
 
-    private val sx = FloatArray(12)
-    private val sy = FloatArray(12)
-    private val depth = FloatArray(12)
+    // مساحات الرسم بتكبر مع عدد الأوجه (مش ثابتة على ٣ أوجه)
+    private var sx = FloatArray(0)
+    private var sy = FloatArray(0)
+    private var depth = FloatArray(0)
+
+    /** الوحدة اتبنت مرة واحدة؛ السحب بيعيد الرسم بس مش البناء. */
+    private var built = false
 
     override fun onDraw(canvas: Canvas) {
         if (width == 0 || height == 0) return
-        build()
+        if (!built) {
+            build()
+            built = true
+        }
+        val quadCount = quads.size
+        if (quadCount == 0) return
+        if (sx.size < quadCount * 4) {
+            sx = FloatArray(quadCount * 4)
+            sy = FloatArray(quadCount * 4)
+            depth = FloatArray(quadCount * 4)
+        }
 
         val ay = Math.toRadians(yaw)
         val ax = Math.toRadians(pitch)
