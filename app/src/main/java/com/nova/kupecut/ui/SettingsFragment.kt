@@ -13,6 +13,7 @@ import com.google.android.material.switchmaterial.SwitchMaterial
 import com.nova.kupecut.data.AppSettings
 import com.nova.kupecut.data.BoardType
 import com.nova.kupecut.data.BoardTypesStore
+import com.nova.kupecut.data.DemoData
 import com.nova.kupecut.data.SettingsStore
 import com.nova.kupecut.engine.EdgeLetter
 
@@ -110,6 +111,20 @@ class SettingsFragment : BaseFragment() {
                 })
             }
         })
+
+        // بيانات تجريبية: الزرع من مفتاح واحد في الكود، والمسح من هنا
+        if (DemoData.ENABLED) {
+            content.addView(Ui.card(ctx) {
+                addView(Ui.label(ctx, "البيانات التجريبية"))
+                addView(Ui.sub(ctx, "المشاريع التجريبية بتتزرع تلقائيًا لو مفيش. مشاريعك مش بتتأثر، والمسح بيشيل التجريبية بس."))
+                addView(Ui.kv(ctx, "المشاريع التجريبية الحالية", DemoData.count().toString()))
+                addView(Ui.button(ctx, "امسح البيانات التجريبية", primary = false) {
+                    val n = DemoData.removeAll(ctx)
+                    content.addView(Ui.kv(ctx, "اتشال", n.toString()))
+                    rerender()
+                })
+            })
+        }
 
         content.addView(Ui.button(ctx, "استعادة القيم الافتراضية", primary = false) {
             SettingsStore.reset(ctx)

@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import com.nova.kupecut.R
 import com.nova.kupecut.data.Data
+import com.nova.kupecut.data.DemoData
 import com.nova.kupecut.data.Prefs
 import com.nova.kupecut.data.ProjectStatus
 import com.nova.kupecut.engine.UnitTypes
@@ -52,12 +53,17 @@ class MainActivity : AppCompatActivity() {
         }
         row(R.id.rowProjects) { open(ProjectsFragment()) }
         row(R.id.rowCutting) {
-            val p = Data.projects.firstOrNull()
+            // الأولوية لمشروع «تقطيع جاهز للتجربة» اللي في البيانات التجريبية
+            val p = Data.projects.firstOrNull { it.name == DemoData.CUTTING_PROJECT }
+                ?: Data.projects.firstOrNull()
             if (p == null) open(SoonFragment.newInstance("التقطيع"))
             else open(CutFragment.forProject(p.id))
         }
         row(R.id.rowDesigner) { open(DesignerFragment()) }
         row(R.id.rowSettings) { open(SettingsFragment()) }
+
+        // بيانات تجريبية جاهزة (مفتاح واحد في DemoData.ENABLED) — مش بتلمس مشاريع المستخدم
+        DemoData.seedIfNeeded(this)
 
         if (savedInstanceState == null) {
             if (intent.getBooleanExtra("seed", false)) seedDemo()
