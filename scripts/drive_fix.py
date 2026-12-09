@@ -151,7 +151,7 @@ def main():
 
     # ٧) إعدادات الشريط بالحروف
     if go("إعداداتالتقطيع", "إعداداتالتقطيع"):
-        for i in range(4):
+        for i in range(7):
             scroll()
         screencap("x-30-settings-edge")
         scroll()
