@@ -1,12 +1,20 @@
 package com.nova.kupecut.ui
 
 import android.content.Context
+import android.view.Gravity
 import android.view.View
+import android.view.ViewGroup
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
+import com.nova.kupecut.R
 import com.google.android.material.switchmaterial.SwitchMaterial
 import com.nova.kupecut.data.AppSettings
 import com.nova.kupecut.data.BoardType
 import com.nova.kupecut.data.BoardTypesStore
 import com.nova.kupecut.data.SettingsStore
+import com.nova.kupecut.engine.EdgeLetter
 
 /** إعدادات التقطيع: نفس مفاتيح الموقع وقيمها الافتراضية. */
 class SettingsFragment : BaseFragment() {
@@ -75,21 +83,32 @@ class SettingsFragment : BaseFragment() {
 
         content.addView(Ui.card(ctx) {
             addView(Ui.label(ctx, "٥) لصق الشريط لكل جزء"))
-            addView(Ui.sub(ctx, "الرموز زي الموقع: I شريط طول · II شريط ٢ طول · O داير · OM داير + مفحار · IM طول + مفحار عكس."))
-            addView(Ui.field(ctx, "قاعدة سفلية", s.edgeMapGroundBase, numeric = false) { s.edgeMapGroundBase = it; persist() })
-            addView(Ui.field(ctx, "قاعدة/برنيطة علوية", s.edgeMapWallBase, numeric = false) { s.edgeMapWallBase = it; persist() })
-            addView(Ui.field(ctx, "مراية أمامية", s.edgeMapFrontMirror, numeric = false) { s.edgeMapFrontMirror = it; persist() })
-            addView(Ui.field(ctx, "مراية خلفية", s.edgeMapBackMirror, numeric = false) { s.edgeMapBackMirror = it; persist() })
-            addView(Ui.field(ctx, "جانبين أرضي", s.edgeMapGroundSides, numeric = false) { s.edgeMapGroundSides = it; persist() })
-            addView(Ui.field(ctx, "جانبين علوي", s.edgeMapWallSides, numeric = false) { s.edgeMapWallSides = it; persist() })
-            addView(Ui.field(ctx, "ضلف", s.edgeMapDoor, numeric = false) { s.edgeMapDoor = it; persist() })
-            addView(Ui.field(ctx, "جنب عيرة", s.edgeMapDummySide, numeric = false) { s.edgeMapDummySide = it; persist() })
-            addView(Ui.field(ctx, "رف", s.edgeMapShelf, numeric = false) { s.edgeMapShelf = it; persist() })
-            addView(Ui.field(ctx, "عرض الدرج", s.edgeMapDrawerWidth, numeric = false) { s.edgeMapDrawerWidth = it; persist() })
-            addView(Ui.field(ctx, "عمق الدرج", s.edgeMapDrawerDepth, numeric = false) { s.edgeMapDrawerDepth = it; persist() })
-            addView(Ui.field(ctx, "مراية تركيب", s.edgeMapInstallationMirror, numeric = false) { s.edgeMapInstallationMirror = it; persist() })
-            addView(Ui.field(ctx, "جزء ثابت", s.edgeMapFixedPart, numeric = false) { s.edgeMapFixedPart = it; persist() })
-            addView(Ui.field(ctx, "حشوة (فيلر)", s.edgeMapFiller, numeric = false) { s.edgeMapFiller = it; persist() })
+            addView(Ui.sub(ctx, EdgeLetter.RULE))
+            addView(Ui.sub(ctx, "دوس على أي جزء عشان تغيّر حرفه. تحت كل جزء حرفه الحالي والافتراضي."))
+            val def = AppSettings()
+            val fields = listOf(
+                EdgeField("قاعدة سفلية", { s.edgeMapGroundBase }, def.edgeMapGroundBase) { v -> s.edgeMapGroundBase = v },
+                EdgeField("قاعدة/برنيطة علوية", { s.edgeMapWallBase }, def.edgeMapWallBase) { v -> s.edgeMapWallBase = v },
+                EdgeField("مراية أمامية", { s.edgeMapFrontMirror }, def.edgeMapFrontMirror) { v -> s.edgeMapFrontMirror = v },
+                EdgeField("مراية خلفية", { s.edgeMapBackMirror }, def.edgeMapBackMirror) { v -> s.edgeMapBackMirror = v },
+                EdgeField("جانبين أرضي", { s.edgeMapGroundSides }, def.edgeMapGroundSides) { v -> s.edgeMapGroundSides = v },
+                EdgeField("جانبين علوي", { s.edgeMapWallSides }, def.edgeMapWallSides) { v -> s.edgeMapWallSides = v },
+                EdgeField("ضلف", { s.edgeMapDoor }, def.edgeMapDoor) { v -> s.edgeMapDoor = v },
+                EdgeField("جنب عيرة", { s.edgeMapDummySide }, def.edgeMapDummySide) { v -> s.edgeMapDummySide = v },
+                EdgeField("رف", { s.edgeMapShelf }, def.edgeMapShelf) { v -> s.edgeMapShelf = v },
+                EdgeField("عرض الدرج", { s.edgeMapDrawerWidth }, def.edgeMapDrawerWidth) { v -> s.edgeMapDrawerWidth = v },
+                EdgeField("عمق الدرج", { s.edgeMapDrawerDepth }, def.edgeMapDrawerDepth) { v -> s.edgeMapDrawerDepth = v },
+                EdgeField("مراية تركيب", { s.edgeMapInstallationMirror }, def.edgeMapInstallationMirror) { v -> s.edgeMapInstallationMirror = v },
+                EdgeField("جزء ثابت", { s.edgeMapFixedPart }, def.edgeMapFixedPart) { v -> s.edgeMapFixedPart = v },
+                EdgeField("حشوة (فيلر)", { s.edgeMapFiller }, def.edgeMapFiller) { v -> s.edgeMapFiller = v }
+            )
+            fields.forEach { f ->
+                addView(edgeRow(ctx, f.label, f.get(), f.def) { letter ->
+                    f.set(EdgeLetter.codeFor(letter))
+                    persist()
+                    rerender()
+                })
+            }
         })
 
         content.addView(Ui.button(ctx, "استعادة القيم الافتراضية", primary = false) {
@@ -140,6 +159,77 @@ class SettingsFragment : BaseFragment() {
             setter(v.toDoubleOrNull() ?: 0.0)
             persist()
         }
+
+    /** حقل شريط: الاسم، والقيمة الحالية، والافتراضي اللي التطبيق بيتسلم بيه. */
+    private data class EdgeField(
+        val label: String,
+        val get: () -> String,
+        val def: String,
+        val set: (String) -> Unit
+    )
+
+    /** سطر شريط بحرف واحد، والدوس عليه بيفتح الخمس حالات. */
+    private fun edgeRow(
+        ctx: Context,
+        label: String,
+        code: String,
+        defCode: String,
+        onPick: (String) -> Unit
+    ): View {
+        val letter = EdgeLetter.ofCode(code)
+        val defLetter = EdgeLetter.ofCode(defCode)
+        val wrap = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(0, ctx.dp(8), 0, ctx.dp(8))
+            isClickable = true
+            setOnClickListener {
+                val letters = EdgeLetter.options.map { it.first }.toTypedArray()
+                val titles = EdgeLetter.options.map { it.second }.toTypedArray()
+                AlertDialog.Builder(ctx)
+                    .setTitle(label)
+                    .setSingleChoiceItems(titles, letters.indexOf(letter)) { d, which ->
+                        d.dismiss()
+                        onPick(letters[which])
+                    }
+                    .setNegativeButton("إلغاء", null)
+                    .show()
+            }
+        }
+        val row = LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        row.addView(TextView(ctx).apply {
+            text = label
+            textSize = 15f
+            setTextColor(ContextCompat.getColor(ctx, R.color.ink))
+            typeface = Ui.regular(ctx)
+            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+        })
+        row.addView(TextView(ctx).apply {
+            text = letter
+            textSize = 15f
+            typeface = Ui.bold(ctx)
+            gravity = Gravity.CENTER
+            setTextColor(ContextCompat.getColor(ctx, R.color.on_brand))
+            background = Ui.rounded(ctx, ContextCompat.getColor(ctx, R.color.brand), 9)
+            layoutParams = LinearLayout.LayoutParams(ctx.dp(34), ctx.dp(30)).apply { marginEnd = ctx.dp(8) }
+        })
+        row.addView(TextView(ctx).apply {
+            text = "‹"
+            textSize = 18f
+            setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
+        })
+        wrap.addView(row)
+        wrap.addView(TextView(ctx).apply {
+            text = EdgeLetter.label(letter) + " · الافتراضي: " + defLetter + " (" + EdgeLetter.label(defLetter) + ")"
+            textSize = 12f
+            setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
+            typeface = Ui.regular(ctx)
+            setPadding(0, ctx.dp(3), 0, 0)
+        })
+        return wrap
+    }
 
     private fun persist() = SettingsStore.save(requireContext(), s)
 }

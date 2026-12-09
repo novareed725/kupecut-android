@@ -16,6 +16,7 @@ import com.nova.kupecut.data.BoardType
 import com.nova.kupecut.data.BoardTypesStore
 import com.nova.kupecut.data.Data
 import com.nova.kupecut.data.SettingsStore
+import com.nova.kupecut.engine.EdgeLetter
 import com.nova.kupecut.engine.EdgeMeters
 import com.nova.kupecut.engine.PartWarnings
 import com.nova.kupecut.engine.PartsEngine
@@ -24,7 +25,8 @@ import com.nova.kupecut.engine.UnitTypes
 import com.nova.kupecut.model.UnitSpec
 
 /**
- * صفحة الوحدة: كارت رأس بالمقاس، ٣ مربعات إحصائية، رسمة 2D، وبعدها كل قطعة في كارت لوحدها.
+ * صفحة الوحدة: كارت رأس بالمقاس، خانات المقاسات، خامات الوحدة، الرسمة (خطوط أو مجسّم)،
+ * وبعدها كل قطعة في كارت لوحدها.
  */
 class UnitFragment : BaseFragment() {
 
@@ -41,6 +43,9 @@ class UnitFragment : BaseFragment() {
 
     private val projectId: String get() = requireArguments().getString(ARG_ID) ?: ""
     private val unitIndex: Int get() = requireArguments().getInt(ARG_INDEX, -1)
+
+    /** وضع الرسمة: خطوط ٢د (الأساسي) أو مجسّم بيتلف بالإصبع. */
+    private var threeD = false
 
     override fun build() {
         val ctx: Context = requireContext()
@@ -59,63 +64,48 @@ class UnitFragment : BaseFragment() {
         val totals = ProjectTotalsCalc.of(settings, listOf(u))
 
         content.addView(headerCard(ctx, u))
-        // أربع خانات صغيرة زي الموقع: العرض · الارتفاع · العمق · عدد الأدراج
-        val rowA = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL }
-        val rowB = LinearLayout(ctx).apply {
-            orientation = LinearLayout.HORIZONTAL
-            setPadding(0, ctx.dp(8), 0, ctx.dp(12))
-        }
-        fun cell(label: String, value: String): View {
-            val box = LinearLayout(ctx).apply {
-                orientation = LinearLayout.VERTICAL
-                background = Ui.rounded(ctx, ContextCompat.getColor(ctx, R.color.surface_alt), 12)
-                setPadding(ctx.dp(10), ctx.dp(8), ctx.dp(10), ctx.dp(8))
-                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
-            }
-            box.addView(TextView(ctx).apply {
-                text = label
-                textSize = 11f
-                setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
-                typeface = Ui.regular(ctx)
-            })
-            box.addView(TextView(ctx).apply {
-                text = value
-                textSize = 15f
-                setTextColor(ContextCompat.getColor(ctx, R.color.ink))
-                typeface = Ui.bold(ctx)
-                fontFeatureSettings = "tnum"
-                setPadding(0, ctx.dp(2), 0, 0)
-            })
-            return box
-        }
-        val drawers = if (UnitTypes.hasDrawers(u.type)) u.drawerCount.toString() else "—"
-        rowA.addView(cell("العرض", fmt(u.width) + " سم"))
-        rowA.addView(View(ctx).apply { layoutParams = LinearLayout.LayoutParams(ctx.dp(8), 1) })
-        rowA.addView(cell("الارتفاع", fmt(u.height) + " سم"))
-        rowB.addView(cell("العمق", fmt(u.depth) + " سم"))
-        rowB.addView(View(ctx).apply { layoutParams = LinearLayout.LayoutParams(ctx.dp(8), 1) })
-        rowB.addView(cell("عدد الأدراج", drawers))
-        content.addView(rowA)
-        content.addView(rowB)
+        content.addView(sizeCells(ctx, u))
 
         content.addView(Ui.card(ctx) {
-            addView(Ui.cardTitle(ctx, "رسمة الوحدة — أمامي"))
+            val head = LinearLayout(ctx).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+            }
+            head.addView(
+                Ui.cardTitle(ctx, if (threeD) "رسمة الوحدة — مجسّم" else "رسمة الوحدة — أمامي").apply {
+                    layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+                }
+            )
+            head.addView(viewToggle(ctx))
+            addView(head)
             addView(TextView(ctx).apply {
-                text = "${fmt(u.width)} × ${fmt(u.height)} × ${fmt(u.depth)} سم — للتوضيح بس."
+                text = if (threeD) "اسحب بإصبعك حوالين الوحدة: أفقي = لف، ورأسي = ميل. ضغطة واحدة ترجّع الزاوية."
+                else "${fmt(u.width)} × ${fmt(u.height)} × ${fmt(u.depth)} سم — للتوضيح بس."
                 textSize = 13f
                 setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
                 typeface = Ui.regular(ctx)
                 fontFeatureSettings = "tnum"
                 setPadding(0, ctx.dp(4), 0, ctx.dp(10))
             })
-            val img = ImageView(ctx)
-            img.layoutParams = LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ctx.dp(210)
-            )
-            img.scaleType = ImageView.ScaleType.FIT_CENTER
-            img.setImageBitmap(UnitDrawing.bitmap(ctx, u, settings, ctx.dp(330), ctx.dp(210), dark = true))
-            addView(img)
+            if (threeD) {
+                val model = UnitView3D(ctx)
+                model.setUnit(u)
+                model.layoutParams = LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ctx.dp(260)
+                )
+                addView(model)
+            } else {
+                val img = ImageView(ctx)
+                img.layoutParams = LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ctx.dp(210)
+                )
+                img.scaleType = ImageView.ScaleType.FIT_CENTER
+                img.setImageBitmap(UnitDrawing.bitmap(ctx, u, settings, ctx.dp(330), ctx.dp(210), dark = true))
+                addView(img)
+            }
         })
+
+        content.addView(materialsCard(ctx, u))
 
         content.addView(Ui.section(ctx, "قائمة القطع"))
         if (parts.isEmpty()) {
@@ -132,16 +122,24 @@ class UnitFragment : BaseFragment() {
         content.addView(Ui.card(ctx) {
             addView(Ui.cardTitle(ctx, "شريط الحافة"))
             addView(Ui.sub(ctx, "الهدر ${fmt(waste)} سم لكل جنب مشرّط، والمفحار مش بيضيف أمتار."))
+            addView(Ui.sub(ctx, EdgeLetter.RULE))
             val byCode = EdgeMeters.byCode(parts, waste)
             if (byCode.isEmpty()) {
                 addView(Ui.sub(ctx, "مفيش أجزاء عليها شريط."))
             } else {
-                byCode.toList().sortedByDescending { it.second }.forEach { (code, m) ->
-                    addView(Ui.kv(ctx, "${EdgeMeters.describe(code)} (م)", fmtM(m)))
+                // كل حرف لوحده: O · U · F · I — مجموع أمتار الحرف
+                val byLetter = linkedMapOf<String, Double>()
+                byCode.forEach { (code, m) ->
+                    val letter = EdgeLetter.ofCode(code)
+                    byLetter[letter] = (byLetter[letter] ?: 0.0) + m
                 }
+                byLetter.toList()
+                    .sortedBy { EdgeLetter.options.map { o -> o.first }.indexOf(it.first) }
+                    .forEach { (letter, m) ->
+                        addView(Ui.kv(ctx, "شريط $letter (${EdgeLetter.label(letter)}) — م", fmtM(m)))
+                    }
                 addView(Ui.divider(ctx))
                 addView(Ui.kv(ctx, "إجمالي الشريط (م)", fmtM(EdgeMeters.total(parts, waste))))
-                addView(Ui.sub(ctx, "العرض هو الطول في الورقة، والارتفاع هو العرض."))
                 addView(Ui.kv(ctx, "عدد الأجناب المشرّطة", EdgeMeters.totalSides(parts).toString()))
             }
         })
@@ -155,13 +153,14 @@ class UnitFragment : BaseFragment() {
                     fmt(part.width),
                     fmt(part.height),
                     part.qty.toString(),
-                    EdgeMeters.describe(part.edge)
+                    "شريط " + EdgeLetter.ofPart(part)
                 )
             }
             val notes = mutableListOf(
                 "${parts.sumOf { it.qty }} ${Ui.pieces(parts.sumOf { it.qty })} · ${fmt(totals.areaM2)} م² · شريط ${fmtM(EdgeMeters.total(parts, waste))} م"
             )
             unitDetails(u)?.let { notes += it }
+            materialsLine(ctx, u)?.let { notes += it }
             if (warnings.isNotEmpty()) {
                 notes += "${PartWarnings.MARK} = مقاس غير منطقي — الأرقام زي ما هي، مفيش أي تغيير في الحساب"
             }
@@ -177,7 +176,7 @@ class UnitFragment : BaseFragment() {
                     PdfExport.Column("العرض", 0.9f),
                     PdfExport.Column("الارتفاع", 0.9f),
                     PdfExport.Column("الكمية", 0.8f),
-                    PdfExport.Column("شريط الحافة", 2.0f)
+                    PdfExport.Column("شريط", 1.1f)
                 ),
                 listOf(
                     PdfExport.Block(
@@ -192,7 +191,6 @@ class UnitFragment : BaseFragment() {
             )
             (activity as? MainActivity)?.push(PdfPreviewFragment.newInstance(file.absolutePath, "أجزاء الوحدة"))
         })
-
 
         // سمك الوحدة: محفوظ وقت الإنشاء، و«تحديث الإعدادات» جوه الوحدة بس
         val savedMm = u.boardThicknessMm
@@ -219,6 +217,137 @@ class UnitFragment : BaseFragment() {
             (activity as? MainActivity)?.push(CutFragment.quick(projectId, unitIndex))
         })
         content.addView(Ui.space(ctx, 8))
+    }
+
+    // ===== خانات المقاسات =====
+
+    /** خانات المقاسات: العرض · الارتفاع · العمق، وعدد الأدراج بس للوحدة اللي فيها أدراج. */
+    private fun sizeCells(ctx: Context, u: UnitSpec): View {
+        val cells = mutableListOf(
+            "العرض" to fmt(u.width) + " سم",
+            "الارتفاع" to fmt(u.height) + " سم",
+            "العمق" to fmt(u.depth) + " سم"
+        )
+        if (UnitTypes.hasDrawers(u.type) && u.drawerCount > 0) {
+            cells += "عدد الأدراج" to u.drawerCount.toString()
+        }
+        val wrap = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
+        cells.chunked(2).forEach { pair ->
+            val row = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL }
+            pair.forEachIndexed { i, c ->
+                if (i > 0) row.addView(View(ctx).apply { layoutParams = LinearLayout.LayoutParams(ctx.dp(8), 1) })
+                row.addView(cell(ctx, c.first, c.second))
+            }
+            // خانة لوحدها في آخر سطر بتاخد نص العرض زي التانية بالظبط
+            if (pair.size == 1) {
+                row.addView(View(ctx).apply { layoutParams = LinearLayout.LayoutParams(0, 1, 1f) })
+            }
+            row.setPadding(0, 0, 0, ctx.dp(8))
+            wrap.addView(row)
+        }
+        wrap.setPadding(0, 0, 0, ctx.dp(4))
+        return wrap
+    }
+
+    private fun cell(ctx: Context, label: String, value: String): View {
+        val box = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            background = Ui.rounded(ctx, ContextCompat.getColor(ctx, R.color.surface_alt), 12)
+            setPadding(ctx.dp(10), ctx.dp(8), ctx.dp(10), ctx.dp(8))
+            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+        }
+        box.addView(TextView(ctx).apply {
+            text = label
+            textSize = 11f
+            setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
+            typeface = Ui.regular(ctx)
+        })
+        box.addView(TextView(ctx).apply {
+            text = value
+            textSize = 19f
+            setTextColor(ContextCompat.getColor(ctx, R.color.numbers))
+            typeface = Ui.bold(ctx)
+            fontFeatureSettings = "tnum"
+            setPadding(0, ctx.dp(2), 0, 0)
+        })
+        return box
+    }
+
+    /** زرار واحد بيبدّل الرسمة بين الخطوط والمجسّم. */
+    private fun viewToggle(ctx: Context): View = TextView(ctx).apply {
+        text = if (threeD) "خطوط 2D" else "مجسّم 3D"
+        textSize = 13f
+        typeface = Ui.semi(ctx)
+        setTextColor(ContextCompat.getColor(ctx, R.color.on_brand))
+        background = Ui.rounded(ctx, ContextCompat.getColor(ctx, R.color.brand), 18)
+        setPadding(ctx.dp(14), ctx.dp(8), ctx.dp(14), ctx.dp(8))
+        isClickable = true
+        setOnClickListener {
+            threeD = !threeD
+            rerender()
+        }
+    }
+
+    // ===== الخامات =====
+
+    /** خامة وسُمك الشاسيه والضلف والظهر — من أنواع الألواح اللي الوحدة بتشاور عليها. */
+    private fun materialsCard(ctx: Context, u: UnitSpec): View = Ui.card(ctx) {
+        addView(Ui.cardTitle(ctx, "خامات الوحدة"))
+        addView(Ui.sub(ctx, "الخامة والسُمك لكل جزء: الشاسيه والضلف والظهر."))
+        val types = BoardTypesStore.load(ctx).associateBy { it.id }
+        val rows = listOf(
+            "الشاسيه" to u.chassisBoardType,
+            "الضلف" to u.doorBoardType,
+            "الظهر" to u.backBoardType
+        )
+        rows.forEachIndexed { i, (label, id) ->
+            if (i > 0) addView(Ui.divider(ctx))
+            val t = types[id] ?: types[BoardType.DEFAULT_ID] ?: BoardType.basic()
+            val row = LinearLayout(ctx).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(0, ctx.dp(6), 0, ctx.dp(6))
+            }
+            row.addView(TextView(ctx).apply {
+                text = label
+                textSize = 13.5f
+                setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
+                typeface = Ui.regular(ctx)
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+            })
+            val col = LinearLayout(ctx).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.END
+            }
+            col.addView(TextView(ctx).apply {
+                text = t.name
+                textSize = 16f
+                setTextColor(ContextCompat.getColor(ctx, R.color.ink))
+                typeface = Ui.semi(ctx)
+                gravity = Gravity.END
+            })
+            col.addView(TextView(ctx).apply {
+                text = t.sizeLabel + " · " + BoardType.num(t.effectiveThicknessMm) + " مم"
+                textSize = 12.5f
+                setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
+                typeface = Ui.regular(ctx)
+                gravity = Gravity.END
+                fontFeatureSettings = "tnum"
+            })
+            row.addView(col)
+            addView(row)
+        }
+    }
+
+    /** سطر الخامات للـPDF. */
+    private fun materialsLine(ctx: Context, u: UnitSpec): String? {
+        val types = BoardTypesStore.load(ctx).associateBy { it.id }
+        fun of(id: String): String {
+            val t = types[id] ?: types[BoardType.DEFAULT_ID] ?: BoardType.basic()
+            return t.name + " " + BoardType.num(t.effectiveThicknessMm) + " مم"
+        }
+        return "الشاسيه: " + of(u.chassisBoardType) + " · الضلف: " + of(u.doorBoardType) +
+            " · الظهر: " + of(u.backBoardType)
     }
 
     /** سطر تفاصيل الوحدة (رفوف/ضلف/ثابت/أدراج) — بيرجع null لو مفيش حاجة. */
@@ -288,7 +417,7 @@ class UnitFragment : BaseFragment() {
     }
 
     /**
-     * كارت القطعة: اسم القطعة والكمية فوق، والمقاس الكبير في النص، وتحته الشريط والسمك لو موجود.
+     * كارت القطعة: اسم القطعة والكمية فوق، والمقاس الكبير في النص، وتحته حرف الشريط والسمك لو موجود.
      * مفيش خانة «اتقطعت» هنا — اتشالت بقرار إبراهيم.
      */
     private fun partCard(
@@ -326,6 +455,24 @@ class UnitFragment : BaseFragment() {
             typeface = Ui.bold(ctx)
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         })
+        // حرف الشريط جنب الكمية: O · U · F · I · —
+        val letter = EdgeLetter.ofPart(part)
+        top.addView(TextView(ctx).apply {
+            text = "شريط $letter"
+            textSize = 12f
+            setTextColor(ContextCompat.getColor(ctx, if (letter == EdgeLetter.NONE) R.color.ink_soft else R.color.brand_light))
+            typeface = Ui.semi(ctx)
+            background = Ui.rounded(
+                ctx,
+                ContextCompat.getColor(ctx, if (letter == EdgeLetter.NONE) R.color.surface_alt else R.color.brand_soft),
+                10
+            )
+            setPadding(ctx.dp(8), ctx.dp(3), ctx.dp(8), ctx.dp(3))
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { marginEnd = ctx.dp(8) }
+        })
         top.addView(TextView(ctx).apply {
             text = "×${part.qty}"
             textDirection = View.TEXT_DIRECTION_LTR
@@ -348,21 +495,19 @@ class UnitFragment : BaseFragment() {
         })
 
         val details = mutableListOf<String>()
-        // القطعة اللي مالهاش شريط بتقول «مفيش شريط» وبس — مفيش أمتار صفر جنبها
-        if (part.edge.isBlank()) {
-            details += "مفيش شريط"
-        } else {
-            details += EdgeMeters.describe(part.edge)
+        if (letter != EdgeLetter.NONE) {
             details += "شريط ${fmtM(EdgeMeters.meters(part, waste))} م"
         }
         part.thickness?.let { details += "سمك ${fmt(it)} سم" }
-        inner.addView(TextView(ctx).apply {
-            text = details.joinToString(" · ")
-            textSize = 13f
-            setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
-            typeface = Ui.regular(ctx)
-            setPadding(0, ctx.dp(4), 0, 0)
-        })
+        if (details.isNotEmpty()) {
+            inner.addView(TextView(ctx).apply {
+                text = details.joinToString(" · ")
+                textSize = 13f
+                setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
+                typeface = Ui.regular(ctx)
+                setPadding(0, ctx.dp(4), 0, 0)
+            })
+        }
 
         if (warning != null) {
             inner.addView(TextView(ctx).apply {

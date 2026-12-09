@@ -3,6 +3,7 @@ package com.nova.kupecut.ui
 import android.content.pm.ApplicationInfo
 import android.os.Bundle
 import android.view.View
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
@@ -23,20 +24,40 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
         drawer = findViewById(R.id.drawer)
 
+        // زرار الرجوع: يقفل القايمة لو مفتوحة، وبعدها يرجّع خطوة واحدة، وبعدها يرجع
+        // للوحة التحكم، وبعدها بس يقفل التطبيق
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                when {
+                    drawer.isDrawerOpen(androidx.core.view.GravityCompat.END) -> drawer.closeDrawers()
+                    supportFragmentManager.backStackEntryCount > 0 -> supportFragmentManager.popBackStack()
+                    else -> {
+                        val current = supportFragmentManager.findFragmentById(R.id.container)
+                        if (current !is DashboardFragment) showRoot(DashboardFragment()) else {
+                            isEnabled = false
+                            onBackPressedDispatcher.onBackPressed()
+                            isEnabled = true
+                        }
+                    }
+                }
+            }
+        })
+
+        // سطور القايمة بتفتح الشاشة فوق اللي إحنا فيها، فالرجوع بيرجّع خطوة واحدة بس
         fun row(id: Int, f: () -> Unit) {
             findViewById<View>(id).setOnClickListener {
                 drawer.closeDrawers()
                 f()
             }
         }
-        row(R.id.rowProjects) { showRoot(ProjectsFragment()) }
+        row(R.id.rowProjects) { open(ProjectsFragment()) }
         row(R.id.rowCutting) {
             val p = Data.projects.firstOrNull()
-            if (p == null) showRoot(SoonFragment.newInstance("التقطيع"))
-            else showRoot(CutFragment.forProject(p.id))
+            if (p == null) open(SoonFragment.newInstance("التقطيع"))
+            else open(CutFragment.forProject(p.id))
         }
-        row(R.id.rowDesigner) { showRoot(DesignerFragment()) }
-        row(R.id.rowSettings) { showRoot(SettingsFragment()) }
+        row(R.id.rowDesigner) { open(DesignerFragment()) }
+        row(R.id.rowSettings) { open(SettingsFragment()) }
 
         if (savedInstanceState == null) {
             if (intent.getBooleanExtra("seed", false)) seedDemo()
@@ -87,6 +108,17 @@ class MainActivity : AppCompatActivity() {
         }
         Data.save(this)
         Prefs.setLastProjectId(this, p.id)
+    }
+
+    /**
+     * فتح شاشة من القايمة الجانبية: بتتحط فوق اللي إحنا فيه،
+     * فالرجوع بيرجّع للشاشة اللي قبلها مش بيقفل التطبيق.
+     */
+    fun open(f: Fragment) {
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.container, f)
+            .addToBackStack(null)
+            .commit()
     }
 
     fun showRoot(f: Fragment) {

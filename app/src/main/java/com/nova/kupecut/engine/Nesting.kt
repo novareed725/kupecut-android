@@ -81,7 +81,11 @@ object Nesting {
         val unplaced: List<Unplaced>,
         val pieceCount: Int,
         val boardW: Int,
-        val boardH: Int
+        val boardH: Int,
+        /** عدد الترتيبات اللي اتجرّبت في حلقة التحسين. */
+        val attempts: Int = 0,
+        /** الوقت اللي أخده التحسين بالميلي ثانية. */
+        val elapsedMs: Long = 0
     ) {
         val sheetCount: Int get() = sheets.size
         val boardAreaMm2: Long get() = sheets.size.toLong() * boardW * boardH
@@ -128,7 +132,14 @@ object Nesting {
      * توزيع قطع نوع لوح واحد.
      * @param budgetMs مدة التحسين بالميلي ثانية. صفر = محاولة واحدة بالترتيب الحتمي.
      */
-    fun nest(pieces: List<Piece>, board: Board, budgetMs: Long = 2500L, seed: Long = 20261208L): Result {
+    fun nest(
+        pieces: List<Piece>,
+        board: Board,
+        budgetMs: Long = 2500L,
+        seed: Long = 20261208L,
+        /** السماح بدوران القطعة ٩٠° — مفتاح في شاشة التقطيع، والافتراضي زي الأول (مسموح). */
+        allowRotate: Boolean = true
+    ): Result {
         val items = mutableListOf<Item>()
         for (p in pieces) {
             if (p.qty <= 0) continue
@@ -136,32 +147,45 @@ object Nesting {
         }
         if (items.isEmpty()) return Result(board.typeId, emptyList(), emptyList(), 0, board.wMm, board.hMm)
 
-        val neverFits = items.filter { !fits(it, board) }
+        val neverFits = items.filter { !fits(it, board, allowRotate) }
             .map { Unplaced(it.piece.label, it.piece.unitNo, it.w, it.h, "أكبر من اللوح") }
-        val candidates = items.filter { fits(it, board) }
+        val candidates = items.filter { fits(it, board, allowRotate) }
         if (candidates.isEmpty()) {
             return Result(board.typeId, emptyList(), neverFits, 0, board.wMm, board.hMm)
         }
 
+        val started = System.currentTimeMillis()
         val base = orderDeterministic(candidates)
-        var best = pack(base, board)
-        val deadline = System.currentTimeMillis() + budgetMs.coerceAtLeast(0)
+        var best = pack(base, board, allowRotate)
+        val deadline = started + budgetMs.coerceAtLeast(0)
         val rnd = Random(seed)
-        var attempt = 0
-        while (System.currentTimeMillis() < deadline && attempt < 60) {
+        var attempt = 1
+        // أقل عدد ألواح ممكن نظريًا: مساحة القطع ÷ مساحة اللوح — لو وصلناه مفيش فايدة من محاولات زيادة
+        val usableArea = (board.wMm - 2 * board.trimMm).toLong() * (board.hMm - 2 * board.trimMm)
+        val piecesArea = candidates.sumOf { it.w.toLong() * it.h }
+        val floor = if (usableArea <= 0L) 1 else ((piecesArea + usableArea - 1) / usableArea).toInt().coerceAtLeast(1)
+        while (System.currentTimeMillis() < deadline && attempt < MAX_ATTEMPTS) {
+            if (best.sheetCount <= floor && best.unplaced.isEmpty()) break
             attempt++
-            val candidate = pack(perturb(base, rnd), board)
+            val candidate = pack(perturb(base, rnd), board, allowRotate)
             if (better(candidate, best)) best = candidate
         }
 
         val sheets = best.sheets.mapIndexed { i, st -> toSheet(i + 1, st, board) }
-        return Result(board.typeId, sheets, neverFits + best.unplaced, items.size, board.wMm, board.hMm)
+        return Result(
+            board.typeId, sheets, neverFits + best.unplaced, items.size, board.wMm, board.hMm,
+            attempt, System.currentTimeMillis() - started
+        )
     }
 
-    private fun fits(it: Item, b: Board): Boolean {
+    /** أقصى عدد ترتيبات في الحلقة — سقف أمان للأجهزة البطيئة. */
+    private const val MAX_ATTEMPTS = 400
+
+    private fun fits(it: Item, b: Board, allowRotate: Boolean): Boolean {
         val w = b.wMm - 2 * b.trimMm
         val h = b.hMm - 2 * b.trimMm
         if (it.w <= w && it.h <= h) return true
+        if (!allowRotate) return false
         return !it.piece.grainLocked && it.h <= w && it.w <= h
     }
 
@@ -199,7 +223,7 @@ object Nesting {
     private fun countCuts(n: Node): Int =
         if (!n.isSplit) 0 else 1 + countCuts(n.a!!) + countCuts(n.b!!)
 
-    private fun pack(order: List<Item>, board: Board): PackResult {
+    private fun pack(order: List<Item>, board: Board, allowRotate: Boolean): PackResult {
         val sheets = mutableListOf<SheetState>()
         val unplaced = mutableListOf<Unplaced>()
         for (item in order) {
@@ -209,7 +233,7 @@ object Nesting {
             var bestRotated = false
             for (st in sheets) {
                 for (leaf in st.leaves) {
-                    for (rotated in orientations(item)) {
+                    for (rotated in orientations(item, allowRotate)) {
                         val pw = if (rotated) item.h else item.w
                         val ph = if (rotated) item.w else item.h
                         if (pw > leaf.w || ph > leaf.h) continue
@@ -230,7 +254,7 @@ object Nesting {
                 place(bestSheet, bestLeaf, item, bestRotated, board)
                 continue
             }
-            if (!fits(item, board)) {
+            if (!fits(item, board, allowRotate)) {
                 unplaced.add(Unplaced(item.piece.label, item.piece.unitNo, item.w, item.h, "أكبر من اللوح"))
                 continue
             }
@@ -238,7 +262,7 @@ object Nesting {
             val leaf = st.root
             val rotated = when {
                 item.w <= leaf.w && item.h <= leaf.h -> false
-                !item.piece.grainLocked && item.h <= leaf.w && item.w <= leaf.h -> true
+                allowRotate && !item.piece.grainLocked && item.h <= leaf.w && item.w <= leaf.h -> true
                 else -> {
                     unplaced.add(Unplaced(item.piece.label, item.piece.unitNo, item.w, item.h, "أكبر من اللوح"))
                     continue
@@ -250,8 +274,8 @@ object Nesting {
         return PackResult(sheets, unplaced)
     }
 
-    private fun orientations(item: Item): List<Boolean> =
-        if (item.piece.grainLocked || item.w == item.h) listOf(false) else listOf(false, true)
+    private fun orientations(item: Item, allowRotate: Boolean): List<Boolean> =
+        if (!allowRotate || item.piece.grainLocked || item.w == item.h) listOf(false) else listOf(false, true)
 
     /**
      * وضع قطعة في مساحة حرة: القطعة بتاخد الركن، والباقي بيتقسم بقص كامل الطول.

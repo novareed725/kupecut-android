@@ -82,32 +82,8 @@ class ProjectFragment : BaseFragment() {
             (activity as? MainActivity)?.push(CutFragment.forProject(projectId))
         })
         content.addView(Ui.button(ctx, "تصدير PDF للمشروع", primary = false) {
-            // اختيار أجزاء الـPDF: التلاتة متعلمين صح، وأي واحد يتشال مابيجيش في الملف
-            val box = LinearLayout(ctx).apply {
-                orientation = LinearLayout.VERTICAL
-                setPadding(ctx.dp(18), ctx.dp(6), ctx.dp(18), 0)
-            }
-            fun cb(label: String): android.widget.CheckBox = android.widget.CheckBox(ctx).apply {
-                text = label
-                isChecked = true
-                textSize = 15f
-                setTextColor(ContextCompat.getColor(ctx, R.color.ink))
-                setPadding(0, ctx.dp(4), 0, ctx.dp(4))
-            }
-            val cbUnits = cb("الوحدات")
-            val cbSummary = cb("الملخص")
-            val cbCut = cb("التقطيع")
-            box.addView(cbUnits)
-            box.addView(cbSummary)
-            box.addView(cbCut)
-            AlertDialog.Builder(ctx)
-                .setTitle("الـPDF يشمل إيه؟")
-                .setView(box)
-                .setPositiveButton("تصدير") { _, _ ->
-                    exportPdf(ctx, p, settings, cbUnits.isChecked, cbSummary.isChecked, cbCut.isChecked)
-                }
-                .setNegativeButton("إلغاء", null)
-                .show()
+            // المعاينة الأول، والاختيار جوه شاشة المعاينة (طلب إبراهيم ٩ ديسمبر)
+            (activity as? MainActivity)?.push(PdfProjectFragment.newInstance(p.id))
         })
 
         content.addView(Ui.space(ctx, 8))
@@ -123,17 +99,6 @@ class ProjectFragment : BaseFragment() {
                 .setNegativeButton("إلغاء", null)
                 .show()
         })
-    }
-
-    /** تفاصيل الوحدة في سطر واحد: قطع + خامة + شريط + اللي النوع بيضيفه. */
-    private fun unitBits(u: UnitSpec): String {
-        val bits = mutableListOf<String>()
-        if (UnitTypes.hasShelves(u.type)) bits += "رفوف ${u.shelfCount}"
-        if (UnitTypes.hasDoors(u.type)) bits += "ضلف ${u.doorCount}"
-        if (UnitTypes.hasFixedPart(u.type) && u.fixedPart > 0) bits += "ثابت ${fmt(u.fixedPart)} سم"
-        if (UnitTypes.hasDrawers(u.type)) bits += "أدراج ${u.drawerCount} × ${fmt(u.drawerHeight)} سم"
-        if (u.copies > 1) bits += "عدد ${u.copies}"
-        return bits.joinToString(" · ")
     }
 
     /**
@@ -190,7 +155,7 @@ class ProjectFragment : BaseFragment() {
             gravity = Gravity.CENTER_VERTICAL
             setPadding(0, ctx.dp(2), 0, 0)
         }
-        // كل مقاس باسمه: عشان اللي ناقص يبان بعينه، مش رقم مجهول في سطر
+        // كل مقاس باسمه: الكلمة صغيرة والرقم كبير وواضح (طلب إبراهيم ٩ ديسمبر)
         val dims = listOf("العرض" to u.width, "الارتفاع" to u.height, "العمق" to u.depth)
         dims.forEachIndexed { i, (label, value) ->
             if (i > 0) sizeRow.addView(TextView(ctx).apply {
@@ -201,19 +166,31 @@ class ProjectFragment : BaseFragment() {
             })
             val allBad = shortDims.contains("المقاسات")
             val bad = allBad || shortDims.any { label.startsWith(it) }
-            sizeRow.addView(TextView(ctx).apply {
-                text = label + " " + fmt(value)
-                textSize = 14f
+            val group = LinearLayout(ctx).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+            }
+            group.addView(TextView(ctx).apply {
+                text = label
+                textSize = 10.5f
+                setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
+                typeface = Ui.regular(ctx)
+                setPadding(0, ctx.dp(4), ctx.dp(4), 0)
+            })
+            group.addView(TextView(ctx).apply {
+                text = fmt(value)
+                textSize = 19f
                 setTextColor(ContextCompat.getColor(ctx, if (bad) R.color.warn else R.color.numbers))
-                typeface = Ui.semi(ctx)
+                typeface = Ui.bold(ctx)
                 fontFeatureSettings = "tnum"
             })
+            sizeRow.addView(group)
         }
         sizeRow.addView(TextView(ctx).apply {
             text = "سم"
-            textSize = 12f
+            textSize = 11f
             setTextColor(ContextCompat.getColor(ctx, R.color.ink_soft))
-            setPadding(ctx.dp(4), 0, 0, 0)
+            setPadding(ctx.dp(4), ctx.dp(4), 0, 0)
         })
         texts.addView(sizeRow)
         // سطر صغير جداً: الرفوف والضلف وعدد القطع بس
@@ -331,174 +308,4 @@ class ProjectFragment : BaseFragment() {
         return card
     }
 
-    /** يبني الـPDF بالأجزاء المختارة: صفحات الوحدات، جدول مجمّع لكل القطع المتشابهة، ورسومات التقطيع. */
-    private fun exportPdf(
-        ctx: Context,
-        p: com.nova.kupecut.model.Project,
-        settings: AppSettings,
-        withUnits: Boolean,
-        withSummary: Boolean,
-        withCut: Boolean
-    ) {
-        val engine = PartsEngine(settings)
-        val blocks = mutableListOf<PdfExport.Block>()
-
-        if (withUnits) {
-            p.units.forEachIndexed { i, one ->
-                val t = ProjectTotalsCalc.of(settings, listOf(one))
-                val parts = engine.parts(one)
-                val warn = PartWarnings.byIndex(one, parts, settings.chassisHandleDrop)
-                blocks.add(
-                    PdfExport.Block(
-                        "${i + 1}) ${UnitTypes.labelOf(one.type)}",
-                        "${fmt(one.width)} × ${fmt(one.height)} × ${fmt(one.depth)} سم",
-                        listOf(
-                            "${t.pieces} ${Ui.pieces(t.pieces)} · ${fmt(t.areaM2)} م² · شريط ${fmtM(t.edgeMeters)} م",
-                            unitBits(one)
-                        ).filter { it.isNotBlank() },
-                        parts.mapIndexed { k, part ->
-                            listOf(
-                                (k + 1).toString(),
-                                if (warn[k] == null) part.name else part.name + " " + PartWarnings.MARK,
-                                fmt(part.width),
-                                fmt(part.height),
-                                part.qty.toString(),
-                                if (part.edge.isBlank()) "مفيش شريط" else EdgeMeters.describe(part.edge)
-                            )
-                        },
-                        UnitDrawing.bitmap(ctx, one, settings, 720, 440)
-                    )
-                )
-            }
-        }
-
-        if (withSummary) {
-            val agg = LinkedHashMap<String, Triple<Double, Double, Int>>()
-            p.units.forEach { one ->
-                val copies = if (one.copies > 0) one.copies else 1
-                engine.parts(one).forEach { part ->
-                    val key = part.name + "|" + part.width + "|" + part.height
-                    val prev = agg[key]
-                    val qty = part.qty * copies
-                    agg[key] = if (prev == null) Triple(part.width, part.height, qty)
-                    else Triple(prev.first, prev.second, prev.third + qty)
-                }
-            }
-            blocks.add(
-                PdfExport.Block(
-                    "الملخص المجمّع — كل القطع",
-                    "كل القطع المتشابهة في المشروع في سطر واحد",
-                    listOf("عدد السطور: ${agg.size}"),
-                    agg.entries.mapIndexed { i, e ->
-                        listOf(
-                            (i + 1).toString(),
-                            e.key.substringBefore("|"),
-                            fmt(e.value.first),
-                            fmt(e.value.second),
-                            e.value.third.toString(),
-                            ""
-                        )
-                    }
-                )
-            )
-        }
-
-        if (withCut) {
-            val types = com.nova.kupecut.data.BoardTypesStore.load(ctx)
-            val typeById = types.associateBy { it.id }
-            val byType = LinkedHashMap<String, MutableList<com.nova.kupecut.engine.Nesting.Piece>>()
-            p.units.forEachIndexed { ui, one ->
-                val copies = if (one.copies > 0) one.copies else 1
-                engine.parts(one).forEach { part ->
-                    val typeId = when (part.name) {
-                        "ضلفة" -> one.doorBoardType
-                        "ظهر" -> one.backBoardType
-                        else -> one.chassisBoardType
-                    }.let { if (typeById.containsKey(it)) it else com.nova.kupecut.data.BoardType.DEFAULT_ID }
-                    val wMm = Math.round(part.width * 10.0).toInt()
-                    val hMm = Math.round(part.height * 10.0).toInt()
-                    if (wMm <= 0 || hMm <= 0) return@forEach
-                    val list = byType.getOrPut(typeId) { mutableListOf() }
-                    for (c in 1..copies) {
-                        list.add(
-                            com.nova.kupecut.engine.Nesting.Piece(
-                                id = "$ui:$c:${part.name}",
-                                label = part.name,
-                                unitNo = ui + 1,
-                                wMm = wMm,
-                                hMm = hMm,
-                                qty = part.qty,
-                                edge = part.edge
-                            )
-                        )
-                    }
-                }
-            }
-            byType.forEach { (typeId, pieces) ->
-                val bt = typeById[typeId] ?: com.nova.kupecut.data.BoardType.basic()
-                val board = com.nova.kupecut.engine.Nesting.Board(
-                    typeId = typeId,
-                    wMm = Math.round(bt.widthCm * 10.0).toInt(),
-                    hMm = Math.round(bt.heightCm * 10.0).toInt(),
-                    kerfMm = Math.round(settings.kerfMm).toInt(),
-                    trimMm = Math.round(settings.trimCm * 10.0).toInt(),
-                    minRemnantMm = Math.round(settings.minRemnantCm * 10.0).toInt()
-                )
-                val r = com.nova.kupecut.engine.Nesting.nest(pieces, board)
-                r.sheets.take(8).forEach { sheet ->
-                    val cuts = sheet.cuts.take(10).map { c ->
-                        c.index.toString() + ") " + (if (c.vertical) "رأسي" else "أفقي") + " عند " + fmt(c.atMm / 10.0) + " سم"
-                    }
-                    blocks.add(
-                        PdfExport.Block(
-                            "لوح " + sheet.index + " من " + r.sheetCount + " — " + bt.name,
-                            bt.sizeLabel + " · " + bt.fullLabel,
-                            listOf(
-                                "القطع على اللوح: " + sheet.placements.size,
-                                "الهالك: " + fmt(r.wastePct) + "% · القصات: " + sheet.cuts.size
-                            ) + cuts,
-                            emptyList(),
-                            SheetBitmap.draw(ctx, sheet)
-                        )
-                    )
-                }
-                if (r.unplaced.isNotEmpty()) {
-                    blocks.add(
-                        PdfExport.Block(
-                            "قطع مش داخلة — " + bt.name,
-                            bt.sizeLabel,
-                            r.unplaced.take(12).map { up ->
-                                up.label + " " + fmt(up.w / 10.0) + " × " + fmt(up.h / 10.0) + " — " + up.reason
-                            },
-                            emptyList()
-                        )
-                    )
-                }
-            }
-        }
-
-        if (blocks.isEmpty()) return
-        val totals = ProjectTotalsCalc.of(settings, p.units)
-        val file = PdfExport.buildBlocks(
-            ctx,
-            "خامات المشروع — " + p.name.ifBlank { "من غير اسم" },
-            listOf(
-                "عدد الوحدات: ${p.units.size}",
-                "عدد القطع: ${totals.pieces}",
-                "مساحة الخام: ${fmt(totals.areaM2)} م²",
-                "إجمالي الشريط: ${fmtM(totals.edgeMeters)} م"
-            ),
-            listOf(
-                PdfExport.Column("م", 0.5f),
-                PdfExport.Column("القطعة", 2.0f),
-                PdfExport.Column("العرض", 0.9f),
-                PdfExport.Column("الارتفاع", 0.9f),
-                PdfExport.Column("الكمية", 0.8f),
-                PdfExport.Column("شريط الحافة", 2.0f)
-            ),
-            blocks,
-            "خامات-المشروع.pdf"
-        )
-        (activity as? MainActivity)?.push(PdfPreviewFragment.newInstance(file.absolutePath, "خامات المشروع"))
-    }
 }

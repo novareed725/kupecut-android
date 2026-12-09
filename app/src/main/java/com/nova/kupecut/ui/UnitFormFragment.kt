@@ -76,7 +76,7 @@ class UnitFormFragment : BaseFragment() {
                 any = true
                 addView(Ui.field(ctx, "عدد الأدراج", draft.drawerCount.toString()) { v -> draft.drawerCount = v.toIntOrNull() ?: 0 })
             }
-            if (UnitTypes.usesDrawerHeight(draft.type)) {
+            if (UnitTypes.showsDrawerHeight(draft.type)) {
                 any = true
                 addView(Ui.field(ctx, "ارتفاع الدرج (سم)", fmt(draft.drawerHeight)) { v -> draft.drawerHeight = v.toDoubleOrNull() ?: 0.0 })
             }
