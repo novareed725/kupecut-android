@@ -1,5 +1,7 @@
 package com.nova.kupecut.data
 
+import com.nova.kupecut.engine.EdgeDefaults
+
 /**
  * إعدادات التقطيع بمفاتيحها وقيمها الافتراضية زي الموقع الحالي (§٢.٦ و§٦.٢ في وثيقة المواصفات).
  * القيم دي هي نفس قيم حساب إبراهيم، وكلها قابلة للتغيير من شاشة «إعدادات التقطيع».
@@ -34,8 +36,9 @@ data class AppSettings(
     var codeBasic: String = "Basic",
     var codeAdd1: String = "إضافي ١",
     var codeAdd2: String = "إضافي ٢",
-    var edgeMapGroundBase: String = "IIM",
-    var edgeMapWallBase: String = "IIM",
+    // افتراضي القاعدة بيتحدد من مكان واحد: engine/EdgeDefaults.kt
+    var edgeMapGroundBase: String = EdgeDefaults.baseCode("قاعدة سفلية", "IIM"),
+    var edgeMapWallBase: String = EdgeDefaults.baseCode("قاعدة/برنيطة علوية", "IIM"),
     var edgeMapFrontMirror: String = "II",
     var edgeMapBackMirror: String = "IIM",
     var edgeMapGroundSides: String = "OM",
