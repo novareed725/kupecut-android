@@ -74,7 +74,7 @@ def main():
     screencap("x-01-project-cards")
 
     # ٢) وحدة سفلية: خانات المقاسات + الخامات + الرسمة الخطية
-    unit = find_text(["خزانةسفلية"], down=3)
+    unit = search(["خزانةسفلية"], down=3)
     if unit:
         tap(unit["cx"], unit["cy"], wait=3.0)
         time.sleep(1.5)
@@ -99,7 +99,7 @@ def main():
         log("MISS unit card")
 
     # ٣) وحدة أدراج: خانة عدد الأدراج موجودة
-    drawers = find_text(["ادراج"], down=6)
+    drawers = search(["ادراج"], down=6)
     if drawers:
         tap(drawers["cx"], drawers["cy"], wait=3.0)
         time.sleep(1.5)
@@ -161,6 +161,16 @@ def main():
         time.sleep(2)
         ensure_app("after-back")
         screencap("x-32-after-back")
+
+    # ٨) جدول الدخل في قسم التقطيع: الطول · العرض · الكمية · الخامة + النتيجة
+    if go("التقطيع", "التقطيع"):
+        time.sleep(7)
+        ensure_app("cut-table")
+        save_nodes("x-40-cut-table", nodes(dump()))
+        screencap("x-40-cut-table")
+        for i in range(4):
+            scroll()
+            screencap("x-41-cut-result-%d" % (i + 2))
 
     log("fix run done")
 
