@@ -5,15 +5,23 @@ import android.os.Bundle
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.text.InputType
+import android.widget.CheckBox
+import android.widget.EditText
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
+import androidx.core.widget.doAfterTextChanged
 import com.google.android.material.switchmaterial.SwitchMaterial
 import com.nova.kupecut.R
 import com.nova.kupecut.data.BoardType
 import com.nova.kupecut.data.BoardTypesStore
+import com.nova.kupecut.data.CutRow
+import com.nova.kupecut.data.CutRows
 import com.nova.kupecut.data.Data
+import com.nova.kupecut.data.Prefs
 import com.nova.kupecut.data.SettingsStore
 import com.nova.kupecut.engine.EdgeLetter
 import com.nova.kupecut.engine.Nesting
@@ -32,6 +40,12 @@ class CutFragment : BaseFragment() {
     companion object {
         private const val ARG_PROJECT = "projectId"
         private const val ARG_UNIT = "unitIndex"
+        private const val ARG_MANUAL = "manual"
+
+        /** تقطيع من جدول الدخل اليدوي — زي صفحة الأوبتيميزر في الموقع. */
+        fun manual(): CutFragment = CutFragment().apply {
+            arguments = Bundle().apply { putBoolean(ARG_MANUAL, true) }
+        }
 
         /** تقطيع سريع لوحدة واحدة. */
         fun quick(projectId: String, unitIndex: Int): CutFragment = CutFragment().apply {
@@ -45,8 +59,14 @@ class CutFragment : BaseFragment() {
         fun forProject(projectId: String): CutFragment = quick(projectId, -1)
     }
 
-    private val projectId: String get() = requireArguments().getString(ARG_PROJECT) ?: ""
-    private val unitIndex: Int get() = requireArguments().getInt(ARG_UNIT, -1)
+    private val projectId: String get() = arguments?.getString(ARG_PROJECT) ?: ""
+    private val unitIndex: Int get() = arguments?.getInt(ARG_UNIT, -1) ?: -1
+
+    /** وضع جدول الدخل اليدوي. */
+    private val manual: Boolean get() = arguments?.getBoolean(ARG_MANUAL, false) == true
+
+    /** أسطر جدول الدخل (وضع [manual] بس). */
+    private var rows: MutableList<CutRow> = mutableListOf()
 
     /** السماح بدوران القطع ٩٠° — زي مفتاح الموقع. */
     private var allowRotate = true
@@ -57,27 +77,35 @@ class CutFragment : BaseFragment() {
     override fun build() {
         val ctx: Context = requireContext()
         Data.ensure(ctx)
-        val project = Data.project(projectId)
+        val project = if (manual) null else Data.project(projectId)
         val settings = SettingsStore.load(ctx)
         val types = BoardTypesStore.load(ctx)
         val typeById = types.associateBy { it.id }
 
-        val units: List<UnitSpec> = if (unitIndex >= 0) {
+        val units: List<UnitSpec> = if (manual) {
+            emptyList()
+        } else if (unitIndex >= 0) {
             listOfNotNull(project?.units?.getOrNull(unitIndex))
         } else {
             project?.units.orEmpty()
         }
 
-        content.addView(Ui.heading(ctx, if (unitIndex >= 0) "تقطيع سريع" else "التقطيع"))
+        content.addView(Ui.heading(ctx, if (manual || unitIndex < 0) "التقطيع" else "تقطيع سريع"))
         content.addView(
             Ui.sub(
                 ctx,
-                if (unitIndex >= 0) "الوحدة: " + (units.firstOrNull()?.let { UnitTypes.labelOf(it.type) } ?: "—")
-                else "المشروع: " + (project?.name?.ifBlank { "من غير اسم" } ?: "—")
+                when {
+                    manual -> "جدول الدخل: الطول والعرض بالسنتيمتر، الكمية، والخامة."
+                    unitIndex >= 0 -> "الوحدة: " + (units.firstOrNull()?.let { UnitTypes.labelOf(it.type) } ?: "—")
+                    else -> "المشروع: " + (project?.name?.ifBlank { "من غير اسم" } ?: "—")
+                }
             )
         )
 
-        if (units.isEmpty()) {
+        if (manual) {
+            rows = CutRows.load(ctx)
+            content.addView(inputCard(ctx, types))
+        } else if (units.isEmpty()) {
             content.addView(Ui.card(ctx) { addView(Ui.sub(ctx, "مفيش وحدات تتقطّع.")) })
             return
         }
@@ -86,7 +114,24 @@ class CutFragment : BaseFragment() {
         val byType = linkedMapOf<String, MutableList<Nesting.Piece>>()
         var skippedParts = 0
         val skippedUnits = sortedSetOf<Int>()
-        units.forEachIndexed { ui, u ->
+        if (manual) {
+            // كل سطر في الجدول = قطعة بالكمية بتاعتها، ونوع اللوح من عمود الخامة
+            rows.forEachIndexed { i, r ->
+                if (!r.checked || !r.valid) return@forEachIndexed
+                val typeId = if (typeById.containsKey(r.boardTypeId)) r.boardTypeId else BoardType.DEFAULT_ID
+                byType.getOrPut(typeId) { mutableListOf() }.add(
+                    Nesting.Piece(
+                        id = "row:" + i,
+                        label = "سطر " + (i + 1),
+                        unitNo = 0,
+                        wMm = r.lengthMm,
+                        hMm = r.widthMm,
+                        qty = r.qty,
+                        edge = ""
+                    )
+                )
+            }
+        } else units.forEachIndexed { ui, u ->
             val copies = if (u.copies > 0) u.copies else 1
             val parts = PartsEngine(settings).parts(u)
             parts.forEach { p ->
@@ -186,10 +231,197 @@ class CutFragment : BaseFragment() {
             })
         }
 
+        if (manual && results.isEmpty()) {
+            content.addView(
+                Ui.card(ctx) {
+                    addView(Ui.sub(ctx, "مفيش سطر داخل الحساب — علّم على سطر واحد على الأقل أو اضغط «إضافة سطر»."))
+                }
+            )
+        }
+
         results.forEach { (bt, r) ->
             content.addView(boardTypeCard(ctx, bt, r, settings.kerfMm))
         }
+
+        if (manual) content.addView(manualFooter(ctx))
     }
+
+    /** جدول الدخل: الطول · العرض · الكمية · الخامة — بعلامة صح وزرار مسح لكل سطر. */
+    private fun inputCard(ctx: Context, types: List<BoardType>): View = Ui.card(ctx) {
+        addView(Ui.cardTitle(ctx, "جدول الدخل"))
+        addView(
+            Ui.sub(
+                ctx,
+                "الطول × العرض بالسنتيمتر. علّم على السطر اللي داخل الحساب، والخامة بتتحدد لكل سطر."
+            )
+        )
+        addView(
+            Ui.tableRow(
+                ctx,
+                listOf("", "الطول", "العرض", "الكمية", "الخامة", ""),
+                floatArrayOf(0.5f, 1f, 1f, 0.8f, 1.4f, 0.5f),
+                true
+            )
+        )
+        val snapshot = rows.toList()
+        snapshot.forEachIndexed { i, r -> addView(cutRowView(ctx, i, r, types)) }
+        if (snapshot.isEmpty()) addView(Ui.sub(ctx, "الجدول فاضي — اضغط «إضافة سطر»."))
+
+        addView(
+            LinearLayout(ctx).apply {
+                orientation = LinearLayout.HORIZONTAL
+                setPadding(0, ctx.dp(8), 0, 0)
+                addView(
+                    Ui.button(ctx, "إضافة سطر", primary = false) {
+                        rows.add(
+                            CutRow(
+                                lengthMm = 0,
+                                widthMm = 0,
+                                qty = 1,
+                                boardTypeId = types.firstOrNull()?.id ?: BoardType.DEFAULT_ID
+                            )
+                        )
+                        CutRows.save(ctx, rows)
+                        rerender()
+                    }.apply {
+                        layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+                            .apply { marginEnd = ctx.dp(8) }
+                    }
+                )
+                addView(
+                    Ui.button(ctx, "احسب التقطيع") {
+                        CutRows.save(ctx, rows)
+                        rerender()
+                    }.apply {
+                        layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+                    }
+                )
+            }
+        )
+        addView(Ui.sub(ctx, "علامة الصح = السطر داخل الحساب. ✕ بيمسح السطر من الجدول."))
+    }
+
+    private fun cutRowView(ctx: Context, index: Int, r: CutRow, types: List<BoardType>): View {
+        val row = LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, ctx.dp(2), 0, ctx.dp(2))
+        }
+        row.addView(CheckBox(ctx).apply {
+            isChecked = r.checked
+            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 0.5f)
+            setOnCheckedChangeListener { _, checked ->
+                r.checked = checked
+                CutRows.save(ctx, rows)
+                rerender()
+            }
+        })
+
+        fun cell(value: String, weight: Float, numeric: Boolean, onChange: (String) -> Unit) {
+            val et = EditText(ctx).apply {
+                setText(value)
+                textDirection = View.TEXT_DIRECTION_LTR
+                gravity = Gravity.CENTER
+                textSize = 15f
+                setTextColor(ContextCompat.getColor(ctx, R.color.ink))
+                typeface = Ui.semi(ctx)
+                fontFeatureSettings = "tnum"
+                background = Ui.outline(
+                    ctx,
+                    ContextCompat.getColor(ctx, R.color.surface_alt),
+                    8,
+                    1,
+                    ContextCompat.getColor(ctx, R.color.line)
+                )
+                inputType = if (numeric) {
+                    InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
+                } else {
+                    InputType.TYPE_CLASS_NUMBER
+                }
+                setPadding(ctx.dp(4), ctx.dp(8), ctx.dp(4), ctx.dp(8))
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, weight)
+                    .apply { marginEnd = ctx.dp(4) }
+            }
+            et.doAfterTextChanged { onChange(it?.toString() ?: "") }
+            row.addView(et)
+        }
+
+        cell(mmCm(r.lengthMm), 1f, true) { r.lengthMm = cmToMm(it) }
+        cell(mmCm(r.widthMm), 1f, true) { r.widthMm = cmToMm(it) }
+        cell(if (r.qty > 0) r.qty.toString() else "", 0.8f, false) { r.qty = digitsOf(it).toIntOrNull() ?: 0 }
+
+        val bt = types.firstOrNull { it.id == r.boardTypeId } ?: types.firstOrNull()
+        row.addView(TextView(ctx).apply {
+            text = bt?.name ?: "أساسي"
+            textSize = 13f
+            gravity = Gravity.CENTER
+            setTextColor(ContextCompat.getColor(ctx, R.color.brand_light))
+            typeface = Ui.semi(ctx)
+            background = Ui.rounded(ctx, ContextCompat.getColor(ctx, R.color.brand_soft), 10)
+            setPadding(ctx.dp(6), ctx.dp(10), ctx.dp(6), ctx.dp(10))
+            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.4f)
+                .apply { marginEnd = ctx.dp(4) }
+            isClickable = true
+            setOnClickListener {
+                val names = types.map { it.name + " · " + it.sizeLabel }.toTypedArray()
+                AlertDialog.Builder(ctx)
+                    .setTitle("الخامة")
+                    .setItems(names) { _, which ->
+                        types.getOrNull(which)?.let { r.boardTypeId = it.id }
+                        CutRows.save(ctx, rows)
+                        rerender()
+                    }
+                    .show()
+            }
+        })
+
+        row.addView(TextView(ctx).apply {
+            text = "✕"
+            textSize = 17f
+            gravity = Gravity.CENTER
+            setTextColor(ContextCompat.getColor(ctx, R.color.danger))
+            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 0.5f)
+            isClickable = true
+            setOnClickListener {
+                if (index in rows.indices) rows.removeAt(index)
+                CutRows.save(ctx, rows)
+                rerender()
+            }
+        })
+        return row
+    }
+
+    /** تحت الجدول: تقطيع مشروع محفوظ + رجّع الجدول الجاهز. */
+    private fun manualFooter(ctx: Context): View = Ui.card(ctx) {
+        addView(Ui.cardTitle(ctx, "الجدول"))
+        addView(Ui.sub(ctx, rows.count { it.checked && it.valid }.toString() + " سطر داخل الحساب من " + rows.size + "."))
+        addView(Ui.button(ctx, "رجّع الجدول الجاهز", primary = false) {
+            rows = CutRows.reseed(ctx)
+            rerender()
+        })
+        val projects = Data.projects
+        if (projects.isNotEmpty()) {
+            addView(Ui.button(ctx, "تقطيع مشروع محفوظ", primary = false) {
+                val p = projects.firstOrNull { it.id == Prefs.lastProjectId(ctx) } ?: projects.first()
+                (activity as? MainActivity)?.open(CutFragment.forProject(p.id))
+            })
+        }
+    }
+
+    /** «216.4» ← 2164 مم. الأرقام العربية بتتحوّل لاتنجليزي. */
+    private fun cmToMm(text: String): Int {
+        val norm = digitsOf(text).replace(',', '.')
+        val v = norm.toDoubleOrNull() ?: return 0
+        return Math.round(v * 10.0).toInt()
+    }
+
+    private fun digitsOf(text: String): String = text.trim().map { c ->
+        when {
+            c in '\u0660'..'\u0669' -> '0' + (c - '\u0660')
+            c in '\u06F0'..'\u06F9' -> '0' + (c - '\u06F0')
+            else -> c
+        }
+    }.joinToString("").filter { it.isDigit() || it == '.' }
 
     /** خمس خانات الأرقام اللي فوق — زي كروت الموقع. */
     private fun kpiRow(
@@ -414,7 +646,7 @@ class CutFragment : BaseFragment() {
                         listOf(
                             (i + 1).toString(),
                             pl.label,
-                            pl.unitNo.toString(),
+                            if (pl.unitNo > 0) pl.unitNo.toString() else "—",
                             mmCm(pl.w),
                             mmCm(pl.h),
                             EdgeLetter.ofCode(pl.edge),

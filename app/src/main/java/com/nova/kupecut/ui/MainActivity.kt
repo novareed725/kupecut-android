@@ -52,13 +52,8 @@ class MainActivity : AppCompatActivity() {
             }
         }
         row(R.id.rowProjects) { open(ProjectsFragment()) }
-        row(R.id.rowCutting) {
-            // الأولوية لمشروع «تقطيع جاهز للتجربة» اللي في البيانات التجريبية
-            val p = Data.projects.firstOrNull { it.name == DemoData.CUTTING_PROJECT }
-                ?: Data.projects.firstOrNull()
-            if (p == null) open(SoonFragment.newInstance("التقطيع"))
-            else open(CutFragment.forProject(p.id))
-        }
+        // قسم التقطيع بيفتح جدول الدخل زي صفحة الأوبتيميزر في الموقع
+        row(R.id.rowCutting) { open(CutFragment.manual()) }
         row(R.id.rowDesigner) { open(DesignerFragment()) }
         row(R.id.rowSettings) { open(SettingsFragment()) }
 
